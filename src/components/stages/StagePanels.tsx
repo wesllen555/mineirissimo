@@ -89,9 +89,9 @@ export function StagePanels({
   };
 
   // Fixed Part 2 top boundary on mobile — strictly clear of the fixed Part 1 pão de queijo
-  const paoCompactSize = Math.min(W * 0.48, H * 0.23, 200);
-  const paoCompactBottom = H * 0.235 + paoCompactSize * 0.38;
-  const compactContentTop = Math.max(Math.round(paoCompactBottom + 34), Math.round(H * 0.365));
+  const paoCompactSize = Math.min(W * 0.38, H * 0.17, 150);
+  const paoCompactBottom = H * 0.19 + paoCompactSize * 0.5;
+  const compactContentTop = Math.max(Math.round(paoCompactBottom + 28), Math.round(H * 0.32));
 
   const currentArtisanal = ARTISANAL_STEPS[artisanalStepIndex];
   const showcaseVisible = s3RiseOpacity > 0.015;
@@ -146,7 +146,7 @@ export function StagePanels({
                         <br />
                         É PÃO DE QUEIJO.
                       </h1>
-                      <p className="text-[13.5px] sm:text-[14.5px] leading-[1.52] text-[#2A0F0D]/85 max-w-md pt-0.5">
+                      <p className="text-[15px] sm:text-base leading-[1.6] text-[#2A0F0D]/85 max-w-md pt-0.5">
                         É comida artesanal feita em Minas no coração e em Recife na prática. Não vai
                         trigo, tem gosto de queijo de verdade e você assa quente em casa.
                       </p>
@@ -172,7 +172,7 @@ export function StagePanels({
                       >
                         Clica pra ver como é feito ↓
                       </button>
-                      <p className="text-center text-[10px] font-medium text-[#2A0F0D]/55">
+                      <p className="text-center text-[11px] font-medium text-[#2A0F0D]/55">
                         Ou arrasta a tela pra cima com o dedo
                       </p>
                     </motion.div>
@@ -236,7 +236,7 @@ export function StagePanels({
                                   : 5,
                               )
                             }
-                            className="text-left text-xs text-[#2A0F0D]/75 hover:text-[#8C292B] transition-colors cursor-pointer whitespace-nowrap"
+                            className="text-left text-sm text-[#2A0F0D]/75 hover:text-[#8C292B] transition-colors cursor-pointer whitespace-nowrap"
                           >
                             <span className="font-editorial italic font-semibold text-[#8C292B] mr-1 tabular-nums">
                               {st.num}
@@ -530,13 +530,13 @@ export function StagePanels({
       />
 
       {/* ==================== NORMAL FLOW FROM SECTION 4 ONWARD (z-30 OVER PÃO z-20) ==================== */}
-      <main className="relative z-30 bg-[#F5EBDD] text-[#2A0F0D] border-t border-[#2A0F0D]/10 shadow-[0_-18px_40px_rgba(42,15,13,0.05)]">
+      <main className="relative z-30 bg-[#F5EBDD] text-[#2A0F0D] border-t border-[#2A0F0D]/10 shadow-[0_-18px_40px_rgba(42,15,13,0.05)] pb-24">
         {/* -------- SECTION 4: SABORES -------- */}
         <section
           id="sec-sabores"
           ref={sec4Ref}
           aria-label="Sabores de pão de queijo"
-          className="scroll-mt-16 py-16 sm:py-24 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8 sm:space-y-10"
+          className="scroll-mt-24 py-16 sm:py-24 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8 sm:space-y-10"
         >
           <div className="max-w-2xl space-y-2.5">
             <p className="font-editorial italic text-xs sm:text-sm tracking-[0.14em] uppercase text-[#8C292B]">
@@ -569,7 +569,7 @@ export function StagePanels({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => onSelectFlavor(item)}
-                    className={`min-h-[42px] px-4 py-2 rounded-full border text-xs sm:text-sm font-semibold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer active:scale-[0.97] m3-surface-transition ${
+                    className={`min-h-[48px] px-5 py-2.5 rounded-full border text-sm font-semibold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer active:scale-[0.97] m3-surface-transition ${
                       isActive
                         ? 'bg-[#8C292B] text-[#F8EDE3] border-[#8C292B] shadow-sm animate-m3-pill-pop'
                         : 'bg-[#EFE2CF]/70 text-[#2A0F0D] border-[#2A0F0D]/20 hover:bg-[#EFE2CF]'
@@ -628,14 +628,14 @@ export function StagePanels({
                   {selectedFlavor.ingredients}
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                  <div className="p-3.5 rounded-2xl bg-[#F5EBDD] border border-[#2A0F0D]/10 text-xs leading-relaxed">
+                <div className="grid grid-cols-1 gap-3 pt-1">
+                  <div className="p-4 rounded-2xl bg-[#F5EBDD] border border-[#2A0F0D]/10 text-sm leading-relaxed">
                     <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-[#8C292B] mb-1">
                       <Wind className="w-3.5 h-3.5" /> Se for na Air Fryer
                     </span>
                     <p className="text-[#2A0F0D]/85">{selectedFlavor.prepAirFryer}</p>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-[#F5EBDD] border border-[#2A0F0D]/10 text-xs leading-relaxed">
+                  <div className="p-4 rounded-2xl bg-[#F5EBDD] border border-[#2A0F0D]/10 text-sm leading-relaxed">
                     <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-[#8C292B] mb-1">
                       <Flame className="w-3.5 h-3.5" /> Se for no Forno Normal
                     </span>
@@ -650,7 +650,7 @@ export function StagePanels({
                       onClick={onOpenCart}
                       className="w-full sm:w-auto min-h-[40px] px-4 py-2 rounded-full bg-[#EFE2CF] border border-[#8C292B]/30 text-[#8C292B] text-xs font-bold tracking-wide inline-flex items-center justify-center gap-1.5 active:scale-[0.98] m3-surface-transition cursor-pointer"
                     >
-                      Já tem {cartCount} {cartCount === 1 ? 'item' : 'itens'} no carrinho — Clica pra ver e pedir →
+                      {`Já tem ${cartCount} ${cartCount === 1 ? 'item' : 'itens'} no carrinho — clica pra ver e pedir →`}
                     </button>
                   )}
 
@@ -689,7 +689,7 @@ export function StagePanels({
           id="sec-derivados"
           ref={sec5Ref}
           aria-label="Outros produtos da mesma massa"
-          className="scroll-mt-16 py-16 sm:py-24 border-t border-[#2A0F0D]/12 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8 sm:space-y-10"
+          className="scroll-mt-24 py-16 sm:py-24 border-t border-[#2A0F0D]/12 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8 sm:space-y-10"
         >
           <div className="max-w-2xl space-y-2.5">
             <p className="font-editorial italic text-xs sm:text-sm tracking-[0.14em] uppercase text-[#8C292B]">
@@ -721,7 +721,7 @@ export function StagePanels({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => onSelectDerivative(item)}
-                    className={`min-h-[42px] px-4 py-2 rounded-full border text-xs sm:text-sm font-semibold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer active:scale-[0.97] m3-surface-transition ${
+                    className={`min-h-[48px] px-5 py-2.5 rounded-full border text-sm font-semibold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer active:scale-[0.97] m3-surface-transition ${
                       isActive
                         ? 'bg-[#8C292B] text-[#F8EDE3] border-[#8C292B] shadow-sm animate-m3-pill-pop'
                         : 'bg-[#EFE2CF]/70 text-[#2A0F0D] border-[#2A0F0D]/20 hover:bg-[#EFE2CF]'
@@ -780,14 +780,14 @@ export function StagePanels({
                   {selectedDerivative.ingredients}
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                  <div className="p-3.5 rounded-2xl bg-[#F5EBDD] border border-[#2A0F0D]/10 text-xs leading-relaxed">
+                <div className="grid grid-cols-1 gap-3 pt-1">
+                  <div className="p-4 rounded-2xl bg-[#F5EBDD] border border-[#2A0F0D]/10 text-sm leading-relaxed">
                     <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-[#8C292B] mb-1">
                       <Wind className="w-3.5 h-3.5" /> Se for na Air Fryer
                     </span>
                     <p className="text-[#2A0F0D]/85">{selectedDerivative.prepAirFryer}</p>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-[#F5EBDD] border border-[#2A0F0D]/10 text-xs leading-relaxed">
+                  <div className="p-4 rounded-2xl bg-[#F5EBDD] border border-[#2A0F0D]/10 text-sm leading-relaxed">
                     <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-[#8C292B] mb-1">
                       <Flame className="w-3.5 h-3.5" /> Se for no Forno Normal
                     </span>
@@ -802,7 +802,7 @@ export function StagePanels({
                       onClick={onOpenCart}
                       className="w-full sm:w-auto min-h-[40px] px-4 py-2 rounded-full bg-[#EFE2CF] border border-[#8C292B]/30 text-[#8C292B] text-xs font-bold tracking-wide inline-flex items-center justify-center gap-1.5 active:scale-[0.98] m3-surface-transition cursor-pointer"
                     >
-                      Já tem {cartCount} {cartCount === 1 ? 'item' : 'itens'} no carrinho — Clica pra ver e pedir →
+                      {`Já tem ${cartCount} ${cartCount === 1 ? 'item' : 'itens'} no carrinho — clica pra ver e pedir →`}
                     </button>
                   )}
 
@@ -841,7 +841,7 @@ export function StagePanels({
           id="sec-compartilhar"
           ref={sec6Ref}
           aria-label="História, Na Sua Casa e Contato"
-          className="scroll-mt-16 border-t border-[#2A0F0D]/12"
+          className="scroll-mt-24 border-t border-[#2A0F0D]/12"
         >
           <div className="py-16 sm:py-24 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-12 sm:space-y-16">
             {/* Nossa História */}
@@ -908,7 +908,7 @@ export function StagePanels({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.45, ease: M3_EASE_DECEL }}
-              className="scroll-mt-20 pt-10 sm:pt-12 border-t border-[#2A0F0D]/12 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start"
+              className="scroll-mt-24 pt-10 sm:pt-12 border-t border-[#2A0F0D]/12 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start"
             >
               <div className="lg:col-span-5 space-y-3.5 sm:space-y-4">
                 <p className="font-editorial italic text-base sm:text-lg text-[#8C292B]">
@@ -1063,7 +1063,7 @@ export function StagePanels({
                 </h3>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 flex-1 max-w-2xl">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 flex-1 max-w-2xl">
                 {LOCAL_REPUTATION.map((rep) => (
                   <div
                     key={rep.platform}
