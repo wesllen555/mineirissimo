@@ -14,7 +14,7 @@ interface NavbarProps {
 }
 
 const LEFT_LINKS: Array<{ label: string; stage: 2 | 4 }> = [
-  { label: 'Como faz?', stage: 2 },
+  { label: 'Como é feito', stage: 2 },
   { label: 'Cardápio', stage: 4 },
 ];
 
@@ -24,12 +24,12 @@ const RIGHT_LINKS: Array<{ label: string; stage: 5 | 6 }> = [
 ];
 
 const ALL_LINKS: Array<{ num: string; label: string; stage: 1 | 2 | 3 | 4 | 5 | 6 }> = [
-  { num: '1', label: 'Procurando um trem bão?', stage: 1 },
-  { num: '2', label: 'Do jeito que a gente faz', stage: 2 },
-  { num: '3', label: 'Feito na mão, sem trigo', stage: 3 },
-  { num: '4', label: 'Pra escolher o seu', stage: 4 },
+  { num: '1', label: 'Início', stage: 1 },
+  { num: '2', label: 'Como é feito', stage: 2 },
+  { num: '3', label: 'Como assar', stage: 3 },
+  { num: '4', label: 'Cardápio', stage: 4 },
   { num: '5', label: 'Nossa história', stage: 5 },
-  { num: '6', label: 'Vem conhecer', stage: 6 },
+  { num: '6', label: 'Loja e horários', stage: 6 },
 ];
 
 export function Navbar({
@@ -59,21 +59,11 @@ export function Navbar({
         backgroundColor: palette.bg,
         color: palette.color,
       }}
-      className="fixed top-0 inset-x-0 z-50 h-16 md:h-[calc(74*var(--u))] select-none m3-surface-transition"
+      className="fixed top-0 inset-x-0 z-50 h-16 lg:h-[calc(74*var(--u))] select-none m3-surface-transition"
     >
-      <div className="relative h-full w-full px-3 sm:px-5 md:px-[calc(43*var(--u))] grid grid-cols-[40px_minmax(0,1fr)_auto] lg:flex items-center lg:justify-between gap-1.5">
-        {/* Left Zone: Tactile Burger Button (mobile) + 4 concise links (desktop) */}
-        <div className="flex items-center">
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-expanded={mobileMenuOpen}
-            aria-label={mobileMenuOpen ? 'Fechar menu das seções' : 'Abrir menu das seções'}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-current/25 bg-current/[0.06] active:scale-95 transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-
+      <div className="relative h-full w-full px-3 sm:px-5 lg:px-[calc(43*var(--u))] grid grid-cols-[minmax(0,1fr)_auto] lg:flex items-center lg:justify-between gap-1.5">
+        {/* Left Zone: Navigation (desktop) */}
+        <div className="hidden lg:flex items-center">
           <nav
             aria-label="Navegação principal esquerda"
             className="hidden lg:flex items-center gap-[calc(22*var(--u))] text-[calc(14.5*var(--u))] font-normal leading-[1.4]"
@@ -96,19 +86,19 @@ export function Navbar({
           </nav>
         </div>
 
-        {/* Center Zone: Centered Brand Logo (flow-grid centered on mobile, absolute centered on desktop) */}
+        {/* Center Zone: Centered Brand Logo (left on mobile, absolute centered on desktop) */}
         <button
           type="button"
           onClick={() => handleNavClick(1)}
           aria-label="Voltar para o começo"
-          className="lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 flex flex-col items-center justify-center text-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current rounded-sm px-1 min-w-0"
+          className="justify-self-start lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 flex flex-col items-center justify-center text-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current rounded-sm px-1 min-w-0"
         >
           <img
             src={`${import.meta.env.BASE_URL}assets/mineirissimo-logo.png`}
             alt="Mineiríssimo"
             width={414}
             height={298}
-            className="h-12 w-auto max-w-full object-contain md:h-[calc(58*var(--u))]"
+            className="h-12 w-auto max-w-full object-contain lg:h-[calc(58*var(--u))]"
           />
         </button>
 
@@ -136,7 +126,6 @@ export function Navbar({
           </nav>
 
           <motion.button
-            key={cartCount}
             initial={cartCount > 0 ? { scale: 1 } : false}
             animate={cartCount > 0 ? { scale: [1, 1.1, 1] } : { scale: 1 }}
             transition={{ duration: 0.34, ease: M3_EASE_DECEL }}
@@ -147,11 +136,20 @@ export function Navbar({
               backgroundColor: palette.badgeBg,
               color: palette.badgeText,
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-2 sm:px-3.5 md:px-4 md:py-2 rounded-full shadow-sm ring-1 ring-black/10 text-[11px] sm:text-xs md:text-[calc(13*var(--u))] font-semibold whitespace-nowrap shrink-0 cursor-pointer hover:opacity-90 active:scale-[0.97] m3-surface-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
+            className="inline-flex items-center gap-1.5 min-h-11 lg:min-h-0 px-3 py-2 sm:px-3.5 md:px-4 md:py-2 rounded-full shadow-sm ring-1 ring-black/10 text-[11px] sm:text-xs lg:text-[calc(13*var(--u))] font-semibold whitespace-nowrap shrink-0 cursor-pointer hover:opacity-90 active:scale-[0.97] m3-surface-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
           >
             <ShoppingBag className="w-3.5 h-3.5 md:w-4 md:h-4" aria-hidden="true" />
             <span className="tabular-nums">Carrinho ({cartCount})</span>
           </motion.button>
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-label={mobileMenuOpen ? 'Fechar menu das seções' : 'Abrir menu das seções'}
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-current/25 bg-current/[0.06] active:scale-95 transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
 

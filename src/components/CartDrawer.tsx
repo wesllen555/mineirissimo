@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { ProductItem, STORE_INFO } from '../data/mineirissimoData';
@@ -33,6 +33,38 @@ export function CartDrawer({
   const { subtotal, hasPendingPrices } = summarizeOrder(items);
   const orderHref = buildWhatsAppOrderLink(STORE_INFO.whatsappHref, items, notes);
   const handleClose = onClose;
+  const panel = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const dialog = panel.current;
+    if (!isOpen || !dialog) return;
+    const opener = document.activeElement;
+    const siblings = Array.from(dialog.parentElement!.children).filter(
+      (el): el is HTMLElement => el instanceof HTMLElement && el !== dialog && !el.inert
+    );
+    siblings.forEach(el => { el.inert = true; });
+    const close = dialog.querySelector('button')!;
+    close.focus({ preventScroll: true });
+    const keepFocus = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab') return;
+      const controls = dialog.querySelectorAll<HTMLElement>('button:enabled, input:enabled, a[href]');
+      const last = controls[controls.length - 1];
+      if (!dialog.contains(document.activeElement) ||
+          document.activeElement === (event.shiftKey ? close : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : close).focus();
+      }
+    };
+    document.addEventListener('keydown', keepFocus);
+    return () => {
+      document.removeEventListener('keydown', keepFocus);
+      siblings.forEach(el => { el.inert = false; });
+      queueMicrotask(() => {
+        if (opener instanceof HTMLElement && opener.isConnected && !opener.closest('[inert]')) {
+          opener.focus({ preventScroll: true });
+        }
+      });
+    };
+  }, [isOpen]);
 
   const handleExploreSabores = () => {
     handleClose();
@@ -43,11 +75,13 @@ export function CartDrawer({
     <AnimatePresence>
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex justify-end"
+          className="fixed inset-0 z-[80] flex justify-end"
+          ref={panel}
           role="dialog"
           aria-modal="true"
           aria-label="Carrinho de compras"
         >
+          <span className="sr-only" role="status">{items.reduce((sum, item) => sum + item.quantity, 0)} no carrinho. Subtotal {subtotal ? formatBRL(subtotal) : "a confirmar"}{hasPendingPrices && ", há preços a confirmar"}</span>
           {/* Backdrop — Material 3 Scrim Fade */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -59,7 +93,7 @@ export function CartDrawer({
           />
 
           {/* Drawer Panel — Material 3 Emphasized Decelerate Enter / Accelerate Exit */}
-          <motion.aside
+          <motion.aside data-lenis-prevent
             initial={shouldReduceMotion ? { opacity: 0 } : { x: '100%' }}
             animate={shouldReduceMotion ? { opacity: 1 } : { x: 0 }}
             exit={
@@ -71,7 +105,7 @@ export function CartDrawer({
                   }
             }
             transition={{ duration: 0.38, ease: M3_EASE_DECEL }}
-            className="relative z-10 w-full sm:max-w-md bg-[#F5EBDD] text-[#39271E] h-full flex flex-col shadow-2xl"
+            className="relative z-10 overflow-y-auto w-full sm:max-w-md bg-[#F5EBDD] text-[#39271E] h-full flex flex-col shadow-2xl"
           >
             {/* Header */}
             <div className="px-5 sm:px-6 py-4 sm:py-5 border-b border-[#39271E]/12 flex items-center justify-between">
@@ -93,7 +127,7 @@ export function CartDrawer({
             </div>
 
             {/* Body */}
-            <div className="flex-1 overflow-y-auto overflow-x-hidden no-scrollbar px-5 sm:px-6 py-5 sm:py-6">
+            <div data-lenis-prevent className="min-h-40 flex-1 overscroll-contain overflow-y-auto overflow-x-hidden no-scrollbar px-5 sm:px-6 py-5 sm:py-6">
               <AnimatePresence mode="wait">
                 {items.length === 0 ? (
                   <motion.div
@@ -105,11 +139,10 @@ export function CartDrawer({
                     className="h-full flex flex-col items-center justify-center text-center space-y-4 py-12"
                   >
                     <p className="font-editorial text-2xl sm:text-3xl font-bold text-[#39271E]">
-                      Uai, cadê os produtos?
+                      Seu carrinho está vazio
                     </p>
                     <p className="text-sm text-[#39271E]/75 max-w-xs leading-relaxed">
-                      Seu carrinho tá vazio porque você ainda não clicou em &ldquo;Adicionar ao
-                      carrinho&rdquo; em nenhum produto. Clica no botão aqui embaixo pra escolher.
+                      Escolha seus sabores e combine os detalhes do pedido pelo WhatsApp.
                     </p>
                     <button
                       type="button"
@@ -160,7 +193,7 @@ export function CartDrawer({
                             type="button"
                             onClick={() => onRemoveItem(product.id)}
                             aria-label={`Remover ${product.name}`}
-                            className="inline-flex items-center gap-1 min-h-[36px] px-2.5 rounded-full border border-[#39271E]/15 text-[11px] font-medium text-[#39271E]/75 hover:border-[#8C292B] hover:text-[#8C292B] transition-colors cursor-pointer shrink-0"
+                            className="inline-flex items-center gap-1 min-h-[44px] px-2.5 rounded-full border border-[#39271E]/15 text-[11px] font-medium text-[#39271E]/75 hover:border-[#8C292B] hover:text-[#8C292B] transition-colors cursor-pointer shrink-0"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                             <span>Tirar</span>
@@ -173,7 +206,7 @@ export function CartDrawer({
                               type="button"
                               onClick={() => onUpdateQty(product.id, -1)}
                               aria-label={`Diminuir quantidade de ${product.name}`}
-                              className="w-10 h-10 flex items-center justify-center text-[#39271E] hover:text-[#8C292B] active:scale-95 cursor-pointer"
+                              className="w-11 h-11 flex items-center justify-center text-[#39271E] hover:text-[#8C292B] active:scale-95 cursor-pointer"
                             >
                               <Minus className="w-4 h-4" />
                             </button>
@@ -184,7 +217,7 @@ export function CartDrawer({
                               type="button"
                               onClick={() => onUpdateQty(product.id, 1)}
                               aria-label={`Aumentar quantidade de ${product.name}`}
-                              className="w-10 h-10 flex items-center justify-center text-[#39271E] hover:text-[#8C292B] active:scale-95 cursor-pointer"
+                              className="w-11 h-11 flex items-center justify-center text-[#39271E] hover:text-[#8C292B] active:scale-95 cursor-pointer"
                             >
                               <Plus className="w-4 h-4" />
                             </button>
@@ -217,7 +250,7 @@ export function CartDrawer({
                   value={notes}
                   maxLength={250}
                   onChange={(event) => setNotes(event.target.value)}
-                  placeholder="Ex.: sabor da pizza ou preferência de retirada"
+                  placeholder="Ex.: prefiro retirar na loja"
                   className="w-full min-h-11 rounded-xl border border-[#39271E]/25 bg-[#F5EBDD] px-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C292B]"
                 />
                 <div className="flex items-baseline justify-between gap-2">

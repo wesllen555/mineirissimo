@@ -20,7 +20,7 @@ export function ChatBubble({ variant, className = '' }: ChatBubbleProps) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Falar no WhatsApp da loja ${STORE_INFO.whatsappDisplay}`}
-      title="Ficou com dúvida? Clica pra falar direto no WhatsApp"
+      title="Falar no WhatsApp"
       style={{
         backgroundColor: styles.bg,
         color: styles.fg,
@@ -29,7 +29,7 @@ export function ChatBubble({ variant, className = '' }: ChatBubbleProps) {
       className={`pointer-events-auto inline-flex items-center gap-1.5 h-10 sm:h-11 px-3.5 sm:px-4 rounded-full border shadow-lg text-[11px] sm:text-xs font-semibold tracking-wide whitespace-nowrap hover:scale-[1.03] active:scale-[0.97] m3-surface-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#8C292B] ${className}`}
     >
       <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-      <span>Dúvida? Zap</span>
+      <span>WhatsApp</span>
     </a>
   );
 }

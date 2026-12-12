@@ -30,7 +30,7 @@ export function PinnedShowcase({
   }
 
   const baseBoxPx = isCompact
-    ? Math.min(W * 0.38, H * 0.17, 150)
+    ? Math.min(W * 0.38, H * 0.17, 150) * (1 + 0.32 * Math.max(0, 1 - seqProgress))
     : Math.min(W * 0.36, 500);
 
   // Part 1 stays anchored strictly in its zone and NEVER drops down into Part 2

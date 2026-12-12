@@ -6,7 +6,7 @@ import { VerticalPagination } from './components/VerticalPagination';
 import { CartDrawer, CartEntry } from './components/CartDrawer';
 import { PinnedShowcase } from './components/PinnedShowcase';
 import { StagePanels } from './components/stages/StagePanels';
-import { DERIVADOS, MENU_PRODUCTS, ProductItem, QUERIDINHOS } from './data/mineirissimoData';
+import { MENU_PRODUCTS, PIZZA_OPTIONS, ProductItem } from './data/mineirissimoData';
 import {
   m3Emphasized,
   m3EmphasizedDecel,
@@ -48,8 +48,6 @@ export default function App() {
   const [activeStage, setActiveStage] = useState<1 | 2 | 3 | 4 | 5 | 6>(1);
 
   const [artisanalStepIndex, setArtisanalStepIndex] = useState(0);
-  const [selectedFlavor, setSelectedFlavor] = useState<ProductItem>(QUERIDINHOS[0]);
-  const [selectedDerivative, setSelectedDerivative] = useState<ProductItem>(DERIVADOS[0]);
 
   const [cartItems, setCartItems] = useState<CartEntry[]>(() => {
     try {
@@ -58,7 +56,7 @@ export default function App() {
       const stored: unknown = JSON.parse(saved);
       if (!Array.isArray(stored)) return [];
       return stored.flatMap((entry: CartEntry | null) => {
-        const product = MENU_PRODUCTS.find((item) => item.id === entry?.product?.id);
+        const product = [...MENU_PRODUCTS, ...PIZZA_OPTIONS].find((item) => item.id === entry?.product?.id);
         return product && entry && Number.isSafeInteger(entry.quantity) && entry.quantity > 0
           ? [{ product, quantity: entry.quantity }]
           : [];
@@ -227,7 +225,7 @@ export default function App() {
       const targetEl =
         target === 4 ? sec4Ref.current : target === 5 ? sec5Ref.current : sec6Ref.current;
       if (targetEl) {
-        lenis?.scrollTo(targetEl, { offset: -m.NAVH - 16, duration: dur });
+        lenis?.scrollTo(targetEl, { offset: -m.NAVH - 8, duration: target === 4 ? Math.min(dur, 0.45) : dur });
       }
     },
     [],
@@ -243,7 +241,7 @@ export default function App() {
     } else if (scrollYRef.current < m.H * 1.5) {
       lenis?.scrollTo(Math.round(m.H * 2), { duration: dur });
     } else if (sec4Ref.current) {
-      lenis?.scrollTo(sec4Ref.current, { offset: -m.NAVH - 16, duration: dur });
+      lenis?.scrollTo(sec4Ref.current, { offset: -m.NAVH - 8, duration: Math.min(dur, 0.45) });
     }
   }, []);
 
@@ -325,14 +323,11 @@ export default function App() {
           showcaseScrollY={scrollY}
           reduceMotion={shouldReduceMotion}
           isCompact={isCompact}
-          cartCount={totalCount}
+          cartItems={cartItems}
+          onUpdateQty={handleUpdateQty}
           onOpenCart={() => setIsCartOpen(true)}
           artisanalStepIndex={artisanalStepIndex}
           onSelectArtisanalStep={setArtisanalStepIndex}
-          selectedFlavor={selectedFlavor}
-          onSelectFlavor={setSelectedFlavor}
-          selectedDerivative={selectedDerivative}
-          onSelectDerivative={setSelectedDerivative}
           onAddToCart={handleAddToCart}
           onNextSection={handleNextSection}
           onNavigateStage={navigateToStage}
@@ -342,7 +337,7 @@ export default function App() {
         />
 
         {/* Fixed 6-Dot Vertical Pagination on Desktop Right Edge */}
-        <VerticalPagination activeStage={activeStage} onNavigateStage={navigateToStage} />
+        {activeStage !== 4 && <VerticalPagination activeStage={activeStage} onNavigateStage={navigateToStage} />}
 
         {/* Carrinho Drawer */}
         <CartDrawer

@@ -66,12 +66,12 @@ export const IMAGES = {
 } as const;
 
 export const SECTIONS: SectionAnchor[] = [
-  { id: 'hero', label: 'Procurando um trem bão?', theme: 'light' },
-  { id: 'artesanal', label: 'Do jeito que a gente faz', theme: 'dark' },
-  { id: 'pilares', label: 'Feito na mão, sem trigo', theme: 'light' },
-  { id: 'sabores', label: 'Pra escolher o seu', theme: 'dark' },
+  { id: 'hero', label: 'Início', theme: 'light' },
+  { id: 'artesanal', label: 'Como é feito', theme: 'dark' },
+  { id: 'pilares', label: 'Como assar', theme: 'light' },
+  { id: 'sabores', label: 'Cardápio', theme: 'dark' },
   { id: 'historia', label: 'Nossa história', theme: 'dark' },
-  { id: 'compartilhar', label: 'Vem conhecer', theme: 'light' },
+  { id: 'compartilhar', label: 'Loja e horários', theme: 'light' },
 ];
 
 export const HERO_STEPS = [
@@ -79,44 +79,40 @@ export const HERO_STEPS = [
   { num: '02', label: 'É queijo mesmo?', targetId: 'artesanal' },
   { num: '03', label: 'Tem glúten?', targetId: 'pilares' },
   { num: '04', label: 'Quanto custa?', targetId: 'sabores' },
-  { num: '05', label: 'Pra escolher o seu', targetId: 'sabores' },
+  { num: '05', label: 'Cardápio', targetId: 'sabores' },
 ];
 
 export const ARTISANAL_STEPS: ArtisanalStep[] = [
   {
     id: 'massa',
     index: '01',
-    label: 'Vai polvilho?',
-    title: 'Vai polvilho de mandioca e água quente. Parece simples porque é.',
-    description:
-      'A gente mesmo escalda polvilho doce e azedo na cozinha dos Aflitos, em vez de misturar pó pronto de fábrica com água da torneira.',
+    label: 'Polvilho',
+    title: 'Mandioca no lugar do trigo',
+    description: 'Escaldamos polvilho doce e azedo com água quente.',
     detail: 'Preparo diário manual, sem mistura industrial pronta.',
   },
   {
     id: 'queijo',
     index: '02',
-    label: 'É queijo mesmo?',
-    title: 'Sim, tem gosto de queijo porque tem queijo ralado dentro.',
-    description:
-      'Não usamos essência artificial sabor queijo nem amido disfarçado. Quando você abre o pão de queijo e ele estica, é queijo curado de verdade derretendo.',
+    label: 'Queijo',
+    title: 'Ralado na hora',
+    description: 'Combinamos queijos de Minas e do Nordeste.',
     detail: 'Queijos mineiros e nordestinos ralados na hora.',
   },
   {
     id: 'puro',
     index: '03',
-    label: 'Tem conservante?',
-    title: 'Não precisa de química porque já inventaram o freezer.',
-    description:
-      'Zero conservante e zero corante. A gente enrola na mão e congela rápido logo em seguida — assim dura no seu congelador sem ingrediente com nome de remédio.',
+    label: 'Congelamento',
+    title: 'Sem conservantes',
+    description: 'Enrolamos à mão e congelamos em seguida.',
     detail: 'Do nosso balcão direto pro seu congelador.',
   },
   {
     id: 'assado',
     index: '04',
-    label: 'É frito no óleo?',
-    title: 'Nunca é frito. Vai pro forno ou Air Fryer e pronto.',
-    description:
-      'Você tira direto do freezer, bota pra assar sem óleo nenhum e a própria massa estufa sozinha, deixando casquinha fina fora e miolo macio dentro.',
+    label: 'Preparo',
+    title: 'Forno ou air fryer',
+    description: 'Do freezer direto para assar, sem fritura.',
     detail: 'Fica pronto em poucos minutos na sua casa.',
   },
 ];
@@ -244,7 +240,7 @@ export const DERIVADOS: ProductItem[] = [
     category: 'derivado',
     price: 19.9,
     priceLabel: 'a partir de R$ 19,90',
-    unitInfo: 'Mussarela R$ 19,90 · Calabresa R$ 22,90 · Trio Queijos R$ 24,90',
+    unitInfo: '3 sabores',
     description:
       'A massa de pão de queijo virou disco de pizza. Molho de tomate, queijo derretendo e uma borda que a gente come até o fim.',
     ingredients: 'Base de polvilho e queijo curado, molho de tomate artesanal, muçarela e ervas selecionadas.',
@@ -329,6 +325,20 @@ export const MENU_PRODUCTS: ProductItem[] = [
   DERIVADOS[1],
   DERIVADOS[4],
 ];
+
+export const PIZZA = DERIVADOS[1];
+export const PIZZA_OPTIONS: ProductItem[] = [
+  { id: 'mussarela', label: 'Mussarela', price: 19.90 },
+  { id: 'calabresa', label: 'Calabresa', price: 22.90 },
+  { id: 'trio', label: 'Trio Queijos', price: 24.90 },
+].map(({id, label, price}) => ({
+  ...PIZZA,
+  id: PIZZA.id + '-' + id,
+  name: PIZZA.name + ' · ' + label,
+  shortName: label,
+  price,
+  priceLabel: price.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'}),
+}));
 
 export const HISTORY_TEXT =
   'A Mineiríssimo é uma empresa artesanal especializada em pão de queijo, com mais de 15 anos de história. Nasceu do amor pela culinária mineira e goiana e do desejo de compartilhar sabores autênticos, preparados como antigamente — com cuidado, tradição e ingredientes selecionados. As receitas não usam ingredientes químicos nem realçadores artificiais de sabor, e cada pão de queijo passa por uma cocção lenta e gradual: macio por dentro, crocante por fora.';
