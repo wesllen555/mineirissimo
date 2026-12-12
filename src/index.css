@@ -58,6 +58,10 @@
     overflow: hidden;
   }
 
+  section[id] {
+    scroll-margin-top: 96px;
+  }
+
   .font-prata {
     font-family: var(--font-prata);
   }
