@@ -1,5 +1,6 @@
 import { CSSProperties, RefObject, useEffect } from 'react';
 import { Clock, MapPin, MessageCircle, Navigation } from 'lucide-react';
+import { KeyedProductImage } from '../KeyedProductImage';
 import {
   HISTORY_PHOTO,
   HISTORY_PHOTO_ALT,
@@ -9,6 +10,8 @@ import {
   MENU_PRODUCTS,
   ProductItem,
   STORE_INFO,
+  VISIT_PHOTO,
+  VISIT_PHOTO_ALT,
 } from '../../data/mineirissimoData';
 
 type Stage = 1 | 2 | 3 | 4 | 5;
@@ -206,20 +209,28 @@ export function StagePanels({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mt-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-8">
           {MENU_PRODUCTS.map((product, idx) => (
             <article
               key={product.id}
               className="reveal flex flex-col rounded-[1.75rem] bg-[#FCE8EC] border border-[#39271E]/10 overflow-hidden shadow-sm"
               style={{ transitionDelay: `${idx * 60}ms` }}
             >
-              <div className="overflow-hidden">
-                <img
-                  src={product.image}
-                  alt={product.imageAlt}
-                  className="w-full aspect-square object-cover"
-                  loading="lazy"
-                />
+              <div className="overflow-hidden bg-[#FCE8EC]">
+                {product.image.startsWith('data:') ? (
+                  <KeyedProductImage
+                    src={product.image}
+                    alt={product.imageAlt}
+                    className="w-full aspect-square object-cover"
+                  />
+                ) : (
+                  <img
+                    src={product.image}
+                    alt={product.imageAlt}
+                    className="w-full aspect-square object-cover"
+                    loading="lazy"
+                  />
+                )}
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="font-editorial text-lg sm:text-xl font-bold text-[#39271E]">
@@ -246,8 +257,8 @@ export function StagePanels({
         </div>
 
         <p className="reveal text-sm sm:text-base text-[#39271E]/75 mt-6 max-w-3xl">
-          Também tem Queijo do Reino, Coalho, Romeu e Julieta, Zero Lactose, Fibras e
-          Baguete — chama no{' '}
+          Também tem Coalho, Romeu e Julieta, Zero Lactose, Fibras e Baguete —
+          chama no{' '}
           <a
             href={STORE_INFO.whatsappHref}
             target="_blank"
@@ -356,6 +367,14 @@ export function StagePanels({
           <h2 className="font-prata text-3xl sm:text-4xl leading-tight mt-3">
             Vem conhecer a Mineiríssimo
           </h2>
+          <div className="overflow-hidden rounded-[1.5rem] mt-6 shadow-lg">
+            <img
+              src={VISIT_PHOTO}
+              alt={VISIT_PHOTO_ALT}
+              className="w-full aspect-[16/9] object-cover"
+              loading="lazy"
+            />
+          </div>
           <div className="grid gap-8 md:grid-cols-2 mt-7">
             <div className="space-y-4 text-base sm:text-lg leading-relaxed">
               <p className="flex items-start gap-3">
