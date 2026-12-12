@@ -27,6 +27,7 @@ import {
   M3_EASE_DECEL,
 } from '../../utils/m3Motion';
 import { KeyedProductImage } from '../KeyedProductImage';
+import { MobileArtisanReveal } from '../MobileArtisanReveal';
 import { ChatBubble } from '../StoryUiChrome';
 
 interface StagePanelsProps {
@@ -150,6 +151,11 @@ export function StagePanels({
             d="M 16,265 C 79,200 163,157 252,132 C 334,109 439,59 554,23 C 566,19 568,25 551,34 C 466,69 423,112 358,144 C 267,188 175,187 100,227 C 64,246 36,262 16,265 Z"
           />
         </svg>
+      )}
+
+      {/* Mobile-only study: the brush reveals a single preparation image beneath the bread. */}
+      {!reduceMotion && W < 640 && (
+        <MobileArtisanReveal progress={brandScroll} viewportHeight={H} />
       )}
 
       {/* ==================== LAYER 1: FIXED SHOWCASE PART 2 (STAGES 1–3 ONLY, z-10 BELOW PÃO z-20) ==================== */}
