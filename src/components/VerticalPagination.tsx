@@ -11,7 +11,7 @@ export function VerticalPagination({ activeStage, onNavigateStage }: VerticalPag
   return (
     <nav
       aria-label="Paginação vertical por seções"
-      className="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-end gap-3"
+      className="fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-end gap-3"
     >
       {SECTIONS.map((section, index) => {
         const stageNum = (index + 1) as 1 | 2 | 3 | 4 | 5 | 6;
