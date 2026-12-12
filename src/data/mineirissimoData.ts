@@ -30,10 +30,10 @@ export interface SectionAnchor {
 }
 
 export const SEQUENCE_FRAMES = [
-  '/src/assets/images/seq_01_pao_inteiro_1797027366344.jpg',
-  '/src/assets/images/seq_02_pao_rachando_1797027365559.jpg',
-  '/src/assets/images/seq_05_aberto_fumaca_1797027366792.jpg',
-  '/src/assets/images/seq_04_queijo_escorrendo_1797027366397.jpg',
+  `${import.meta.env.BASE_URL}src/assets/images/seq_01_pao_inteiro_1797027366344.jpg`,
+  `${import.meta.env.BASE_URL}src/assets/images/seq_02_pao_rachando_1797027365559.jpg`,
+  `${import.meta.env.BASE_URL}src/assets/images/seq_05_aberto_fumaca_1797027366792.jpg`,
+  `${import.meta.env.BASE_URL}src/assets/images/seq_04_queijo_escorrendo_1797027366397.jpg`,
 ] as const;
 
 export const IMAGES = {
