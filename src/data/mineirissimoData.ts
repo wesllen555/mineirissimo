@@ -2,6 +2,9 @@
 // Fotos REAIS do site oficial (DatoCMS). Preços SÓ do cardápio público
 // da loja no Instagram (post de 24/09/2026). Nada de preço "ref." inventado.
 
+import { IMG_QUEIJO_DO_REINO } from './productImages';
+import { IMG_HISTORIA_LOJA } from './sectionImages';
+
 const datocms = (file: string) =>
   `https://www.datocms-assets.com/199257/${file}?w=900&auto=format,compress&q=75`;
 
@@ -95,9 +98,10 @@ export const ARTISANAL_STEPS: ArtisanalStep[] = [
   },
 ];
 
-// Cardápio Modelo 01: pão de queijo em primeiro lugar + 3 produtos com foto
-// real do site oficial. Preços só os do cardápio público da loja no
-// Instagram (24/09/2026). Coxinha não tinha preço público: sem valor exibido.
+// Cardápio Modelo 01: pão de queijo em primeiro lugar + 4 produtos. Preços
+// só os do cardápio público da loja no Instagram (24/09/2026). Coxinha e
+// Queijo do Reino não tinham preço público: sem valor exibido. Site de
+// apresentação: imagem gerada é aceitável (Queijo do Reino).
 export const MENU_PRODUCTS: ProductItem[] = [
   {
     id: 'tradicional',
@@ -114,6 +118,22 @@ export const MENU_PRODUCTS: ProductItem[] = [
     prepForno: 'Forno pré-aquecido a 200°C por 25 a 30 minutos até ficar dourado.',
     image: IMG_TRADICIONAL_REAL,
     imageAlt: 'Pão de queijo tradicional mineiro aberto com queijo derretido',
+  },
+  {
+    id: 'queijo-do-reino',
+    name: 'Pão de Queijo do Reino',
+    shortName: 'Queijo do Reino',
+    category: 'pao-de-queijo',
+    price: 0,
+    priceLabel: 'Confirmar no WhatsApp',
+    unitInfo: 'Pão de queijo · Queijo do reino',
+    description:
+      'Pão de queijo do reino. O clássico, com o sabor marcante do queijo do reino.',
+    ingredients: 'Polvilho doce e azedo, queijo do reino ralado, ovos frescos, leite, óleo vegetal e sal.',
+    prepAirFryer: '180°C por 12 a 15 minutos, direto do freezer (sem descongelar e sem encostar um no outro).',
+    prepForno: 'Forno pré-aquecido a 200°C por 25 a 30 minutos até ficar dourado.',
+    image: IMG_QUEIJO_DO_REINO,
+    imageAlt: 'Pão de queijo do reino aberto com queijo derretido',
   },
   {
     id: 'coxinha-pao-queijo',
@@ -171,6 +191,10 @@ export const DERIVADOS: ProductItem[] = [];
 
 export const HISTORY_TEXT =
   'A Mineiríssimo é uma empresa artesanal especializada em pão de queijo, com mais de 15 anos de história. Nasceu do amor pela culinária mineira e goiana e do desejo de compartilhar sabores autênticos, preparados como antigamente — com cuidado, tradição e ingredientes selecionados. As receitas não usam ingredientes químicos nem realçadores artificiais de sabor, e cada pão de queijo passa por uma cocção lenta e gradual: macio por dentro, crocante por fora.';
+
+export const VISIT_PHOTO = IMG_HISTORIA_LOJA;
+export const VISIT_PHOTO_ALT =
+  'Fachada da loja Mineiríssimo no Recife';
 
 export const HISTORY_PHOTO = IMG_COALHO_REAL;
 export const HISTORY_PHOTO_ALT =
