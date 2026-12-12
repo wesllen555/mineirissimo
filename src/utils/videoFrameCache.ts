@@ -1,4 +1,4 @@
-export const VIDEO_CLIP_URL = '/assets/video/pao_de_queijo.mp4';
+export const VIDEO_CLIP_URL = `${import.meta.env.BASE_URL}assets/video/pao_de_queijo.mp4`;
 export const VIDEO_FPS = 25;
 export const DEFAULT_TOTAL_FRAMES = 150;
 const LRU_MAX_ENTRIES = 48;
