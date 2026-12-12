@@ -14,6 +14,7 @@ import {
 import {
   ARTISANAL_STEPS,
   DERIVADOS,
+  IMAGES,
   HERO_STEPS,
   HISTORICAL_METRICS,
   LOCAL_REPUTATION,
@@ -875,6 +876,12 @@ export function StagePanels({
                   Aflitos, no Recife, fazendo pão de queijo artesanal mineiro sem glúten. Não é
                   modinha de internet que some mês que vem.
                 </p>
+                <img
+                  src={IMAGES.historia}
+                  alt="Fachada da loja Mineiríssimo nos Aflitos, Recife, com cestas de pão de queijo artesanal"
+                  loading="lazy"
+                  className="mt-2 w-full aspect-[16/10] rounded-2xl object-cover organic-shadow"
+                />
               </motion.div>
 
               <motion.div
@@ -922,6 +929,12 @@ export function StagePanels({
                   na cozinha aqui embaixo que eu te digo os minutos exatos pra não queimar nem
                   ficar cru.
                 </p>
+                <img
+                  src={IMAGES.preparo}
+                  alt="Pães de queijo assando na Air Fryer em casa"
+                  loading="lazy"
+                  className="mt-2 w-full aspect-[16/10] rounded-2xl object-cover organic-shadow"
+                />
 
                 <div className="space-y-1.5 pt-1">
                   <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#8C292B]">
