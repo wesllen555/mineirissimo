@@ -274,8 +274,8 @@ export default function App() {
   const s3RiseY = -m3Emphasized(s3ExitProgress) * (isCompact ? H * 0.36 : H * 0.28);
   const s3RiseOpacity = 1 - m3EmphasizedAccel(seg(s3ExitProgress, 0.12, 0.92));
 
-  // Pão gradually disappears as Section 4 arrives and scrolls over it
-  const paoOpacity = 1 - m3Emphasized(seg(scrollY, H * 2.25, H * 2.9));
+  // Pão fica fixo até a Seção 4 (Sabores): só começa a sumir depois que a Seção 4 já rolou
+  const paoOpacity = 1 - m3Emphasized(seg(scrollY, H * 4.2, H * 4.9));
 
   // Continuous 0.0 -> 3.0 progress for Part 1 pão de queijo state & motion
   const seqProgress = clamp((scrollY / (H * 2.65)) * 3.0, 0, 3);
