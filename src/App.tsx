@@ -9,7 +9,6 @@ import { StagePanels } from './components/stages/StagePanels';
 import { DERIVADOS, MENU_PRODUCTS, ProductItem, QUERIDINHOS } from './data/mineirissimoData';
 import {
   m3Emphasized,
-  m3EmphasizedAccel,
   m3EmphasizedDecel,
 } from './utils/m3Motion';
 
@@ -76,6 +75,7 @@ export default function App() {
   const activeStageRef = useRef<1 | 2 | 3 | 4 | 5 | 6>(1);
   const reducedMotionRef = useRef<boolean>(shouldReduceMotion);
 
+  const showCatalogAfterCartRef = useRef(false);
   const sec4Ref = useRef<HTMLElement | null>(null);
   const sec5Ref = useRef<HTMLElement | null>(null);
   const sec6Ref = useRef<HTMLElement | null>(null);
@@ -106,11 +106,24 @@ export default function App() {
   // Lock page scroll smoothly when Cart Drawer is open
   useEffect(() => {
     const lenis = lenisRef.current;
-    if (!lenis) return;
     if (isCartOpen) {
-      lenis.stop();
+      lenis?.stop();
+      return;
+    }
+
+    lenis?.start();
+    if (!showCatalogAfterCartRef.current) return;
+    showCatalogAfterCartRef.current = false;
+    const catalog = sec4Ref.current;
+    if (!catalog) return;
+
+    // Clicking from the drawer used to scroll while Lenis was still stopped.
+    catalog.focus({ preventScroll: true });
+    if (lenis) {
+      const immediate = reducedMotionRef.current;
+      lenis.scrollTo(catalog, { offset: -metricsRef.current.NAVH - 16, immediate });
     } else {
-      lenis.start();
+      catalog.scrollIntoView();
     }
   }, [isCartOpen]);
 
@@ -160,9 +173,9 @@ export default function App() {
         nextStage = 5;
       } else if (r4 && r4.top <= m.H * 0.55) {
         nextStage = 4;
-      } else if (nextSc >= m.H * 1.35) {
+      } else if (nextSc >= m.H * 1.5) {
         nextStage = 3;
-      } else if (nextSc >= m.H * 0.65) {
+      } else if (nextSc >= m.H * 0.5) {
         nextStage = 2;
       }
 
@@ -199,7 +212,7 @@ export default function App() {
         return;
       }
       if (target === 3) {
-        lenis?.scrollTo(Math.round(m.H * 1.7), { duration: dur });
+        lenis?.scrollTo(Math.round(m.H * 2), { duration: dur });
         return;
       }
 
@@ -225,10 +238,10 @@ export default function App() {
     const lenis = lenisRef.current;
     const dur = reducedMotionRef.current ? 0 : 0.95;
 
-    if (scrollYRef.current < m.H * 0.65) {
+    if (scrollYRef.current < m.H * 0.5) {
       lenis?.scrollTo(Math.round(m.H * 1.0), { duration: dur });
-    } else if (scrollYRef.current < m.H * 1.35) {
-      lenis?.scrollTo(Math.round(m.H * 1.7), { duration: dur });
+    } else if (scrollYRef.current < m.H * 1.5) {
+      lenis?.scrollTo(Math.round(m.H * 2), { duration: dur });
     } else if (sec4Ref.current) {
       lenis?.scrollTo(sec4Ref.current, { offset: -m.NAVH - 16, duration: dur });
     }
@@ -266,17 +279,10 @@ export default function App() {
   const { W, H, isCompact } = metrics;
   const totalCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
-  // Showcase Stages 1–3 timeline:
-  // 0 .. 0.65H = Stage 1 fixed | 0.65H .. 1.35H = Stage 2 fixed | 1.35H .. 2.0H = Stage 3 fixed
-  // 2.0H .. 2.65H = Section 3 gently rises underneath the pão (z-10 < z-20)
-  // 2.0H .. 3.0H = Section 4 (z-30 > z-20) scrolls naturally up over the pão while pão fades out
-  const showcaseSpacerHeight = Math.round(H * 3.0);
+  // The first three sections move with page scroll beneath the fixed bread.
+  const showcaseSpacerHeight = Math.round(H * 3);
   const showcaseStage: 1 | 2 | 3 =
-    scrollY >= H * 1.35 ? 3 : scrollY >= H * 0.65 ? 2 : 1;
-
-  const s3ExitProgress = seg(scrollY, H * 2.0, H * 2.65);
-  const s3RiseY = -m3Emphasized(s3ExitProgress) * (isCompact ? H * 0.24 : H * 0.28);
-  const s3RiseOpacity = 1 - m3EmphasizedAccel(seg(s3ExitProgress, 0.12, 0.92));
+    scrollY >= H * 1.5 ? 3 : scrollY >= H * 0.5 ? 2 : 1;
 
   // Pão fica fixo até a Seção 4 (Sabores) chegar: some suavemente enquanto a Seção 4 sobe,
   // terminando o fade quando a Seção 4 ocupa a tela — sem corte no meio da imagem
@@ -316,8 +322,8 @@ export default function App() {
           activeStage={activeStage}
           showcaseStage={showcaseStage}
           showcaseSpacerHeight={showcaseSpacerHeight}
-          s3RiseY={s3RiseY}
-          s3RiseOpacity={s3RiseOpacity}
+          showcaseScrollY={scrollY}
+          reduceMotion={shouldReduceMotion}
           isCompact={isCompact}
           cartCount={totalCount}
           onOpenCart={() => setIsCartOpen(true)}
@@ -343,7 +349,7 @@ export default function App() {
           isOpen={isCartOpen}
           items={cartItems}
           onClose={() => setIsCartOpen(false)}
-          onExploreSabores={() => navigateToStage(4)}
+          onExploreSabores={() => { showCatalogAfterCartRef.current = true; setIsCartOpen(false); }}
           onUpdateQty={handleUpdateQty}
           onRemoveItem={handleRemoveItem}
         />

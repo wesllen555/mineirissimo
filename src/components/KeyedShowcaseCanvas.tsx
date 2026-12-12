@@ -66,9 +66,9 @@ void main() {
   vec4 k = mix(key(texture(uA, vUv).rgb), key(texture(uB, vUv).rgb), uMix);
   float upY = 1.0 - vUv.y;
   float edge = smoothstep(0.0, 0.015, vUv.x)
-             * smoothstep(1.0, 0.985, vUv.x)
+             * (1.0 - smoothstep(0.985, 1.0, vUv.x))
              * smoothstep(0.0, 0.015, upY)
-             * smoothstep(1.0, 0.96, upY);
+             * (1.0 - smoothstep(0.96, 1.0, upY));
 
   vec3 c = k.rgb * vec3(1.04, 0.97, 0.93);
   float l = dot(c, vec3(0.3, 0.59, 0.11));
@@ -78,7 +78,7 @@ void main() {
   float al = k.a * edge;
 
   if (uSteam > 0.01) {
-    float verticalMask = smoothstep(0.45, 0.64, upY) * smoothstep(0.98, 0.72, upY);
+    float verticalMask = smoothstep(0.45, 0.64, upY) * (1.0 - smoothstep(0.72, 0.98, upY));
     float horizMask = exp(-pow((vUv.x - 0.5) * 4.8, 2.0));
     vec2 steamUv = vec2(vUv.x * 4.2 + sin(upY * 5.0 - uTime * 0.9) * 0.18, upY * 3.4 - uTime * 0.42);
     float wisp1 = fbm(steamUv);
@@ -328,6 +328,7 @@ export function KeyedShowcaseCanvas({
     return (
       <KeyedProductImage
         src={SEQUENCE_FRAMES[fallbackIdx]}
+        allowRawFallback={false}
         alt="Vídeo de um pão de queijo artesanal sendo aberto lentamente com queijo derretido e fumaça"
         className={className}
       />
@@ -337,13 +338,16 @@ export function KeyedShowcaseCanvas({
   return (
     <div className={`relative ${className}`}>
       {/* Poster estático: o pão aparece na hora, antes do vídeo decodificar */}
-      <img
-        src={SEQUENCE_FRAMES[0]}
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-contain transition-opacity duration-500"
-        style={{ opacity: posterVisible ? 1 : 0 }}
-      />
+      {posterVisible && (
+        <div aria-hidden="true" className="absolute inset-0">
+          <KeyedProductImage
+            src={SEQUENCE_FRAMES[0]}
+            alt=""
+            allowRawFallback={false}
+            className="h-full w-full object-contain"
+          />
+        </div>
+      )}
       <canvas
         ref={canvasRef}
         role="img"

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Menu, MessageCircle, ShoppingBag, X } from 'lucide-react';
-import { STORE_INFO } from '../data/mineirissimoData';
+import { Menu, ShoppingBag, X } from 'lucide-react';
 import { M3_EASE_ACCEL, M3_EASE_DECEL } from '../utils/m3Motion';
 
 export type NavTheme = 'cream1';
@@ -104,12 +103,13 @@ export function Navbar({
           aria-label="Voltar para o começo"
           className="lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 flex flex-col items-center justify-center text-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current rounded-sm px-1 min-w-0"
         >
-          <span className="font-prata text-[clamp(15px,4.2vw,22px)] md:text-[calc(30*var(--u))] leading-none tracking-[-0.005em] whitespace-nowrap truncate max-w-full">
-            MINEIRÍSSIMO
-          </span>
-          <span className="font-sans font-medium text-[7px] sm:text-[8px] md:text-[calc(9*var(--u))] tracking-[0.18em] sm:tracking-[0.26em] md:tracking-[0.28em] uppercase mt-[3px] md:mt-[calc(6*var(--u))] opacity-80 whitespace-nowrap">
-            RECIFE · DESDE 2010
-          </span>
+          <img
+            src={`${import.meta.env.BASE_URL}assets/mineirissimo-logo.png`}
+            alt="Mineiríssimo"
+            width={414}
+            height={298}
+            className="h-12 w-auto max-w-full object-contain md:h-[calc(58*var(--u))]"
+          />
         </button>
 
         {/* Right Zone: Right Links + Carrinho (N) Pill Action */}
@@ -134,22 +134,6 @@ export function Navbar({
               );
             })}
           </nav>
-
-          <a
-            href={STORE_INFO.whatsappMessageHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Pedir no WhatsApp"
-            style={{
-              backgroundColor: palette.badgeBg,
-              color: palette.badgeText,
-            }}
-            className="inline-flex items-center gap-1.5 px-3 py-2 sm:px-3.5 md:px-4 md:py-2 rounded-full shadow-sm ring-1 ring-black/10 text-[11px] sm:text-xs md:text-[calc(13*var(--u))] font-semibold whitespace-nowrap shrink-0 hover:opacity-90 active:scale-[0.97] m3-surface-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
-          >
-            <MessageCircle className="w-3.5 h-3.5 md:w-4 md:h-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Pedir no WhatsApp</span>
-            <span className="sm:hidden">WhatsApp</span>
-          </a>
 
           <motion.button
             key={cartCount}

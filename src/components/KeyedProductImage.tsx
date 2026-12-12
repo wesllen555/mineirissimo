@@ -6,6 +6,7 @@ interface KeyedProductImageProps {
   alt: string;
   className?: string;
   fallbackLabel?: string;
+  allowRawFallback?: boolean;
 }
 
 export function KeyedProductImage({
@@ -13,6 +14,7 @@ export function KeyedProductImage({
   alt,
   className = '',
   fallbackLabel = 'Mineiríssimo Recife',
+  allowRawFallback = true,
 }: KeyedProductImageProps) {
   const [resolvedSrc, setResolvedSrc] = useState<string | null>(null);
   const [hasError, setHasError] = useState(false);
@@ -20,6 +22,7 @@ export function KeyedProductImage({
   useEffect(() => {
     let active = true;
     setHasError(false);
+    setResolvedSrc(null);
     // Fotos reais (ex.: DatoCMS) não têm fundo verde: não aplica chroma key,
     // que cortaria a foto em quadrado e mudaria as cores. Usa a foto original.
     if (src.startsWith('http')) {
@@ -29,12 +32,12 @@ export function KeyedProductImage({
       };
     }
     getKeyedPngUrl(src).then((url) => {
-      if (active) setResolvedSrc(url);
+      if (active && (allowRawFallback || url !== src)) setResolvedSrc(url);
     });
     return () => {
       active = false;
     };
-  }, [src]);
+  }, [src, allowRawFallback]);
 
   if (hasError) {
     return (

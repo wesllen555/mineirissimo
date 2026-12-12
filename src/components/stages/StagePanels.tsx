@@ -35,8 +35,8 @@ interface StagePanelsProps {
   activeStage: 1 | 2 | 3 | 4 | 5 | 6;
   showcaseStage: 1 | 2 | 3;
   showcaseSpacerHeight: number;
-  s3RiseY: number;
-  s3RiseOpacity: number;
+  showcaseScrollY: number;
+  reduceMotion: boolean;
   isCompact: boolean;
   cartCount: number;
   onOpenCart: () => void;
@@ -60,8 +60,8 @@ export function StagePanels({
   activeStage,
   showcaseStage,
   showcaseSpacerHeight,
-  s3RiseY,
-  s3RiseOpacity,
+  showcaseScrollY,
+  reduceMotion,
   isCompact,
   cartCount,
   onOpenCart,
@@ -95,7 +95,17 @@ export function StagePanels({
   const compactContentTop = Math.max(Math.round(paoCompactBottom + 28), Math.round(H * 0.32));
 
   const currentArtisanal = ARTISANAL_STEPS[artisanalStepIndex];
-  const showcaseVisible = s3RiseOpacity > 0.015;
+  const showcaseVisible = showcaseScrollY < showcaseSpacerHeight;
+  const maskX = isCompact ? W * 0.50 : W * 0.39;
+  const maskY = isCompact ? H * 0.19 : H * 0.47;
+  const breadSize = isCompact ? paoCompactSize : Math.min(W * 0.36, 500);
+  const compactShrink = isCompact
+    ? 1 - 0.45 * Math.max(0, Math.min(1, ((showcaseScrollY / (H * 2.65)) * 3 - 1.2) / 1.8))
+    : 1;
+  const softEdge = breadSize * compactShrink;
+  const avoidBread = reduceMotion
+    ? undefined
+    : `radial-gradient(ellipse ${softEdge * 0.63}px ${softEdge * 0.56}px at ${maskX}px ${maskY}px, transparent 40%, #000 100%)`;
 
   return (
     <>
@@ -110,19 +120,16 @@ export function StagePanels({
         <div
           className="fixed inset-0 z-10 pointer-events-none overflow-hidden"
           style={{
-            opacity: s3RiseOpacity,
+            maskImage: avoidBread,
           }}
         >
-          <AnimatePresence mode="wait">
             {/* -------- PANEL 1: HERO -------- */}
-            {showcaseStage === 1 && (
-              <motion.section
+            <section
                 key="stage-1"
+                inert={showcaseStage !== 1}
+                style={{ transform: `translate3d(0, ${-showcaseScrollY}px, 0)` }}
                 id="t1"
                 aria-label="Início — Mineiríssimo Recife"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1, transition: { duration: 0.22, ease: M3_EASE_DECEL } }}
-                exit={{ opacity: 0, transition: { duration: 0.16, ease: M3_EASE_ACCEL } }}
                 className="absolute inset-0 text-[#2A0F0D]"
               >
                 {isCompact ? (
@@ -254,18 +261,15 @@ export function StagePanels({
                     </motion.div>
                   </>
                 )}
-              </motion.section>
-            )}
+              </section>
 
             {/* -------- PANEL 2: O ARTESANAL -------- */}
-            {showcaseStage === 2 && (
-              <motion.section
+            <section
                 key="stage-2"
+                inert={showcaseStage !== 2}
+                style={{ transform: `translate3d(0, ${H - showcaseScrollY}px, 0)` }}
                 id="t2"
                 aria-label="O Artesanal"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1, transition: { duration: 0.22, ease: M3_EASE_DECEL } }}
-                exit={{ opacity: 0, transition: { duration: 0.16, ease: M3_EASE_ACCEL } }}
                 className="absolute inset-0 text-[#2A0F0D]"
               >
                 <div
@@ -388,21 +392,15 @@ export function StagePanels({
                     Ver o cardápio →
                   </button>
                 </motion.div>
-              </motion.section>
-            )}
+              </section>
 
             {/* -------- PANEL 3: TRÊS PILARES (gently glides UP under the pão as you scroll past section 3) -------- */}
-            {showcaseStage === 3 && (
-              <motion.section
+            <section
                 key="stage-3"
+                inert={showcaseStage !== 3}
+                style={{ transform: `translate3d(0, ${2 * H - showcaseScrollY}px, 0)` }}
                 id="t3"
                 aria-label="Três Pilares"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1, transition: { duration: 0.22, ease: M3_EASE_DECEL } }}
-                exit={{ opacity: 0, transition: { duration: 0.16, ease: M3_EASE_ACCEL } }}
-                style={{
-                  transform: `translate3d(0, ${s3RiseY}px, 0)`,
-                }}
                 className="absolute inset-0 text-[#2A0F0D] will-change-transform"
               >
                 <div
@@ -411,7 +409,7 @@ export function StagePanels({
                   style={{
                     top: isCompact ? `${compactContentTop}px` : 'calc(74*var(--u) + 5vh)',
                     bottom: isCompact ? '68px' : 'auto',
-                    pointerEvents: s3RiseOpacity > 0.35 ? 'auto' : 'none',
+                    pointerEvents: showcaseStage === 3 ? 'auto' : 'none',
                   }}
                 >
                   <div>
@@ -507,7 +505,7 @@ export function StagePanels({
                   className="hidden lg:block absolute left-[calc(43*var(--u))]"
                   style={{
                     bottom: 'calc(64*var(--u))',
-                    pointerEvents: s3RiseOpacity > 0.35 ? 'auto' : 'none',
+                    pointerEvents: showcaseStage === 3 ? 'auto' : 'none',
                   }}
                 >
                   <p className="text-[calc(16*var(--u))] leading-[1.58] max-w-[min(22vw,320px)] text-[#2A0F0D]/85">
@@ -522,9 +520,7 @@ export function StagePanels({
                     Pra escolher o seu
                   </button>
                 </motion.div>
-              </motion.section>
-            )}
-          </AnimatePresence>
+              </section>
         </div>
       )}
 
@@ -540,6 +536,7 @@ export function StagePanels({
         {/* -------- SECTION 4: SABORES -------- */}
         <section
           id="sec-sabores"
+          tabIndex={-1}
           ref={sec4Ref}
           aria-label="Pra escolher o seu"
           className="scroll-mt-24 py-16 sm:py-24 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8 sm:space-y-10"
@@ -767,8 +764,8 @@ export function StagePanels({
                   taxa a combinar com a loja.
                 </p>
                 <img
-                  src={IMAGES.historia}
-                  alt="Fachada da loja Mineiríssimo nos Aflitos, Recife, com cestas de pão de queijo artesanal"
+                  src={`${import.meta.env.BASE_URL}assets/mineirissimo-fachada.jpg`}
+                  alt="Entrada da loja Mineiríssimo, com arco vermelho e a marca na vitrine"
                   loading="lazy"
                   className="mt-2 w-full aspect-[16/10] rounded-2xl object-cover organic-shadow"
                 />
