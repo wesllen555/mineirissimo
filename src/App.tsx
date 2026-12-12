@@ -198,7 +198,7 @@ export default function App() {
       if (target === 6 && subAnchor) {
         const anchorEl = document.getElementById(subAnchor);
         if (anchorEl) {
-          lenis?.scrollTo(anchorEl, { offset: -m.NAVH - 12, duration: dur });
+          lenis?.scrollTo(anchorEl, { offset: -m.NAVH - 28, duration: dur });
           return;
         }
       }
@@ -206,7 +206,7 @@ export default function App() {
       const targetEl =
         target === 4 ? sec4Ref.current : target === 5 ? sec5Ref.current : sec6Ref.current;
       if (targetEl) {
-        lenis?.scrollTo(targetEl, { offset: -m.NAVH, duration: dur });
+        lenis?.scrollTo(targetEl, { offset: -m.NAVH - 16, duration: dur });
       }
     },
     [],
@@ -222,7 +222,7 @@ export default function App() {
     } else if (scrollYRef.current < m.H * 1.35) {
       lenis?.scrollTo(Math.round(m.H * 1.7), { duration: dur });
     } else if (sec4Ref.current) {
-      lenis?.scrollTo(sec4Ref.current, { offset: -m.NAVH, duration: dur });
+      lenis?.scrollTo(sec4Ref.current, { offset: -m.NAVH - 16, duration: dur });
     }
   }, []);
 
@@ -271,11 +271,12 @@ export default function App() {
     scrollY >= H * 1.35 ? 3 : scrollY >= H * 0.65 ? 2 : 1;
 
   const s3ExitProgress = seg(scrollY, H * 2.0, H * 2.65);
-  const s3RiseY = -m3Emphasized(s3ExitProgress) * (isCompact ? H * 0.36 : H * 0.28);
+  const s3RiseY = -m3Emphasized(s3ExitProgress) * (isCompact ? H * 0.24 : H * 0.28);
   const s3RiseOpacity = 1 - m3EmphasizedAccel(seg(s3ExitProgress, 0.12, 0.92));
 
-  // Pão fica fixo até a Seção 4 (Sabores): só começa a sumir depois que a Seção 4 já rolou
-  const paoOpacity = 1 - m3Emphasized(seg(scrollY, H * 4.2, H * 4.9));
+  // Pão fica fixo até a Seção 4 (Sabores) chegar: some suavemente enquanto a Seção 4 sobe,
+  // terminando o fade quando a Seção 4 ocupa a tela — sem corte no meio da imagem
+  const paoOpacity = 1 - m3Emphasized(seg(scrollY, H * 2.4, H * 3.0));
 
   // Continuous 0.0 -> 3.0 progress for Part 1 pão de queijo state & motion
   const seqProgress = clamp((scrollY / (H * 2.65)) * 3.0, 0, 3);
