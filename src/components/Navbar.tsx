@@ -1,37 +1,36 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, MessageCircle, ShoppingBag, X } from 'lucide-react';
-import { M3_EASE_ACCEL, M3_EASE_DECEL } from '../utils/m3Motion';
 import { STORE_INFO } from '../data/mineirissimoData';
+import { M3_EASE_ACCEL, M3_EASE_DECEL } from '../utils/m3Motion';
 
 export type NavTheme = 'cream1';
-
-type Stage = 1 | 2 | 3 | 4 | 5;
 
 interface NavbarProps {
   cartCount: number;
   navTheme: NavTheme;
   activeStage: number;
   onOpenCart: () => void;
-  onNavigateStage: (stage: Stage) => void;
+  onNavigateStage: (stage: 1 | 2 | 3 | 4 | 5 | 6, subAnchor?: string) => void;
 }
 
-const LEFT_LINKS: Array<{ label: string; stage: 2 | 3 }> = [
+const LEFT_LINKS: Array<{ label: string; stage: 2 | 4 }> = [
   { label: 'Como faz?', stage: 2 },
-  { label: 'Cardápio', stage: 3 },
+  { label: 'Cardápio', stage: 4 },
 ];
 
-const RIGHT_LINKS: Array<{ label: string; stage: 4 | 5 }> = [
-  { label: 'História', stage: 4 },
-  { label: 'Onde fica?', stage: 5 },
+const RIGHT_LINKS: Array<{ label: string; stage: 5 | 6 }> = [
+  { label: 'História', stage: 5 },
+  { label: 'Onde fica?', stage: 6 },
 ];
 
-const ALL_LINKS: Array<{ num: string; label: string; stage: Stage }> = [
+const ALL_LINKS: Array<{ num: string; label: string; stage: 1 | 2 | 3 | 4 | 5 | 6 }> = [
   { num: '1', label: 'Procurando um trem bão?', stage: 1 },
   { num: '2', label: 'Do jeito que a gente faz', stage: 2 },
-  { num: '3', label: 'Pra escolher o seu', stage: 3 },
-  { num: '4', label: 'Nossa história', stage: 4 },
-  { num: '5', label: 'Vem conhecer', stage: 5 },
+  { num: '3', label: 'Feito na mão, sem trigo', stage: 3 },
+  { num: '4', label: 'Pra escolher o seu', stage: 4 },
+  { num: '5', label: 'Nossa história', stage: 5 },
+  { num: '6', label: 'Vem conhecer', stage: 6 },
 ];
 
 export function Navbar({
@@ -50,9 +49,9 @@ export function Navbar({
     badgeText: '#F8EDE3',
   };
 
-  const handleNavClick = (stage: Stage) => {
+  const handleNavClick = (stage: 1 | 2 | 3 | 4 | 5 | 6, subAnchor?: string) => {
     setMobileMenuOpen(false);
-    onNavigateStage(stage);
+    onNavigateStage(stage, subAnchor);
   };
 
   return (
@@ -64,6 +63,7 @@ export function Navbar({
       className="fixed top-0 inset-x-0 z-50 h-16 md:h-[calc(74*var(--u))] select-none m3-surface-transition"
     >
       <div className="relative h-full w-full px-3 sm:px-5 md:px-[calc(43*var(--u))] grid grid-cols-[40px_minmax(0,1fr)_auto] lg:flex items-center lg:justify-between gap-1.5">
+        {/* Left Zone: Tactile Burger Button (mobile) + 4 concise links (desktop) */}
         <div className="flex items-center">
           <button
             type="button"
@@ -97,6 +97,7 @@ export function Navbar({
           </nav>
         </div>
 
+        {/* Center Zone: Centered Brand Logo (flow-grid centered on mobile, absolute centered on desktop) */}
         <button
           type="button"
           onClick={() => handleNavClick(1)}
@@ -111,6 +112,7 @@ export function Navbar({
           </span>
         </button>
 
+        {/* Right Zone: Right Links + Carrinho (N) Pill Action */}
         <div className="flex items-center justify-end gap-2 sm:gap-3 md:gap-[calc(22*var(--u))]">
           <nav
             aria-label="Navegação principal direita"
@@ -133,7 +135,6 @@ export function Navbar({
             })}
           </nav>
 
-          {/* Pedir no WhatsApp — sempre visível na navbar */}
           <a
             href={STORE_INFO.whatsappMessageHref}
             target="_blank"
@@ -170,6 +171,7 @@ export function Navbar({
         </div>
       </div>
 
+      {/* Two Hairline Rules leaving a gap under the centered logo */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-[62px] md:top-[calc(72*var(--u))] left-3 sm:left-4 md:left-[calc(43*var(--u))] h-px bg-current opacity-25"
@@ -181,6 +183,7 @@ export function Navbar({
         style={{ width: 'calc(50% - clamp(86px, 18vw, 185px))' }}
       />
 
+      {/* Mobile Dropdown Navigation — Material 3 Expressive Top Sheet */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.nav

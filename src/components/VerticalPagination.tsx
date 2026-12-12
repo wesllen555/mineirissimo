@@ -2,7 +2,7 @@ import { SECTIONS } from '../data/mineirissimoData';
 
 interface VerticalPaginationProps {
   activeStage: number;
-  onNavigateStage: (stage: 1 | 2 | 3 | 4 | 5) => void;
+  onNavigateStage: (stage: 1 | 2 | 3 | 4 | 5 | 6) => void;
 }
 
 export function VerticalPagination({ activeStage, onNavigateStage }: VerticalPaginationProps) {
@@ -14,7 +14,7 @@ export function VerticalPagination({ activeStage, onNavigateStage }: VerticalPag
       className="fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-end gap-3"
     >
       {SECTIONS.map((section, index) => {
-        const stageNum = (index + 1) as 1 | 2 | 3 | 4 | 5;
+        const stageNum = (index + 1) as 1 | 2 | 3 | 4 | 5 | 6;
         const isActive = stageNum === activeStage;
         return (
           <button

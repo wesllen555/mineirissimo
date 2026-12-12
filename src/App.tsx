@@ -4,19 +4,31 @@ import { MotionConfig, useReducedMotion } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { VerticalPagination } from './components/VerticalPagination';
 import { CartDrawer, CartEntry } from './components/CartDrawer';
+import { PinnedShowcase } from './components/PinnedShowcase';
 import { StagePanels } from './components/stages/StagePanels';
-import { MENU_PRODUCTS, ProductItem } from './data/mineirissimoData';
-import { m3EmphasizedDecel } from './utils/m3Motion';
+import { DERIVADOS, ProductItem, QUERIDINHOS } from './data/mineirissimoData';
+import {
+  m3Emphasized,
+  m3EmphasizedAccel,
+  m3EmphasizedDecel,
+} from './utils/m3Motion';
 
 const CART_STORAGE_KEY = 'mineirissimo_recife_cesta_v1';
-
-type Stage = 1 | 2 | 3 | 4 | 5;
 
 interface ViewportMetrics {
   W: number;
   H: number;
   NAVH: number;
   isCompact: boolean;
+}
+
+function clamp(v: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, v));
+}
+
+function seg(t: number, a: number, b: number): number {
+  if (b === a) return 0;
+  return clamp((t - a) / (b - a), 0, 1);
 }
 
 function computeMetrics(): ViewportMetrics {
@@ -34,7 +46,11 @@ export default function App() {
 
   const [metrics, setMetrics] = useState<ViewportMetrics>(() => computeMetrics());
   const [scrollY, setScrollY] = useState(0);
-  const [activeStage, setActiveStage] = useState<Stage>(1);
+  const [activeStage, setActiveStage] = useState<1 | 2 | 3 | 4 | 5 | 6>(1);
+
+  const [artisanalStepIndex, setArtisanalStepIndex] = useState(0);
+  const [selectedFlavor, setSelectedFlavor] = useState<ProductItem>(QUERIDINHOS[0]);
+  const [selectedDerivative, setSelectedDerivative] = useState<ProductItem>(DERIVADOS[0]);
 
   const [cartItems, setCartItems] = useState<CartEntry[]>(() => {
     try {
@@ -49,17 +65,12 @@ export default function App() {
   const lenisRef = useRef<Lenis | null>(null);
   const metricsRef = useRef<ViewportMetrics>(metrics);
   const scrollYRef = useRef(0);
-  const activeStageRef = useRef<Stage>(1);
+  const activeStageRef = useRef<1 | 2 | 3 | 4 | 5 | 6>(1);
   const reducedMotionRef = useRef<boolean>(shouldReduceMotion);
 
-  // Modelo 01: 5 seções em fluxo normal — sem spacer de 3 telas, sem pão
-  // preso. O cardápio (seção 3) chega em 2 ou 3 rolagens, no máximo.
-  const sec1Ref = useRef<HTMLElement | null>(null);
-  const sec2Ref = useRef<HTMLElement | null>(null);
-  const sec3Ref = useRef<HTMLElement | null>(null);
   const sec4Ref = useRef<HTMLElement | null>(null);
   const sec5Ref = useRef<HTMLElement | null>(null);
-  const sectionRefs = [sec1Ref, sec2Ref, sec3Ref, sec4Ref, sec5Ref];
+  const sec6Ref = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     reducedMotionRef.current = shouldReduceMotion;
@@ -73,6 +84,7 @@ export default function App() {
     }
   }, [cartItems]);
 
+  // Resize handler for --u scale unit & viewport geometry
   useEffect(() => {
     const onResize = () => {
       const next = computeMetrics();
@@ -83,6 +95,7 @@ export default function App() {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
+  // Lock page scroll smoothly when Cart Drawer is open
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
@@ -93,6 +106,7 @@ export default function App() {
     }
   }, [isCartOpen]);
 
+  // Close Cart Drawer on Escape
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isCartOpen) {
@@ -103,6 +117,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isCartOpen]);
 
+  // Initialize continuous Lenis smooth scroll across the entire site
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.1,
@@ -126,14 +141,22 @@ export default function App() {
         setScrollY(nextSc);
       }
 
-      // Seção ativa = a última seção cujo topo já passou de 45% da tela.
-      let nextStage: Stage = 1;
-      sectionRefs.forEach((ref, idx) => {
-        const r = ref.current?.getBoundingClientRect();
-        if (r && r.top <= m.H * 0.45) {
-          nextStage = (idx + 1) as Stage;
-        }
-      });
+      const r4 = sec4Ref.current?.getBoundingClientRect();
+      const r5 = sec5Ref.current?.getBoundingClientRect();
+      const r6 = sec6Ref.current?.getBoundingClientRect();
+
+      let nextStage: 1 | 2 | 3 | 4 | 5 | 6 = 1;
+      if (r6 && r6.top <= m.H * 0.45) {
+        nextStage = 6;
+      } else if (r5 && r5.top <= m.H * 0.45) {
+        nextStage = 5;
+      } else if (r4 && r4.top <= m.H * 0.55) {
+        nextStage = 4;
+      } else if (nextSc >= m.H * 1.35) {
+        nextStage = 3;
+      } else if (nextSc >= m.H * 0.65) {
+        nextStage = 2;
+      }
 
       if (nextStage !== activeStageRef.current) {
         activeStageRef.current = nextStage;
@@ -150,25 +173,60 @@ export default function App() {
       lenis.destroy();
       lenisRef.current = null;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const navigateToStage = useCallback((target: Stage) => {
+  // Direct stage navigation via smooth scroll
+  const navigateToStage = useCallback(
+    (target: 1 | 2 | 3 | 4 | 5 | 6, subAnchor?: string) => {
+      const m = metricsRef.current;
+      const lenis = lenisRef.current;
+      const dur = reducedMotionRef.current ? 0 : 1.0;
+
+      if (target === 1) {
+        lenis?.scrollTo(0, { duration: dur });
+        return;
+      }
+      if (target === 2) {
+        lenis?.scrollTo(Math.round(m.H * 1.0), { duration: dur });
+        return;
+      }
+      if (target === 3) {
+        lenis?.scrollTo(Math.round(m.H * 1.7), { duration: dur });
+        return;
+      }
+
+      if (target === 6 && subAnchor) {
+        const anchorEl = document.getElementById(subAnchor);
+        if (anchorEl) {
+          lenis?.scrollTo(anchorEl, { offset: -m.NAVH - 28, duration: dur });
+          return;
+        }
+      }
+
+      const targetEl =
+        target === 4 ? sec4Ref.current : target === 5 ? sec5Ref.current : sec6Ref.current;
+      if (targetEl) {
+        lenis?.scrollTo(targetEl, { offset: -m.NAVH - 16, duration: dur });
+      }
+    },
+    [],
+  );
+
+  const handleNextSection = useCallback(() => {
     const m = metricsRef.current;
     const lenis = lenisRef.current;
-    const dur = reducedMotionRef.current ? 0 : 1.0;
+    const dur = reducedMotionRef.current ? 0 : 0.95;
 
-    if (target === 1) {
-      lenis?.scrollTo(0, { duration: dur });
-      return;
+    if (scrollYRef.current < m.H * 0.65) {
+      lenis?.scrollTo(Math.round(m.H * 1.0), { duration: dur });
+    } else if (scrollYRef.current < m.H * 1.35) {
+      lenis?.scrollTo(Math.round(m.H * 1.7), { duration: dur });
+    } else if (sec4Ref.current) {
+      lenis?.scrollTo(sec4Ref.current, { offset: -m.NAVH - 16, duration: dur });
     }
-    const targetEl = sectionRefs[target - 1].current;
-    if (targetEl) {
-      lenis?.scrollTo(targetEl, { offset: -m.NAVH - 16, duration: dur });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Cart handlers
   const handleAddToCart = (product: ProductItem) => {
     setCartItems((prev) => {
       const existing = prev.find((item) => item.product.id === product.id);
@@ -204,9 +262,29 @@ export default function App() {
   const { W, H, isCompact } = metrics;
   const totalCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
+  // Showcase Stages 1–3 timeline:
+  // 0 .. 0.65H = Stage 1 fixed | 0.65H .. 1.35H = Stage 2 fixed | 1.35H .. 2.0H = Stage 3 fixed
+  // 2.0H .. 2.65H = Section 3 gently rises underneath the pão (z-10 < z-20)
+  // 2.0H .. 3.0H = Section 4 (z-30 > z-20) scrolls naturally up over the pão while pão fades out
+  const showcaseSpacerHeight = Math.round(H * 3.0);
+  const showcaseStage: 1 | 2 | 3 =
+    scrollY >= H * 1.35 ? 3 : scrollY >= H * 0.65 ? 2 : 1;
+
+  const s3ExitProgress = seg(scrollY, H * 2.0, H * 2.65);
+  const s3RiseY = -m3Emphasized(s3ExitProgress) * (isCompact ? H * 0.24 : H * 0.28);
+  const s3RiseOpacity = 1 - m3EmphasizedAccel(seg(s3ExitProgress, 0.12, 0.92));
+
+  // Pão fica fixo até a Seção 4 (Sabores) chegar: some suavemente enquanto a Seção 4 sobe,
+  // terminando o fade quando a Seção 4 ocupa a tela — sem corte no meio da imagem
+  const paoOpacity = 1 - m3Emphasized(seg(scrollY, H * 2.4, H * 3.0));
+
+  // Continuous 0.0 -> 3.0 progress for Part 1 pão de queijo state & motion
+  const seqProgress = clamp((scrollY / (H * 2.65)) * 3.0, 0, 3);
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-x-clip bg-[#FADADD]">
+        {/* Pinned Solid Nav Bar with consistent #FADADD background */}
         <Navbar
           cartCount={totalCount}
           navTheme="cream1"
@@ -215,30 +293,53 @@ export default function App() {
           onNavigateStage={navigateToStage}
         />
 
+        {/* Layer 2 (z-20): Fixed Part 1 Pão de Queijo — state changes on scroll, fades out as Section 4 arrives */}
+        <PinnedShowcase
+          W={W}
+          H={H}
+          activeStage={activeStage}
+          seqProgress={seqProgress}
+          paoOpacity={paoOpacity}
+          isCompact={isCompact}
+          artisanalStepIndex={artisanalStepIndex}
+          onSelectArtisanalStep={setArtisanalStepIndex}
+        />
+
+        {/* Layer 1 (z-10 Fixed Stages 1-3) + Layer 3 (z-30 Normal Scroll Sections 4-6 & Footer) */}
         <StagePanels
           W={W}
           H={H}
-          scrollY={scrollY}
           activeStage={activeStage}
+          showcaseStage={showcaseStage}
+          showcaseSpacerHeight={showcaseSpacerHeight}
+          s3RiseY={s3RiseY}
+          s3RiseOpacity={s3RiseOpacity}
           isCompact={isCompact}
           cartCount={totalCount}
           onOpenCart={() => setIsCartOpen(true)}
+          artisanalStepIndex={artisanalStepIndex}
+          onSelectArtisanalStep={setArtisanalStepIndex}
+          selectedFlavor={selectedFlavor}
+          onSelectFlavor={setSelectedFlavor}
+          selectedDerivative={selectedDerivative}
+          onSelectDerivative={setSelectedDerivative}
           onAddToCart={handleAddToCart}
+          onNextSection={handleNextSection}
           onNavigateStage={navigateToStage}
-          sec1Ref={sec1Ref}
-          sec2Ref={sec2Ref}
-          sec3Ref={sec3Ref}
           sec4Ref={sec4Ref}
           sec5Ref={sec5Ref}
+          sec6Ref={sec6Ref}
         />
 
+        {/* Fixed 6-Dot Vertical Pagination on Desktop Right Edge */}
         <VerticalPagination activeStage={activeStage} onNavigateStage={navigateToStage} />
 
+        {/* Carrinho Drawer */}
         <CartDrawer
           isOpen={isCartOpen}
           items={cartItems}
           onClose={() => setIsCartOpen(false)}
-          onExploreSabores={() => navigateToStage(3)}
+          onExploreSabores={() => navigateToStage(4)}
           onUpdateQty={handleUpdateQty}
           onRemoveItem={handleRemoveItem}
           onClearCart={handleClearCart}
@@ -247,6 +348,3 @@ export default function App() {
     </MotionConfig>
   );
 }
-
-// Re-export para compatibilidade com imports antigos.
-export { MENU_PRODUCTS };
