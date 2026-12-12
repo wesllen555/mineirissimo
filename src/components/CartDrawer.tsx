@@ -105,7 +105,7 @@ export function CartDrawer({
                 type="button"
                 onClick={handleClose}
                 aria-label="Fechar carrinho"
-                className="inline-flex items-center gap-1.5 h-10 px-3 rounded-full border border-[#39271E]/25 bg-[#EFE2CF]/60 hover:bg-[#39271E]/10 active:scale-95 text-xs font-semibold text-[#39271E] m3-surface-transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C292B]"
+                className="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-full border border-[#39271E]/25 bg-[#EFE2CF]/60 hover:bg-[#39271E]/10 active:scale-95 text-sm font-semibold text-[#39271E] m3-surface-transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C292B]"
               >
                 <span>Fechar</span>
                 <X className="w-4 h-4" />
