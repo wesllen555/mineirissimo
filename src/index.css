@@ -5,8 +5,8 @@
   --font-display: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --color-creme: #F5EBDD;
-  --color-creme-2: #F8F1E7;
+  --color-creme: #FADADD;
+  --color-creme-2: #FCE8EC;
   --color-vinho: #8C292B;
   --color-terracota: #B86638;
   --color-cafe: #39271E;
@@ -40,7 +40,7 @@
   html,
   body {
     font-family: var(--font-sans);
-    background-color: #F5EBDD;
+    background-color: #FADADD;
     color: #2A0F0D;
     overflow-x: clip;
   }
@@ -69,7 +69,7 @@
 
 /* Morello House inspired radial background layers */
 .bg-stage-1 {
-  background: radial-gradient(70% 70% at 42% 48%, #F8F0E5 0%, #F5EBDD 55%, #EADCC8 100%);
+  background: radial-gradient(70% 70% at 42% 48%, #FCE8EC 0%, #FADADD 55%, #F4C3CD 100%);
 }
 
 .bg-stage-2 {
@@ -77,7 +77,7 @@
 }
 
 .bg-stage-3 {
-  background: radial-gradient(70% 70% at 42% 48%, #FBF6EE 0%, #F8F1E7 55%, #EFE3D2 100%);
+  background: radial-gradient(70% 70% at 42% 48%, #FCE8EC 0%, #FCE8EC 55%, #F4C3CD 100%);
 }
 
 .bg-stage-4 {
