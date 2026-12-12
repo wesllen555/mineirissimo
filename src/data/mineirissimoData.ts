@@ -1,3 +1,21 @@
+import {
+  IMG_COALHO,
+  IMG_EMPANADO_PARMESAO,
+  IMG_QUEIJO_DO_REINO,
+  IMG_ROMEU_JULIETA,
+  IMG_TRADICIONAL,
+  IMG_ZERO_LACTOSE,
+} from './productImages';
+import {
+  IMG_BAGUETE as IMG_BAGUETE_D,
+  IMG_COXINHA as IMG_COXINHA_D,
+  IMG_CROSTATA as IMG_CROSTATA_D,
+  IMG_PIZZA as IMG_PIZZA_D,
+  IMG_TORTINHA as IMG_TORTINHA_D,
+  IMG_WAFFLE as IMG_WAFFLE_D,
+} from './productImagesDerivados';
+import { IMG_HISTORIA_LOJA, IMG_PREPARO_CASA } from './sectionImages';
+
 export interface ProductItem {
   id: string;
   name: string;
@@ -43,6 +61,8 @@ export const IMAGES = {
   derivadosCoxinha: SEQUENCE_FRAMES[3],
   derivadosPizza: SEQUENCE_FRAMES[3],
   floatingPao: SEQUENCE_FRAMES[0],
+  historia: IMG_HISTORIA_LOJA,
+  preparo: IMG_PREPARO_CASA,
 } as const;
 
 export const SECTIONS: SectionAnchor[] = [
@@ -115,7 +135,7 @@ export const QUERIDINHOS: ProductItem[] = [
     ingredients: 'Polvilho doce e azedo, queijo meia cura ralado, ovos frescos, leite, óleo vegetal e sal.',
     prepAirFryer: '180°C por 12 a 15 minutos, direto do freezer (sem descongelar e sem encostar um no outro).',
     prepForno: 'Forno pré-aquecido a 200°C por 25 a 30 minutos até ficar dourado.',
-    image: SEQUENCE_FRAMES[2],
+    image: IMG_TRADICIONAL,
     imageAlt: 'Pão de queijo tradicional mineiro aberto com queijo derretido e fumaça quente',
   },
   {
@@ -131,7 +151,7 @@ export const QUERIDINHOS: ProductItem[] = [
     ingredients: 'Massa tradicional de polvilho e queijo meia cura recheada com goiabada cremosa artesanal.',
     prepAirFryer: '180°C por 13 a 15 minutos. Espera 2 minutos antes de morder pra não queimar a língua na goiabada.',
     prepForno: 'Forno pré-aquecido a 190°C–200°C por 25 minutos em forma sem untar.',
-    image: SEQUENCE_FRAMES[2],
+    image: IMG_ROMEU_JULIETA,
     imageAlt: 'Pão de queijo artesanal aberto ao meio com recheio cremoso',
   },
   {
@@ -147,7 +167,7 @@ export const QUERIDINHOS: ProductItem[] = [
     ingredients: 'Polvilho selecionado, Queijo do Reino curado ralado, queijo minas padrão, ovos, leite e sal.',
     prepAirFryer: '180°C por 12 a 14 minutos direto do congelador.',
     prepForno: 'Forno pré-aquecido a 200°C por 24 a 28 minutos até dourar a casca.',
-    image: SEQUENCE_FRAMES[2],
+    image: IMG_QUEIJO_DO_REINO,
     imageAlt: 'Pão de queijo do Reino aberto com queijo derretido',
   },
   {
@@ -163,7 +183,7 @@ export const QUERIDINHOS: ProductItem[] = [
     ingredients: 'Polvilho doce e azedo, queijo coalho nordestino de qualidade, ovos frescos, leite, óleo e sal.',
     prepAirFryer: '185°C por 12 a 15 minutos até os pedacinhos de coalho darem uma tostada.',
     prepForno: 'Forno pré-aquecido a 200°C por 25 minutos até dourar.',
-    image: SEQUENCE_FRAMES[2],
+    image: IMG_COALHO,
     imageAlt: 'Pão de queijo de coalho artesanal quentinho',
   },
   {
@@ -179,7 +199,7 @@ export const QUERIDINHOS: ProductItem[] = [
     ingredients: 'Massa tradicional de queijo minas envolta em queijo parmesão curado ralado grosso.',
     prepAirFryer: '180°C por 12 minutos — fica de olho porque o parmesão de fora doura rápido.',
     prepForno: 'Forno pré-aquecido a 190°C por 22 a 26 minutos até a casca ficar bem crocante.',
-    image: SEQUENCE_FRAMES[2],
+    image: IMG_EMPANADO_PARMESAO,
     imageAlt: 'Pão de queijo empanado com queijo parmesão crocante',
   },
   {
@@ -195,7 +215,7 @@ export const QUERIDINHOS: ProductItem[] = [
     ingredients: 'Polvilho selecionado, queijo curado zero lactose, leite zero lactose, ovos frescos, óleo vegetal e sal.',
     prepAirFryer: '180°C por 12 a 14 minutos direto do congelador.',
     prepForno: 'Forno pré-aquecido a 200°C por 25 minutos.',
-    image: SEQUENCE_FRAMES[2],
+    image: IMG_ZERO_LACTOSE,
     imageAlt: 'Pão de queijo zero lactose dourado e aerado',
   },
 ];
@@ -214,7 +234,7 @@ export const DERIVADOS: ProductItem[] = [
     ingredients: 'Massa de polvilho e queijo minas curado, peito de frango desfiado, temperos naturais da casa.',
     prepAirFryer: '180°C por 14 a 16 minutos direto do congelador até a casquinha dourar.',
     prepForno: 'Forno pré-aquecido a 200°C por 28 a 32 minutos.',
-    image: SEQUENCE_FRAMES[3],
+    image: IMG_COXINHA_D,
     imageAlt: 'Pão de queijo aberto com queijo derretendo e fumaça quente',
   },
   {
@@ -230,7 +250,7 @@ export const DERIVADOS: ProductItem[] = [
     ingredients: 'Base de polvilho e queijo curado, molho de tomate artesanal, muçarela e ervas selecionadas.',
     prepAirFryer: '180°C por 8 a 10 minutos (tamanho individual) até o queijo de cima borbulhar.',
     prepForno: 'Forno pré-aquecido a 210°C por 15 a 18 minutos.',
-    image: SEQUENCE_FRAMES[3],
+    image: IMG_PIZZA_D,
     imageAlt: 'Massa artesanal de pão de queijo aberta com queijo derretendo',
   },
   {
@@ -246,7 +266,7 @@ export const DERIVADOS: ProductItem[] = [
     ingredients: 'Massa clássica de polvilho escaldado com queijo curado e queijo gratinado por cima.',
     prepAirFryer: '180°C por 12 minutos (se não couber inteira no cesto, corta no meio antes).',
     prepForno: 'Forno pré-aquecido a 200°C por 25 minutos.',
-    image: SEQUENCE_FRAMES[3],
+    image: IMG_BAGUETE_D,
     imageAlt: 'Pão de queijo artesanal aberto mostrando textura interna elástica',
   },
   {
@@ -262,7 +282,7 @@ export const DERIVADOS: ProductItem[] = [
     ingredients: 'Polvilho doce e azedo, queijo meia cura, ovos frescos, leite e manteiga.',
     prepAirFryer: '180°C por 5 a 7 minutos direto do freezer só pra voltar a ficar crocante.',
     prepForno: 'Forno pré-aquecido a 200°C por 10 a 12 minutos direto na grelha.',
-    image: SEQUENCE_FRAMES[3],
+    image: IMG_WAFFLE_D,
     imageAlt: 'Derivado de massa de pão de queijo dourado',
   },
   {
@@ -278,7 +298,7 @@ export const DERIVADOS: ProductItem[] = [
     ingredients: 'Polvilho selecionado, queijo curado ralado fino, manteiga e toque de ervas.',
     prepAirFryer: '175°C por 6 a 8 minutos até ficar bem sequinha.',
     prepForno: 'Forno pré-aquecido a 190°C por 12 a 15 minutos.',
-    image: SEQUENCE_FRAMES[3],
+    image: IMG_CROSTATA_D,
     imageAlt: 'Massa crocante de queijo assada',
   },
   {
@@ -294,7 +314,7 @@ export const DERIVADOS: ProductItem[] = [
     ingredients: 'Base de polvilho e manteiga, creme artesanal de Queijo do Reino curado e toque de noz-moscada.',
     prepAirFryer: '175°C por 12 a 14 minutos até dourar em cima.',
     prepForno: 'Forno pré-aquecido a 190°C por 22 a 25 minutos.',
-    image: SEQUENCE_FRAMES[3],
+    image: IMG_TORTINHA_D,
     imageAlt: 'Recheio cremoso de queijo derretendo',
   },
 ];
