@@ -138,6 +138,7 @@ export function KeyedShowcaseCanvas({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [webglUnsupported, setWebglUnsupported] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
+  const [posterVisible, setPosterVisible] = useState(true);
   const shouldReduceMotion = useReducedMotion() ?? false;
 
   const progressRef = useRef(progress);
@@ -154,6 +155,7 @@ export function KeyedShowcaseCanvas({
       const check = paoVideoFrames.getFramePair(progressRef.current / 3.0);
       if (check.ready) {
         setVideoReady(true);
+        setPosterVisible(false);
       }
     });
     return unsub;
@@ -333,12 +335,22 @@ export function KeyedShowcaseCanvas({
   }
 
   return (
-    <canvas
-      ref={canvasRef}
-      role="img"
-      aria-label="Frames de vídeo de um pão de queijo artesanal sendo aberto lentamente com queijo derretendo e fumaça quente subindo"
-      data-video-ready={videoReady ? 'true' : 'false'}
-      className={className}
-    />
+    <div className={`relative ${className}`}>
+      {/* Poster estático: o pão aparece na hora, antes do vídeo decodificar */}
+      <img
+        src={SEQUENCE_FRAMES[0]}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-contain transition-opacity duration-500"
+        style={{ opacity: posterVisible ? 1 : 0 }}
+      />
+      <canvas
+        ref={canvasRef}
+        role="img"
+        aria-label="Frames de vídeo de um pão de queijo artesanal sendo aberto lentamente com queijo derretendo e fumaça quente subindo"
+        data-video-ready={videoReady ? 'true' : 'false'}
+        className="relative h-full w-full block"
+      />
+    </div>
   );
 }
