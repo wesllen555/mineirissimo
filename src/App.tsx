@@ -282,8 +282,8 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen overflow-x-clip bg-[#F5EBDD]">
-        {/* Pinned Solid Nav Bar with consistent #F5EBDD background */}
+      <div className="relative min-h-screen overflow-x-clip bg-[#FADADD]">
+        {/* Pinned Solid Nav Bar with consistent #FADADD background */}
         <Navbar
           cartCount={totalCount}
           navTheme="cream1"
