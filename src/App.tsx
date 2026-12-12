@@ -6,7 +6,7 @@ import { VerticalPagination } from './components/VerticalPagination';
 import { CartDrawer, CartEntry } from './components/CartDrawer';
 import { PinnedShowcase } from './components/PinnedShowcase';
 import { StagePanels } from './components/stages/StagePanels';
-import { DERIVADOS, ProductItem, QUERIDINHOS } from './data/mineirissimoData';
+import { DERIVADOS, MENU_PRODUCTS, ProductItem, QUERIDINHOS } from './data/mineirissimoData';
 import {
   m3Emphasized,
   m3EmphasizedAccel,
@@ -55,7 +55,15 @@ export default function App() {
   const [cartItems, setCartItems] = useState<CartEntry[]>(() => {
     try {
       const saved = window.localStorage.getItem(CART_STORAGE_KEY);
-      return saved ? (JSON.parse(saved) as CartEntry[]) : [];
+      if (!saved) return [];
+      const stored: unknown = JSON.parse(saved);
+      if (!Array.isArray(stored)) return [];
+      return stored.flatMap((entry: CartEntry | null) => {
+        const product = MENU_PRODUCTS.find((item) => item.id === entry?.product?.id);
+        return product && entry && Number.isSafeInteger(entry.quantity) && entry.quantity > 0
+          ? [{ product, quantity: entry.quantity }]
+          : [];
+      });
     } catch {
       return [];
     }
@@ -255,10 +263,6 @@ export default function App() {
     setCartItems((prev) => prev.filter((item) => item.product.id !== productId));
   };
 
-  const handleClearCart = () => {
-    setCartItems([]);
-  };
-
   const { W, H, isCompact } = metrics;
   const totalCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -342,7 +346,6 @@ export default function App() {
           onExploreSabores={() => navigateToStage(4)}
           onUpdateQty={handleUpdateQty}
           onRemoveItem={handleRemoveItem}
-          onClearCart={handleClearCart}
         />
       </div>
     </MotionConfig>

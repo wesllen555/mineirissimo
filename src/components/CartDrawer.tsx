@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { ProductItem, STORE_INFO } from '../data/mineirissimoData';
 import { M3_EASE_ACCEL, M3_EASE_DECEL } from '../utils/m3Motion';
+import { buildWhatsAppOrderLink, formatBRL, hasFixedPrice, summarizeOrder } from '../utils/whatsappOrder';
 import { KeyedProductImage } from './KeyedProductImage';
 
 export interface CartEntry {
@@ -17,14 +18,6 @@ interface CartDrawerProps {
   onExploreSabores: () => void;
   onUpdateQty: (productId: string, delta: number) => void;
   onRemoveItem: (productId: string) => void;
-  onClearCart: () => void;
-}
-
-function formatBRL(value: number): string {
-  return value.toLocaleString('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-  });
 }
 
 export function CartDrawer({
@@ -34,25 +27,12 @@ export function CartDrawer({
   onExploreSabores,
   onUpdateQty,
   onRemoveItem,
-  onClearCart,
 }: CartDrawerProps) {
-  const [completedOrderTotal, setCompletedOrderTotal] = useState<number | null>(null);
+  const [notes, setNotes] = useState('');
   const shouldReduceMotion = useReducedMotion();
-
-  const estimatedTotal = items.reduce(
-    (sum, entry) => sum + entry.product.price * entry.quantity,
-    0,
-  );
-
-  const handleCheckout = () => {
-    setCompletedOrderTotal(estimatedTotal);
-    onClearCart();
-  };
-
-  const handleClose = () => {
-    setCompletedOrderTotal(null);
-    onClose();
-  };
+  const { subtotal, hasPendingPrices } = summarizeOrder(items);
+  const orderHref = buildWhatsAppOrderLink(STORE_INFO.whatsappHref, items, notes);
+  const handleClose = onClose;
 
   const handleExploreSabores = () => {
     handleClose();
@@ -115,52 +95,7 @@ export function CartDrawer({
             {/* Body */}
             <div className="flex-1 overflow-y-auto overflow-x-hidden no-scrollbar px-5 sm:px-6 py-5 sm:py-6">
               <AnimatePresence mode="wait">
-                {completedOrderTotal !== null ? (
-                  <motion.div
-                    key="checkout-success"
-                    initial={{ opacity: 0, y: 18, scale: 0.96 }}
-                    animate={{
-                      opacity: [0, 1],
-                      y: [18, -2, 0],
-                      scale: [0.96, 1.01, 1],
-                    }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.38, ease: M3_EASE_DECEL }}
-                    className="h-full flex flex-col items-center justify-center text-center space-y-5 py-8"
-                  >
-                    <p className="font-editorial italic text-sm uppercase tracking-[0.16em] text-[#8C292B]">
-                      Simulação feita — falta só 1 clique
-                    </p>
-                    <h3 className="font-editorial text-3xl sm:text-4xl font-bold text-[#39271E]">
-                      Ô trem bão!
-                    </h3>
-                    <p className="text-sm sm:text-base text-[#39271E]/80 max-w-xs leading-relaxed">
-                      Seu pedido deu cerca de{' '}
-                      <strong className="text-[#39271E] tabular-nums">
-                        {formatBRL(completedOrderTotal)}
-                      </strong>
-                      . Como o forno não liga sozinho pela internet, clica no botão vermelho aqui
-                      embaixo pra pedir de verdade no WhatsApp dos Aflitos.
-                    </p>
-                    <div className="pt-2 flex flex-col gap-3 w-full max-w-xs">
-                      <a
-                        href={STORE_INFO.whatsappHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-full bg-[#8C292B] text-[#F5EBDD] text-xs sm:text-sm font-semibold uppercase tracking-wide hover:bg-[#39271E] active:scale-[0.98] m3-surface-transition text-center shadow-md"
-                      >
-                        Clica pra pedir no WhatsApp →
-                      </a>
-                      <button
-                        type="button"
-                        onClick={handleClose}
-                        className="inline-flex items-center justify-center min-h-[46px] px-6 py-3 rounded-full border border-[#39271E]/25 text-sm font-semibold text-[#39271E] hover:bg-[#39271E]/5 active:scale-[0.98] m3-surface-transition cursor-pointer"
-                      >
-                        Voltar para o cardápio
-                      </button>
-                    </div>
-                  </motion.div>
-                ) : items.length === 0 ? (
+                {items.length === 0 ? (
                   <motion.div
                     key="cart-empty"
                     initial={{ opacity: 0, y: 14 }}
@@ -256,7 +191,7 @@ export function CartDrawer({
                           </div>
 
                           <span className="text-sm font-bold text-[#39271E] tabular-nums">
-                            {product.price > 0
+                            {hasFixedPrice(product)
                               ? formatBRL(product.price * quantity)
                               : 'A confirmar'}
                           </span>
@@ -271,26 +206,41 @@ export function CartDrawer({
             </div>
 
             {/* Footer Summary & Checkout */}
-            {items.length > 0 && completedOrderTotal === null && (
+            {items.length > 0 && (
               <div className="px-5 sm:px-6 pt-3.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-[#39271E]/15 bg-[#EFE2CF]/75 space-y-2.5">
-                <div className="flex items-baseline justify-between">
+                <label htmlFor="cart-notes" className="block text-xs font-semibold">
+                  Observações (opcional)
+                </label>
+                <input
+                  id="cart-notes"
+                  type="text"
+                  value={notes}
+                  maxLength={250}
+                  onChange={(event) => setNotes(event.target.value)}
+                  placeholder="Ex.: sabor da pizza ou preferência de retirada"
+                  className="w-full min-h-11 rounded-xl border border-[#39271E]/25 bg-[#F5EBDD] px-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C292B]"
+                />
+                <div className="flex items-baseline justify-between gap-2">
                   <span className="text-sm text-[#39271E]/80">
-                    Total estimado (referência)
+                    {hasPendingPrices ? 'Subtotal dos itens com preço' : 'Subtotal estimado'}
                   </span>
-                  <span className="font-editorial text-2xl font-bold text-[#39271E] tabular-nums">
-                    {estimatedTotal > 0 ? formatBRL(estimatedTotal) : 'A confirmar'}
+                  <span className="font-editorial text-xl font-bold tabular-nums whitespace-nowrap">
+                    {subtotal > 0 ? formatBRL(subtotal) : 'A confirmar'}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#39271E]/70">
-                  Clica embaixo pra fechar a simulação e abrir o botão do WhatsApp da loja:
+                <p id="cart-whatsapp-help" className="text-xs leading-relaxed text-[#39271E]/80">
+                  {hasPendingPrices ? 'Alguns preços dependem de confirmação. ' : ''}
+                  Revise e envie a mensagem no WhatsApp. A loja confirma o valor final e a entrega.
                 </p>
-                <button
-                  type="button"
-                  onClick={handleCheckout}
-                  className="w-full min-h-[48px] py-3.5 px-6 rounded-full bg-[#8C292B] text-[#F5EBDD] hover:bg-[#39271E] active:scale-[0.98] transition-all font-semibold text-sm cursor-pointer shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C292B]"
+                <a
+                  href={orderHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="cart-whatsapp-help"
+                  className="w-full min-h-[48px] flex items-center justify-center py-3 px-4 rounded-full bg-[#8C292B] text-[#F5EBDD] hover:bg-[#39271E] active:scale-[0.98] transition-all font-semibold text-sm shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C292B]"
                 >
-                  Calcular e ir pro WhatsApp →
-                </button>
+                  Continuar no WhatsApp →
+                </a>
               </div>
             )}
           </motion.aside>
