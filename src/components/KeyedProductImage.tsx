@@ -1,0 +1,56 @@
+import { useEffect, useState } from 'react';
+import { getKeyedPngUrl } from '../utils/chromaKey';
+
+interface KeyedProductImageProps {
+  src: string;
+  alt: string;
+  className?: string;
+  fallbackLabel?: string;
+}
+
+export function KeyedProductImage({
+  src,
+  alt,
+  className = '',
+  fallbackLabel = 'Mineiríssimo Recife',
+}: KeyedProductImageProps) {
+  const [resolvedSrc, setResolvedSrc] = useState<string | null>(null);
+  const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    setHasError(false);
+    getKeyedPngUrl(src).then((url) => {
+      if (active) setResolvedSrc(url);
+    });
+    return () => {
+      active = false;
+    };
+  }, [src]);
+
+  if (hasError) {
+    return (
+      <div
+        role="img"
+        aria-label={alt}
+        className={`flex items-center justify-center text-center text-xs font-medium text-[#39271E] ${className}`}
+      >
+        {fallbackLabel}
+      </div>
+    );
+  }
+
+  if (!resolvedSrc) {
+    return <div aria-hidden="true" className={className} />;
+  }
+
+  return (
+    <img
+      src={resolvedSrc}
+      alt={alt}
+      referrerPolicy="no-referrer"
+      onError={() => setHasError(true)}
+      className={className}
+    />
+  );
+}

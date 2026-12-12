@@ -1,0 +1,8 @@
+{
+  "name": "Mineiríssimo Recife",
+  "description": "Pão de queijo artesanal e derivados desde 2010 nos Aflitos, Recife-PE. Feito com capricho, tradição mineira e massa sem glúten.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

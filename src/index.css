@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@theme {
+  --font-prata: "Prata", Georgia, serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-creme: #F5EBDD;
+  --color-creme-2: #F8F1E7;
+  --color-vinho: #8C292B;
+  --color-terracota: #B86638;
+  --color-cafe: #39271E;
+  --color-escuro: #241710;
+  --color-ink: #2A0F0D;
+}
+
+:root {
+  --u: 1px;
+  /* Google Material 3 Motion Tokens */
+  --m3-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --m3-ease-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --m3-ease-accel: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --m3-duration-short: 200ms;
+  --m3-duration-medium: 350ms;
+  --m3-duration-long: 500ms;
+}
+
+@layer base {
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #F5EBDD;
+    color: #2A0F0D;
+    overflow-x: clip;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .font-prata {
+    font-family: var(--font-prata);
+  }
+
+  .font-editorial {
+    font-family: var(--font-display);
+  }
+}
+
+/* Morello House inspired radial background layers */
+.bg-stage-1 {
+  background: radial-gradient(70% 70% at 42% 48%, #F8F0E5 0%, #F5EBDD 55%, #EADCC8 100%);
+}
+
+.bg-stage-2 {
+  background: radial-gradient(70% 70% at 42% 52%, #9A3234 0%, #8C292B 55%, #762022 100%);
+}
+
+.bg-stage-3 {
+  background: radial-gradient(70% 70% at 42% 48%, #FBF6EE 0%, #F8F1E7 55%, #EFE3D2 100%);
+}
+
+.bg-stage-4 {
+  background: radial-gradient(75% 75% at 40% 55%, #C67343 0%, #B86638 58%, #8F4A23 100%);
+}
+
+.bg-stage-5 {
+  background: radial-gradient(75% 75% at 40% 55%, #4A3327 0%, #39271E 60%, #241710 100%);
+}
+
+.floor-shadow {
+  background: radial-gradient(
+    closest-side,
+    rgba(60, 30, 15, 0.42),
+    rgba(60, 30, 15, 0.18) 55%,
+    rgba(60, 30, 15, 0)
+  );
+  filter: blur(6px);
+  border-radius: 50%;
+}
+
+/* Google Material 3 Keyframe Animations (GPU transform & opacity only) */
+@keyframes slow-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes m3-float-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -4.5px, 0);
+  }
+}
+
+@keyframes m3-ring-pulse {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.03) rotate(18deg);
+  }
+}
+
+@keyframes m3-pill-pop {
+  0% {
+    transform: scale(0.95);
+  }
+  55% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes m3-callout-reveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.94);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -1px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 42s linear infinite;
+}
+
+.animate-m3-float {
+  animation: m3-float-breathe 4.4s var(--m3-ease-emphasized) infinite;
+}
+
+.animate-m3-ring {
+  animation: m3-ring-pulse 7.5s var(--m3-ease-emphasized) infinite;
+}
+
+.animate-m3-pill-pop {
+  animation: m3-pill-pop var(--m3-duration-medium) var(--m3-ease-decel);
+}
+
+.animate-m3-callout {
+  animation: m3-callout-reveal var(--m3-duration-long) var(--m3-ease-decel) both;
+}
+
+.m3-surface-transition {
+  transition-property: background-color, color, border-color, transform, opacity, box-shadow;
+  transition-duration: var(--m3-duration-medium);
+  transition-timing-function: var(--m3-ease-emphasized);
+}
+
+.organic-shadow {
+  filter: drop-shadow(0 28px 46px rgba(36, 23, 16, 0.24));
+}
+
+.organic-shadow-dark {
+  filter: drop-shadow(0 30px 55px rgba(15, 8, 4, 0.52));
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slow-spin,
+  .animate-m3-float,
+  .animate-m3-ring,
+  .animate-m3-pill-pop,
+  .animate-m3-callout {
+    animation: none !important;
+  }
+}
