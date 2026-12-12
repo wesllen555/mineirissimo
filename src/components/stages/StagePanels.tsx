@@ -96,6 +96,12 @@ export function StagePanels({
 
   const currentArtisanal = ARTISANAL_STEPS[artisanalStepIndex];
   const showcaseVisible = showcaseScrollY < showcaseSpacerHeight;
+  const brandScroll = showcaseScrollY / Math.max(1, H);
+  const brushReveal = Math.min(1, Math.max(0, (brandScroll - 0.36) / 0.52));
+  const brushOpacity =
+    0.78 *
+    Math.min(1, brushReveal * 4) *
+    (1 - Math.min(1, Math.max(0, (brandScroll - 0.86) / 0.45)));
   const maskX = isCompact ? W * 0.50 : W * 0.39;
   const maskY = isCompact ? H * 0.19 : H * 0.47;
   const breadSize = isCompact ? paoCompactSize : Math.min(W * 0.36, 500);
@@ -114,6 +120,37 @@ export function StagePanels({
         aria-hidden="true"
         className="fixed inset-0 z-0 pointer-events-none bg-[#F5EBDD]"
       />
+
+      {/* Um único gesto da marca na passagem da abertura para o preparo. */}
+      {!reduceMotion && brushOpacity > 0 && (
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          data-brand-brush=""
+          viewBox="0 0 570 300"
+          className="pointer-events-none fixed z-[4] h-auto -translate-x-1/2 -translate-y-1/2"
+          style={{
+            left: isCompact ? '50vw' : '39vw',
+            top: isCompact ? '19vh' : '47vh',
+            width: isCompact ? 'min(105vw, 410px)' : 'min(61vw, 850px)',
+            clipPath: `inset(0 ${(1 - brushReveal) * 100}% 0 0)`,
+            opacity: brushOpacity,
+          }}
+        >
+          <defs>
+            <linearGradient id="mine-brand-brush-color" x1="0%" y1="75%" x2="100%" y2="8%">
+              <stop offset="0%" stopColor="#792222" />
+              <stop offset="46%" stopColor="#A52F25" />
+              <stop offset="82%" stopColor="#E15F0A" />
+              <stop offset="100%" stopColor="#E9AF38" />
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#mine-brand-brush-color)"
+            d="M 16,265 C 79,200 163,157 252,132 C 334,109 439,59 554,23 C 566,19 568,25 551,34 C 466,69 423,112 358,144 C 267,188 175,187 100,227 C 64,246 36,262 16,265 Z"
+          />
+        </svg>
+      )}
 
       {/* ==================== LAYER 1: FIXED SHOWCASE PART 2 (STAGES 1–3 ONLY, z-10 BELOW PÃO z-20) ==================== */}
       {showcaseVisible && (
@@ -174,7 +211,7 @@ export function StagePanels({
                       <button
                         type="button"
                         onClick={() => onNavigateStage(4)}
-                        className="w-full min-h-[46px] px-6 rounded-full border-[1.5px] border-[#2A0F0D] bg-[#2A0F0D] text-[#F5EBDD] text-xs font-semibold tracking-[0.12em] uppercase shadow-md hover:bg-[#8C292B] hover:border-[#8C292B] active:scale-[0.98] m3-surface-transition cursor-pointer"
+                        className="w-full min-h-[46px] px-6 rounded-full border-[1.5px] border-[#792222] bg-[#792222] text-[#F5EBDD] text-xs font-semibold tracking-[0.12em] uppercase shadow-md hover:bg-[#5E1218] hover:border-[#5E1218] active:scale-[0.98] m3-surface-transition cursor-pointer"
                       >
                         Quero experimentar →
                       </button>
@@ -227,7 +264,7 @@ export function StagePanels({
                         <button
                           type="button"
                           onClick={() => onNavigateStage(4)}
-                          className="h-[calc(50*var(--u))] px-[calc(34*var(--u))] rounded-full border-[1.5px] border-[#2A0F0D] text-[calc(14*var(--u))] font-semibold tracking-[0.15em] uppercase text-[#2A0F0D] hover:bg-[#2A0F0D] hover:text-[#F5EBDD] m3-surface-transition cursor-pointer whitespace-nowrap"
+                          className="h-[calc(50*var(--u))] px-[calc(34*var(--u))] rounded-full border-[1.5px] border-[#792222] bg-[#792222] text-[calc(14*var(--u))] font-semibold tracking-[0.15em] uppercase text-[#F5EBDD] hover:bg-[#5E1218] hover:text-[#F5EBDD] m3-surface-transition cursor-pointer whitespace-nowrap"
                         >
                           Quero experimentar
                         </button>
