@@ -155,18 +155,6 @@ export function Navbar({
         </div>
       </div>
 
-      {/* Two Hairline Rules leaving a gap under the centered logo */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[62px] md:top-[calc(72*var(--u))] left-3 sm:left-4 md:left-[calc(43*var(--u))] h-px bg-current opacity-25"
-        style={{ width: 'calc(50% - clamp(86px, 18vw, 185px))' }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[62px] md:top-[calc(72*var(--u))] right-3 sm:right-4 md:right-[calc(43*var(--u))] h-px bg-current opacity-25"
-        style={{ width: 'calc(50% - clamp(86px, 18vw, 185px))' }}
-      />
-
       {/* Mobile Dropdown Navigation — Material 3 Expressive Top Sheet */}
       <AnimatePresence>
         {mobileMenuOpen && (
