@@ -256,7 +256,9 @@ export function CartDrawer({
                           </div>
 
                           <span className="text-sm font-bold text-[#39271E] tabular-nums">
-                            {formatBRL(product.price * quantity)}
+                            {product.price > 0
+                              ? formatBRL(product.price * quantity)
+                              : 'A confirmar'}
                           </span>
                         </div>
                       </div>
@@ -276,7 +278,7 @@ export function CartDrawer({
                     Total estimado (referência)
                   </span>
                   <span className="font-editorial text-2xl font-bold text-[#39271E] tabular-nums">
-                    {formatBRL(estimatedTotal)}
+                    {estimatedTotal > 0 ? formatBRL(estimatedTotal) : 'A confirmar'}
                   </span>
                 </div>
                 <p className="text-[11px] text-[#39271E]/70">

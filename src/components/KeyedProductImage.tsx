@@ -20,6 +20,14 @@ export function KeyedProductImage({
   useEffect(() => {
     let active = true;
     setHasError(false);
+    // Fotos reais (ex.: DatoCMS) não têm fundo verde: não aplica chroma key,
+    // que cortaria a foto em quadrado e mudaria as cores. Usa a foto original.
+    if (src.startsWith('http')) {
+      setResolvedSrc(src);
+      return () => {
+        active = false;
+      };
+    }
     getKeyedPngUrl(src).then((url) => {
       if (active) setResolvedSrc(url);
     });
@@ -54,3 +62,4 @@ export function KeyedProductImage({
     />
   );
 }
+

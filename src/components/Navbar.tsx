@@ -1,28 +1,37 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Menu, ShoppingBag, X } from 'lucide-react';
+import { Menu, MessageCircle, ShoppingBag, X } from 'lucide-react';
 import { M3_EASE_ACCEL, M3_EASE_DECEL } from '../utils/m3Motion';
+import { STORE_INFO } from '../data/mineirissimoData';
 
 export type NavTheme = 'cream1';
+
+type Stage = 1 | 2 | 3 | 4 | 5;
 
 interface NavbarProps {
   cartCount: number;
   navTheme: NavTheme;
   activeStage: number;
   onOpenCart: () => void;
-  onNavigateStage: (stage: 1 | 2 | 3 | 4 | 5 | 6, subAnchor?: string) => void;
+  onNavigateStage: (stage: Stage) => void;
 }
 
-const LEFT_LINKS: Array<{ label: string; stage: 2 | 3 | 4 | 5 }> = [
+const LEFT_LINKS: Array<{ label: string; stage: 2 | 3 }> = [
   { label: 'Como faz?', stage: 2 },
-  { label: 'Tem trigo?', stage: 3 },
-  { label: 'Sabores', stage: 4 },
-  { label: 'Só bolinha?', stage: 5 },
+  { label: 'Cardápio', stage: 3 },
 ];
 
-const RIGHT_LINKS: Array<{ label: string; stage: 6; subAnchor?: string }> = [
-  { label: 'Quem faz?', stage: 6 },
-  { label: 'Como assa?', stage: 6, subAnchor: 'em-casa' },
+const RIGHT_LINKS: Array<{ label: string; stage: 4 | 5 }> = [
+  { label: 'História', stage: 4 },
+  { label: 'Onde fica?', stage: 5 },
+];
+
+const ALL_LINKS: Array<{ num: string; label: string; stage: Stage }> = [
+  { num: '1', label: 'Procurando um trem bão?', stage: 1 },
+  { num: '2', label: 'Do jeito que a gente faz', stage: 2 },
+  { num: '3', label: 'Pra escolher o seu', stage: 3 },
+  { num: '4', label: 'Nossa história', stage: 4 },
+  { num: '5', label: 'Vem conhecer', stage: 5 },
 ];
 
 export function Navbar({
@@ -41,9 +50,9 @@ export function Navbar({
     badgeText: '#F8EDE3',
   };
 
-  const handleNavClick = (stage: 1 | 2 | 3 | 4 | 5 | 6, subAnchor?: string) => {
+  const handleNavClick = (stage: Stage) => {
     setMobileMenuOpen(false);
-    onNavigateStage(stage, subAnchor);
+    onNavigateStage(stage);
   };
 
   return (
@@ -55,7 +64,6 @@ export function Navbar({
       className="fixed top-0 inset-x-0 z-50 h-16 md:h-[calc(74*var(--u))] select-none m3-surface-transition"
     >
       <div className="relative h-full w-full px-3 sm:px-5 md:px-[calc(43*var(--u))] grid grid-cols-[40px_minmax(0,1fr)_auto] lg:flex items-center lg:justify-between gap-1.5">
-        {/* Left Zone: Tactile Burger Button (mobile) + 4 concise links (desktop) */}
         <div className="flex items-center">
           <button
             type="button"
@@ -89,7 +97,6 @@ export function Navbar({
           </nav>
         </div>
 
-        {/* Center Zone: Centered Brand Logo (flow-grid centered on mobile, absolute centered on desktop) */}
         <button
           type="button"
           onClick={() => handleNavClick(1)}
@@ -104,19 +111,18 @@ export function Navbar({
           </span>
         </button>
 
-        {/* Right Zone: Right Links + Carrinho (N) Pill Action */}
-        <div className="flex items-center justify-end gap-4 md:gap-[calc(22*var(--u))]">
+        <div className="flex items-center justify-end gap-2 sm:gap-3 md:gap-[calc(22*var(--u))]">
           <nav
             aria-label="Navegação principal direita"
             className="hidden lg:flex items-center gap-[calc(22*var(--u))] text-[calc(14.5*var(--u))] font-normal leading-[1.4]"
           >
             {RIGHT_LINKS.map((link) => {
-              const isCurrent = activeStage === link.stage && !link.subAnchor;
+              const isCurrent = activeStage === link.stage;
               return (
                 <button
                   key={link.label}
                   type="button"
-                  onClick={() => handleNavClick(link.stage, link.subAnchor)}
+                  onClick={() => handleNavClick(link.stage)}
                   className={`whitespace-nowrap shrink-0 cursor-pointer transition-opacity duration-150 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current rounded-sm ${
                     isCurrent ? 'opacity-100 font-medium underline underline-offset-4' : 'opacity-80'
                   }`}
@@ -126,6 +132,23 @@ export function Navbar({
               );
             })}
           </nav>
+
+          {/* Pedir no WhatsApp — sempre visível na navbar */}
+          <a
+            href={STORE_INFO.whatsappMessageHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Pedir no WhatsApp"
+            style={{
+              backgroundColor: palette.badgeBg,
+              color: palette.badgeText,
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-2 sm:px-3.5 md:px-4 md:py-2 rounded-full shadow-sm ring-1 ring-black/10 text-[11px] sm:text-xs md:text-[calc(13*var(--u))] font-semibold whitespace-nowrap shrink-0 hover:opacity-90 active:scale-[0.97] m3-surface-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
+          >
+            <MessageCircle className="w-3.5 h-3.5 md:w-4 md:h-4" aria-hidden="true" />
+            <span className="hidden sm:inline">Pedir no WhatsApp</span>
+            <span className="sm:hidden">WhatsApp</span>
+          </a>
 
           <motion.button
             key={cartCount}
@@ -147,7 +170,6 @@ export function Navbar({
         </div>
       </div>
 
-      {/* Two Hairline Rules leaving a gap under the centered logo */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-[62px] md:top-[calc(72*var(--u))] left-3 sm:left-4 md:left-[calc(43*var(--u))] h-px bg-current opacity-25"
@@ -159,7 +181,6 @@ export function Navbar({
         style={{ width: 'calc(50% - clamp(86px, 18vw, 185px))' }}
       />
 
-      {/* Mobile Dropdown Navigation — Material 3 Expressive Top Sheet */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.nav
@@ -186,16 +207,8 @@ export function Navbar({
             <p className="col-span-2 text-[10px] font-semibold uppercase tracking-[0.12em] opacity-70 pb-0.5">
               Clica onde você quer ir:
             </p>
-            {[
-              { num: '1', label: 'O que é isso?', stage: 1 as const },
-              ...LEFT_LINKS.map((item, i) => ({ num: String(i + 2), ...item })),
-              ...RIGHT_LINKS.map((item, i) => ({
-                num: String(i + 6),
-                ...item,
-              })),
-            ].map((item, idx) => {
-              const isCurrent =
-                activeStage === item.stage && !('subAnchor' in item && item.subAnchor);
+            {ALL_LINKS.map((item, idx) => {
+              const isCurrent = activeStage === item.stage;
               return (
                 <motion.button
                   key={item.label}
@@ -207,9 +220,7 @@ export function Navbar({
                     delay: idx * 0.025,
                     ease: M3_EASE_DECEL,
                   }}
-                  onClick={() =>
-                    handleNavClick(item.stage, 'subAnchor' in item ? item.subAnchor : undefined)
-                  }
+                  onClick={() => handleNavClick(item.stage)}
                   className={`min-h-[44px] text-left text-xs sm:text-sm font-medium px-3 py-2.5 rounded-xl border flex items-center justify-between gap-1.5 whitespace-nowrap cursor-pointer active:scale-[0.97] m3-surface-transition ${
                     isCurrent
                       ? 'bg-current/12 border-current/40 font-semibold'
