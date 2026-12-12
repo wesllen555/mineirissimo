@@ -30,12 +30,12 @@ export function PinnedShowcase({
   }
 
   const baseBoxPx = isCompact
-    ? Math.min(W * 0.48, H * 0.23, 200)
+    ? Math.min(W * 0.38, H * 0.17, 150)
     : Math.min(W * 0.36, 500);
 
   // Part 1 stays anchored strictly in its zone and NEVER drops down into Part 2
   const leftPercent = isCompact ? 50 : 39;
-  const topPercent = isCompact ? 23.5 : 47;
+  const topPercent = isCompact ? 19 : 47;
 
   // Subtle GPU-only motion strictly inside Part 1 driven by scroll state (seqProgress 0..3)
   const scrollSwayX = isCompact ? Math.sin(seqProgress * Math.PI * 1.35) * 5 : 0;
@@ -43,10 +43,15 @@ export function PinnedShowcase({
   const scrollPulse = 1 + Math.sin(seqProgress * Math.PI * 2.1) * 0.042;
   const scrollTilt = Math.sin(seqProgress * Math.PI * 1.15) * 4.5;
 
+  // No celular o pão encolhe enquanto a Seção 3 sobe, para não cobrir os cards
+  const compactShrink = isCompact
+    ? 1 - 0.45 * Math.max(0, Math.min(1, (seqProgress - 1.2) / 1.8))
+    : 1;
+
   const posX = (leftPercent / 100) * W + scrollSwayX;
   const posY = (topPercent / 100) * H + scrollLiftY;
   const shadowY = isCompact
-    ? (34 / 100) * H
+    ? (30 / 100) * H
     : ((topPercent + 22) / 100) * H;
 
   const normProgress = Math.max(0, Math.min(1, seqProgress / 3));
@@ -70,7 +75,7 @@ export function PinnedShowcase({
       <div
         className="fixed left-0 top-0 z-20 pointer-events-none flex flex-col items-center will-change-transform"
         style={{
-          transform: `translate3d(${posX}px, ${posY}px, 0) translate(-50%, -50%)`,
+          transform: `translate3d(${posX}px, ${posY - (1 - paoOpacity) * 56}px, 0) translate(-50%, -50%)`,
           opacity: paoOpacity,
         }}
       >
@@ -115,7 +120,7 @@ export function PinnedShowcase({
           style={{
             width: `${baseBoxPx}px`,
             height: `${baseBoxPx}px`,
-            transform: `scale(${scrollPulse}) rotate(${scrollTilt}deg)`,
+            transform: `scale(${scrollPulse * compactShrink}) rotate(${scrollTilt}deg)`,
           }}
         >
           {/* Subtle Material 3 idle float wrapper */}
