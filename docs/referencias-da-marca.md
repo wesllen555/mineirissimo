@@ -1,5 +1,7 @@
 # Referências visuais · Mineiríssimo Recife
 
+Consulte também a [pesquisa de concorrentes, público-alvo e posicionamento da Mineiríssimo](pesquisa-e-briefing.md#8-pesquisa-de-concorrência).
+
 ## O que aparece no site da marca
 - [Site atual](https://www.mineirissimorecife.com.br/): assinatura original em PNG transparente. O arquivo atual e o do site anterior têm o mesmo conteúdo. Foi usado o arquivo completo, sem redesenho.
 - CSS do site atual: bordô principal `#792222`, bordô escuro `#5E1218`, laranja `#E15F0A`, acento ocre `#C17E35`, fundo `#FCFCFC`, texto `#1A1416`.
