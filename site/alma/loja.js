@@ -48,18 +48,29 @@ function render(f){
 $('cards').replaceChildren()
 for(let b of $('filters').children)b.classList.toggle('active',b.textContent===f)
 if(f==='Monte um combo'){
-el('p','Combine dois sabores pelo preço de cada item.',$('cards')).style.gridColumn='1/-1'
-let box=el('article','',$('cards')),options=[1,2].map(n=>{let s=el('select','',box);s.setAttribute('aria-label','Sabor '+n);items.filter(p=>p.category!=='combo').forEach(p=>el('option',p.name+' • '+money(p.price),s));s.selectedIndex=Math.min(n-1,items.length-1);return s})
-if(document.body.matches('.v1-brasa')){
- const pair=document.createElement('div');pair.className='dupla';box.prepend(pair)
- options.forEach((s,i)=>{
- if(i)pair.append('+')
- const photo=new Image();pair.append(photo)
- function refresh(){const p=items[s.selectedIndex];photo.src=p.image.startsWith('data:')?p.image:p.image+'.webp';photo.alt=p.name}
- s.addEventListener('change',refresh);refresh()
- })
-}
-el('button','Incluir os dois',box,()=>options.forEach(s=>change(items[s.selectedIndex],1)));return}
+const base=items.filter(p=>p.category!=='combo'),esc=[base[0],base.find(p=>p.category!==base[0].category)||base[1]]
+const box=el('article','',$('cards'));box.className='montar'
+el('p','Escolha dois sabores. A gente monta a sacola pra você.',box).className='montar-dica'
+const total=document.createElement('div');total.className='montar-total'
+esc.forEach((_,n)=>{
+ const bloco=el('div','',box);bloco.className='montar-passo'
+ el('small',(n+1)+' · '+(n?'Para acompanhar':'Seu principal'),bloco)
+ const trilho=el('div','',bloco);trilho.className='montar-trilho';trilho.setAttribute('role','radiogroup');trilho.setAttribute('aria-label','Sabor '+(n+1))
+ for(const p of base){
+  const op=document.createElement('button');op.type='button';op.className='montar-op';op.setAttribute('role','radio')
+  const im=new Image();im.src=p.image.startsWith('data:')?p.image:p.image+'.webp';im.alt='';im.loading='lazy'
+  const nm=document.createElement('span');nm.textContent=p.shortName||p.name
+  const pr=document.createElement('em');pr.textContent=money(p.price)
+  op.append(im,nm,pr);op.onclick=()=>{esc[n]=p;marcar()};op.dataset.id=p.id;trilho.append(op)}
+})
+box.append(total)
+const ir=el('button','',box,()=>{esc.forEach(p=>change(p,1,false));typeof aviso==='function'&&aviso('Combo na sacola');$('drawer').showModal()});ir.className='montar-ir'
+function marcar(){
+ box.querySelectorAll('.montar-trilho').forEach((t,n)=>t.querySelectorAll('.montar-op').forEach(o=>{const on=o.dataset.id===esc[n].id;o.classList.toggle('on',on);o.setAttribute('aria-checked',on)}))
+ const soma=esc.reduce((s,p)=>s+p.price,0),pend=esc.some(p=>!p.price)
+ total.textContent=(esc[0].shortName||esc[0].name)+' + '+(esc[1].shortName||esc[1].name)
+ ir.textContent='Colocar na sacola · '+(pend?'valor a confirmar':money(soma))}
+marcar();box.querySelectorAll('.montar-op.on').forEach(o=>{const t=o.parentElement;t.scrollLeft=o.offsetLeft-t.offsetLeft-12});return}
 for(let p of items){
 if(p.category==='combo')continue
 if(f!=='Todos'&&((f==='Pães de queijo')!==(p.category==='pao-de-queijo')))continue
