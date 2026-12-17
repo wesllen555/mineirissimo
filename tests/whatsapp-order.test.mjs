@@ -39,3 +39,16 @@ test('uma cesta sem preço confirmado não produz total zero', () => {
   assert.match(text, /Valores a confirmar com a loja/u);
   assert.doesNotMatch(text, /R\$|Observações/u);
 });
+
+test('sinaliza valores ilustrativos no pedido e no subtotal', () => {
+  const product = { ...reino, price: 36.9, priceLabel: 'R$ 36,90', demoPrice: true };
+  const href = buildWhatsAppOrderLink(shop, [{product, quantity: 2}]);
+  const text = normalize(new URL(href).searchParams.get('text'));
+  assert.match(text, /preço ilustrativo/);
+  assert.match(text, /Subtotal ilustrativo: R\$ 73,80/);
+});
+
+test('marca a origem do pedido para a loja contar os pedidos do site', () => {
+  const text = new URL(buildWhatsAppOrderLink(shop, [{ product: tradicional, quantity: 1 }])).searchParams.get('text');
+  assert.match(text, /Pedido montado pelo site/u);
+});

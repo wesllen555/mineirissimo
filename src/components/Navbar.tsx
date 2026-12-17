@@ -136,7 +136,7 @@ export function Navbar({
               backgroundColor: palette.badgeBg,
               color: palette.badgeText,
             }}
-            className="inline-flex items-center gap-1.5 min-h-11 lg:min-h-0 px-3 py-2 sm:px-3.5 md:px-4 md:py-2 rounded-full shadow-sm ring-1 ring-black/10 text-[11px] sm:text-xs lg:text-[calc(13*var(--u))] font-semibold whitespace-nowrap shrink-0 cursor-pointer hover:opacity-90 active:scale-[0.97] m3-surface-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
+            className="inline-flex items-center gap-1.5 min-h-11 lg:min-h-0 px-3 py-2 sm:px-3.5 md:px-4 md:py-2 rounded-full shadow-sm ring-1 ring-black/10 text-xs lg:text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer hover:opacity-90 active:scale-[0.97] m3-surface-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
           >
             <ShoppingBag className="w-3.5 h-3.5 md:w-4 md:h-4" aria-hidden="true" />
             <span className="tabular-nums">Carrinho ({cartCount})</span>

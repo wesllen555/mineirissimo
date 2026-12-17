@@ -1,3 +1,6 @@
+import { useEffect, useState } from 'react';
+import { animate, useReducedMotion } from 'motion/react';
+import { Grain, Frost, BreadNote } from './Sketches';
 import { ARTISANAL_STEPS } from '../data/mineirissimoData';
 import { KeyedShowcaseCanvas } from './KeyedShowcaseCanvas';
 
@@ -25,6 +28,24 @@ export function PinnedShowcase({
   artisanalStepIndex,
   onSelectArtisanalStep,
 }: PinnedShowcaseProps) {
+  const [preview, setPreview] = useState(0);
+  const [tap, setTap] = useState(0);
+  const reduced = useReducedMotion();
+
+  useEffect(() => {
+    if (!tap) return;
+    if (reduced) {
+      setPreview(1);
+      const timer = window.setTimeout(() => setPreview(0), 1800);
+      return () => window.clearTimeout(timer);
+    }
+    const animation = animate(0, [0, 1, 1, 0], {
+      duration: 2.6, times: [0, 0.36, 0.62, 1], ease: 'easeInOut',
+      onUpdate: setPreview,
+    });
+    return () => animation.stop();
+  }, [tap, reduced]);
+
   if (paoOpacity <= 0.01) {
     return null;
   }
@@ -102,7 +123,7 @@ export function PinnedShowcase({
                     onClick={() => onSelectArtisanalStep(idx)}
                     className={`px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer whitespace-nowrap m3-surface-transition active:scale-95 ${
                       isSelected
-                        ? 'bg-[#8C292B] text-[#F8EDE3] animate-m3-pill-pop'
+                        ? 'brand-brush brand-compact bg-[#8C292B] text-[#F8EDE3] animate-m3-pill-pop'
                         : 'bg-[#2A0F0D]/8 text-[#2A0F0D]/80 hover:bg-[#2A0F0D]/15'
                     }`}
                   >
@@ -114,6 +135,17 @@ export function PinnedShowcase({
           </div>
         )}
 
+        {activeStage <= 3 && (
+          <div className="bread-facts" data-preview-motion={import.meta.env.DEV || undefined} style={{
+            width: isCompact ? Math.min(W * 0.96, baseBoxPx + 200) : baseBoxPx + Math.min(100, W * 0.055),
+          }}>
+            <span><Grain />Sem glúten</span>
+            <span><Frost />Congelado</span>
+          </div>
+        )}
+
+        {activeStage === 1 && <BreadNote compact={isCompact} />}
+        {activeStage === 1 && <svg aria-hidden="true" viewBox="0 0 44 40" className="absolute top-[9%] right-[8%] w-[15%] text-[#b34223]" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M5 19L8 6M15 24Q22 14 31 10M22 33L39 29"/></svg>}
         {/* Single Centered Pão de Queijo Canvas + Scroll-Reactive Orbital Ring */}
         <div
           className="relative flex items-center justify-center will-change-transform"
@@ -170,11 +202,19 @@ export function PinnedShowcase({
 
             {/* Continuous WebGL2 Keyed Sequence */}
             <KeyedShowcaseCanvas
-              progress={seqProgress}
+              progress={seqProgress + (3 - seqProgress) * preview}
               darkFactor={0}
               className="w-full h-full block"
             />
           </div>
+            {paoOpacity > 0.6 && (
+              <button
+                type="button"
+                aria-label="Espiar o queijo derretendo"
+                className="absolute inset-[8%] rounded-full pointer-events-auto cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#832727]"
+                onClick={() => setTap(n => n + 1)}
+              />
+            )}
         </div>
       </div>
     </>

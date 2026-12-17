@@ -139,15 +139,15 @@ export function CartDrawer({
                     className="h-full flex flex-col items-center justify-center text-center space-y-4 py-12"
                   >
                     <p className="font-editorial text-2xl sm:text-3xl font-bold text-[#39271E]">
-                      Seu carrinho está vazio
+                      Uai, o carrinho tá vazio!
                     </p>
                     <p className="text-sm text-[#39271E]/75 max-w-xs leading-relaxed">
-                      Escolha seus sabores e combine os detalhes do pedido pelo WhatsApp.
+                      Qual trem bão vai acompanhar seu café? Escolha os sabores e combine o pedido pelo WhatsApp.
                     </p>
                     <button
                       type="button"
                       onClick={handleExploreSabores}
-                      className="mt-2 min-h-[48px] px-6 py-3.5 rounded-full bg-[#8C292B] text-[#F5EBDD] text-sm font-semibold hover:bg-[#39271E] active:scale-[0.98] m3-surface-transition cursor-pointer shadow-md"
+                      className="mt-2 min-h-[48px] px-6 py-3.5 rounded-full brand-brush brand-compact bg-[#8C292B] text-[#F5EBDD] text-sm font-semibold hover:bg-[#39271E] active:scale-[0.98] m3-surface-transition cursor-pointer shadow-md"
                     >
                       Ver produtos e preços →
                     </button>
@@ -182,11 +182,11 @@ export function CartDrawer({
                       <div className="flex-1 min-w-0 space-y-2">
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <h3 className="font-editorial text-sm sm:text-base font-bold text-[#39271E] truncate">
+                            <h3 className="text-sm sm:text-base font-semibold text-[#39271E] truncate">
                               {product.name}
                             </h3>
                             <p className="text-xs text-[#39271E]/65 tabular-nums">
-                              {product.priceLabel}
+                              {product.priceLabel}{product.demoPrice && ' · Ilustrativo'}
                             </p>
                           </div>
                           <button
@@ -255,9 +255,9 @@ export function CartDrawer({
                 />
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-sm text-[#39271E]/80">
-                    {hasPendingPrices ? 'Subtotal dos itens com preço' : 'Subtotal estimado'}
+                    {items.some(i => i.product.demoPrice) ? 'Subtotal ilustrativo' : hasPendingPrices ? 'Subtotal dos itens com preço' : 'Subtotal estimado'}
                   </span>
-                  <span className="font-editorial text-xl font-bold tabular-nums whitespace-nowrap">
+                  <span className="tracking-tight text-xl font-bold tabular-nums whitespace-nowrap">
                     {subtotal > 0 ? formatBRL(subtotal) : 'A confirmar'}
                   </span>
                 </div>
@@ -270,7 +270,7 @@ export function CartDrawer({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-describedby="cart-whatsapp-help"
-                  className="w-full min-h-[48px] flex items-center justify-center py-3 px-4 rounded-full bg-[#8C292B] text-[#F5EBDD] hover:bg-[#39271E] active:scale-[0.98] transition-all font-semibold text-sm shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C292B]"
+                  className="w-full min-h-[48px] flex items-center justify-center py-3 px-4 rounded-full brand-brush brand-compact bg-[#8C292B] text-[#F5EBDD] hover:bg-[#39271E] active:scale-[0.98] transition-all font-semibold text-sm shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C292B]"
                 >
                   Continuar no WhatsApp →
                 </a>
