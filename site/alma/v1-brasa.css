@@ -46,16 +46,17 @@
 }
 @media(max-width:920px),(max-aspect-ratio:1/1) {
   .v1-brasa #espiar {top:30%;left:50%;width:min(56vw,29svh)}
-  .facts {font-size:11px;inset:auto 0 2% 0;gap:22px}
+  .facts {font-size:11px;inset:auto 0 -9% 0;gap:24px}
   .v1-brasa .story.capa {
-    top:calc(30% + min(28vw,14.5svh) + clamp(22px,3.4svh,36px));
-    left:4%;
-    width:92%;
+    top:calc(30% + min(28vw,14.5svh) + clamp(60px,8.5svh,84px));
+    left:8%;
+    width:84%;
     text-align:center;
     gap:clamp(16px,2.5svh,26px);
   }
   .v1-brasa .headline h1 {font-size:min(12vw,7.3svh)}
-  .offer {text-align:center;font-size:14px}
+  .offer {text-align:center;font-size:14px;text-wrap:balance}
+  .v1-brasa .story:not(.capa) {left:8%;width:84%}
   .offer strong {font-size:23px}
   .v1-brasa .offer .pedir {display:inline-block;margin-top:7px;padding:13px 24px}
 }
@@ -106,8 +107,8 @@
   
 /* Espaçamento das cenas e navegação sobre o catálogo */
 .v1-brasa {
-  --respiro:clamp(20px,3svh,34px);
-  --margem:clamp(20px,6vw,120px);
+  --respiro:clamp(26px,4svh,44px);
+  --margem:clamp(26px,7vw,120px);
   --barra:clamp(72px,10svh,96px);
   --creme:#fff0cf;
   --mel:#ffbc69;
