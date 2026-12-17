@@ -36,9 +36,9 @@
   border:0;border-radius:50%;z-index:6;padding:0;
 }
 #espiar .facts svg {fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:1.8;stroke-linejoin:round;width:25px;display:block;margin:auto}
-.facts {position:absolute;inset:0 4%;display:flex;align-items:center;justify-content:space-between;font:700 14px D}
-.facts span:first-child {transform:translateX(-50%)}
-.facts span:last-child {transform:translateX(50%)}
+.facts {position:absolute;inset:auto 0 -2% 0;display:flex;align-items:flex-end;justify-content:center;gap:34px;font:700 14px D}
+.facts span:first-child {transform:none}
+.facts span:last-child {transform:none}
 .v1-brasa #sombra {width:min(25vw,370px);height:5vh}
 @media(max-aspect-ratio:4/5),(max-width:700px) {
   .v1-brasa header a:last-child {font-size:12px;padding:10px 14px}
@@ -46,7 +46,7 @@
 }
 @media(max-width:920px),(max-aspect-ratio:1/1) {
   .v1-brasa #espiar {top:30%;left:50%;width:min(56vw,29svh)}
-  .facts {font-size:11px;inset:0 1%}
+  .facts {font-size:11px;inset:auto 0 2% 0;gap:22px}
   .v1-brasa .story.capa {
     top:calc(30% + min(28vw,14.5svh) + clamp(22px,3.4svh,36px));
     left:4%;
@@ -75,7 +75,7 @@
   .v1-brasa .headline h1 {font-size:min(4.6vw,10vh);margin-top:5px}
   .v1-brasa .offer {font-size:12px}
   .v1-brasa .offer .pedir {padding:9px 15px}
-  .v1-brasa .facts {inset:0 4%;font-size:10px}
+  .v1-brasa .facts {inset:auto 0 2% 0;font-size:11px}
 }
 
 @media (max-height:680px) and (orientation:portrait) {
