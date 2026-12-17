@@ -24,7 +24,7 @@ if (heroOffer) {
     el('strong', money(product.price), heroOffer)
   }
 }
-$('promo').textContent=data.promo||'';$('address').textContent=store.address;$('hours').textContent=data.hours
+$('promo').textContent=data.promo||''
 $('map').href=store.directionsHref;if($('map2'))$('map2').href=store.directionsHref;$('social').href=store.instagramHref;$('contact').href=store.whatsappHref
 let cart=JSON.parse(localStorage.cart||'{}')
 const chosen=()=>items.filter(p=>cart[p.id]>0)
@@ -48,7 +48,7 @@ let next=items.find(p=>!cart[p.id]&&p.price&&p.category!=='combo'&&p.category!==
 if(next){el('p','Que tal acompanhar com '+next.name+'?',$('extra'));el('button','+ Incluir por '+money(next.price),$('extra'),()=>change(next,1))}
 $('total').textContent=sum?'Subtotal '+money(sum):'Valor sob consulta'
 $('notice').textContent=unknown?'Itens sob consulta ficam fora do subtotal.':''
-function update(){ $('send').href=store.whatsappHref+'?text='+encodeURIComponent([...msg,$('total').textContent,$('notice').textContent,$('mode').value,$('note').value,'Pode confirmar o valor final e a disponibilidade?','','(Pedido montado pelo site)'].filter(Boolean).join('\n'))}
+function update(){ $('send').href=store.whatsappHref+'?text='+encodeURIComponent([...msg,$('total').textContent,$('notice').textContent,$('mode').value,$('note').value,'Pode confirmar a disponibilidade?','','(Pedido montado pelo site)'].filter(Boolean).join('\n'))}
 $('mode').onchange=$('note').oninput=update;update()}
 $('bag').onclick=()=>{$('drawer').showModal()};$('send').onclick=()=>track('whatsapp')
 function render(f){
