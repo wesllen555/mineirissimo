@@ -225,7 +225,7 @@ html:has(.v1-brasa) {scroll-padding-top:0}
 }
 .v1-brasa #menu:before{
  content:"";position:absolute;inset:0 0 auto;height:550px;z-index:-1;
- background:linear-gradient(#260c0590,#24100b),url(cozinha.png) right top/200% 200%;
+ background:linear-gradient(#260c0590,#24100b),url(cozinha.webp) right top/200% 200%;
  opacity:.54
 }
 .v1-brasa #menu h2{font:470 clamp(46px,7vw,124px)/.98 F;letter-spacing:-.065em;text-wrap:balance}
@@ -249,7 +249,7 @@ html:has(.v1-brasa) {scroll-padding-top:0}
 .dupla{display:flex;width:100%;align-items:center;justify-content:center;color:#ffcf87;font:36px F}
 .dupla img{width:43%;height:155px}
 .v1-brasa #loja{background:radial-gradient(ellipse at 35% 65%,#60260e,transparent 64%),#24100b}
-.v1-brasa #loja .cafe-final{position:absolute;inset:0 0 0 auto;width:62%;background:url(cozinha.png) left bottom/200% 200%;mask-image:linear-gradient(90deg,transparent,#000 40%);z-index:-1}
+.v1-brasa #loja .cafe-final{position:absolute;inset:0 0 0 auto;width:62%;background:url(cozinha.webp) left bottom/200% 200%;mask-image:linear-gradient(90deg,transparent,#000 40%);z-index:-1}
 .v1-brasa #loja:after{opacity:1;background:linear-gradient(#24100b,transparent 23%,transparent 78%,#24100b),url(paper.svg)}
 .v1-brasa #loja #hours{display:grid;gap:5px}
 @media(max-width:920px),(max-aspect-ratio:1/1){

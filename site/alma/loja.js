@@ -4,6 +4,9 @@ const params=new URLSearchParams(location.search),sid=sessionStorage.sid??=crypt
 function track(event,id){
 if(location.protocol==='file:'||location.hostname.endsWith('github.io'))return
 fetch('/event',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({sid,event,id,source:params.get('utm_source')||(/instagram/.test(document.referrer)?'Instagram':'Direto'),campaign:params.get('utm_campaign')})}).catch(()=>{})}
+function aviso(t){let a=$('aviso');if(!a){a=document.createElement('div');a.id='aviso';a.setAttribute('role','status');document.body.append(a)}
+a.textContent='✓ '+t;a.classList.add('on');clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.classList.remove('on'),1800)
+const b=$('bag');b.classList.remove('pulo');void b.offsetWidth;b.classList.add('pulo')}
 async function init(){
 const data=window.preview||await fetch('menu.json',{cache:'no-store'}).then(r=>r.json()),{store}=data,items=data.items.filter(p=>p.active)
 const heroOffer = $('tradicional')
@@ -24,7 +27,7 @@ if(n>0)track('add',p.id);else if(!chosen().length)track('empty')
 refresh();if(show&&!$('drawer').open)$('drawer').showModal()}
 function refresh(){
 let list=chosen(),sum=list.reduce((s,p)=>s+cart[p.id]*p.price,0),unknown=list.some(p=>!p.price)
-$('qty').textContent=list.reduce((s,p)=>s+cart[p.id],0)
+const qtd=list.reduce((s,p)=>s+cart[p.id],0);$('qty').textContent=qtd;$('bag').classList.toggle('cheia',qtd>0);$('bag').dataset.total=sum?money(sum):''
 $('checkout').hidden=!list.length;$('lines').textContent=list.length?'':'Sua sacola está vazia.'
 if(!list.length){el('button','Ver cardápio',$('lines'),()=>{$('drawer').close();location.hash='menu'});return}
 let msg=['Olá, Mineiríssimo! Gostaria de pedir:']
@@ -64,7 +67,7 @@ let card=el('article','',$('cards')),image=el('img','',card);image.loading='lazy
 el('h3',p.name,card);el('p',p.unitInfo==='3 sabores'?'Massa de pão de queijo':p.unitInfo,card)
 let details=el('details','',card);el('summary','Ingredientes e preparo',details)
 for(let text of [p.description,p.ingredients,p.prepAirFryer&&'Air fryer • '+p.prepAirFryer,p.prepForno])if(text)el('p',text,details)
-let row=el('div','',card);row.className='row';el('strong',money(p.price),row);el('button','Adicionar +',row,()=>change(p,1))}}
+let row=el('div','',card);row.className='row';el('strong',money(p.price),row);el('button','Adicionar +',row,()=>{change(p,1,false);aviso((p.shortName||p.name)+' na sacola')})}}
 if(items.length)for(let f of ['Todos','Pães de queijo','Derivados','Monte um combo'])el('button',f,$('filters'),()=>render(f))
 else $('promo').textContent='Cardápio temporariamente indisponível. Consulte a loja pelo WhatsApp.'
 document.querySelectorAll('[data-kit]').forEach(btn=>{
