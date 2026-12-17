@@ -104,25 +104,12 @@
 .v1-brasa .pedir, .v1-brasa header a:last-child, .v1-brasa a.btn {
   position:relative;
 }
-.v1-brasa .pedir::after, .v1-brasa header a:last-child::after, .v1-brasa a.btn::after {
-  content:"";
-  position:absolute;
-  inset:auto 13% 0;
-  height:3px;
-  border-radius:100% 12% 80% 25%;
-  background:linear-gradient(100deg,#b92b2f,#ee7225,#ffda50);
-  transform:scaleX(0) rotate(-1deg);
-  transform-origin:left;
-}
-.v1-brasa :is(a.pedir,header a:last-child,a.btn):is(:hover,:focus-visible,:active)::after {
-  transform:scaleX(1) rotate(-1deg);
-}
 .v1-brasa #proximo .brush-arrow {margin:0 12px 0 0;transform:rotate(135deg)}
 .v1-brasa #linha b {background:linear-gradient(90deg,#b92b2f,#ee7225,#ffda50)}
 .v1-brasa #migalhas b:nth-child(3n) {background:#ffd678}
 .v1-brasa #migalhas b:nth-child(5n) {background:#f7953a}
 @media(prefers-reduced-motion:no-preference) {
-  .brush-arrow, .v1-brasa .pedir::after, .v1-brasa header a:last-child::after, .v1-brasa a.btn::after {
+  .brush-arrow {
     transition:transform .32s cubic-bezier(.22,.75,.25,1);
   }
   a:is(:hover,:focus-visible) .brush-arrow {transform:translate(2px,-2px)}

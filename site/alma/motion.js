@@ -2,6 +2,15 @@
 (()=>{
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
 const EASE='cubic-bezier(.2,.8,.2,1)'
+window.__motion=1
+// 0. Texto entrando: títulos palavra por palavra, o resto sobe e aparece (a cena ativa vem do scroll, nas demais é ao entrar na tela)
+function dividir(raiz){let k=0;const anda=n=>[...n.childNodes].forEach(c=>{
+ if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(' ');return}
+  const w=document.createElement('span');w.className='w';w.style.setProperty('--k',k++);const i=document.createElement('span');i.textContent=t;w.append(i);f.append(w)});c.replaceWith(f)}
+ else if(c.nodeType===1&&c.nodeName!=='BR'&&!c.classList.contains('w'))anda(c)});anda(raiz)}
+document.querySelectorAll('.rev h1,.rev h2').forEach(h=>{if(!h.querySelector('.w'))dividir(h)})
+const ioT=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');ioT.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'})
+document.querySelectorAll('.rev:not(.story)').forEach(e=>ioT.observe(e))
 // 1. Entrada em cascata
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'})
 const marcar=root=>root.querySelectorAll('#cards>article,#depoimentos blockquote,.opcoes>button').forEach((el,i)=>{if(el.dataset.m)return;el.dataset.m=1;el.classList.add('entra');el.style.setProperty('--i',i%3);io.observe(el)})

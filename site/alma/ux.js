@@ -26,27 +26,3 @@ const f=()=>h.classList.toggle('shopping',scrollY>8);addEventListener('scroll',f
 
 /* Ícone de sacola no botão da sacola (reconhecido em qualquer site de compras) */
 ;(()=>{const b=document.getElementById('bag');if(b&&!b.querySelector('.ic'))b.insertAdjacentHTML('afterbegin','<svg class="ic" aria-hidden="true"><use href="#i-sacola"/></svg>')})()
-
-/* Horário da semana em gráfico: dá para ler em um relance se está aberto hoje e até que horas */
-;(()=>{
-const H={1:[9,18],2:[9,19],3:[9,19],4:[9,19],5:[9,19],6:[9,13]},ordem=[1,2,3,4,5,6,0],nome=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb']
-const A=8,B=20,pc=h=>((h-A)/(B-A)*100).toFixed(1)
-const agora=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Recife'})),hoje=agora.getDay(),h=agora.getHours()+agora.getMinutes()/60
-const alvo=document.getElementById('hours');if(!alvo)return
-const linhas=ordem.map(d=>{const t=H[d];return '<div class="dia'+(d===hoje?' hoje':'')+'"><b>'+nome[d]+'</b><span class="trilho">'+(t?'<i style="left:'+pc(t[0])+'%;width:'+(pc(t[1])-pc(t[0])).toFixed(1)+'%"></i>':'')+(d===hoje&&t&&h>=A&&h<=B?'<u style="left:'+pc(h)+'%"></u>':'')+'</span><em>'+(t?t[0]+'h–'+t[1]+'h':'Fechado')+'</em></div>'}).join('')
-const fig=document.createElement('div');fig.className='semana'
-fig.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-relogio"/></svg><div class="dias" aria-hidden="true">'+linhas+'</div>'
-const p=alvo.closest('p');p.classList.add('sr');const mapas=document.createElement('div');mapas.className='mapas';mapas.append(fig);p.after(mapas)
-})()
-
-/* Mapa de entrega em círculos: quanto mais longe, maior a taxa. Lê os valores do menu.json */
-addEventListener('menu',e=>{
-const en=e.detail.entrega;if(!en||!en.faixas||!en.faixas.length||document.querySelector('.entrega'))return
-const alvo=document.querySelector('#loja .mapas');if(!alvo)return
-const max=en.faixas[en.faixas.length-1].ateKm,R=100,C=112,esc=R/max
-const aneis=[...en.faixas].reverse().map((f,i,a)=>'<circle cx="'+C+'" cy="'+C+'" r="'+(f.ateKm*esc).toFixed(1)+'" class="anel a'+(a.length-1-i)+'"/>').join('')
-const rot=en.faixas.map(f=>{const y=C-f.ateKm*esc;return '<g class="rot"><rect x="'+(C-17)+'" y="'+(y-8)+'" width="34" height="16" rx="8"/><text x="'+C+'" y="'+(y+3.8)+'" text-anchor="middle">R$ '+f.taxa+'</text></g>'}).join('')
-const fig=document.createElement('figure');fig.className='entrega'
-fig.innerHTML='<svg viewBox="0 0 '+(C*2)+' '+(C*2)+'" role="img" aria-label="Taxa de entrega por distância: '+en.faixas.map(f=>'até '+f.ateKm+' km, R$ '+f.taxa).join('; ')+'">'+aneis+'<circle cx="'+C+'" cy="'+C+'" r="7" class="loja"/>'+rot+'</svg><figcaption><svg class="ic" aria-hidden="true"><use href="#i-moto"/></svg>até '+max+' km</figcaption>'
-alvo.append(fig)
-})
