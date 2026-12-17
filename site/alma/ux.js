@@ -12,3 +12,14 @@ const pill=document.createElement('p');pill.className='status-loja'+(aberto?' ab
 const alvo=document.getElementById('promo');if(alvo)alvo.after(pill)
 const visita=document.querySelector('#loja .visita h2');if(visita){const c=pill.cloneNode(true);visita.after(c)}
 })()
+
+/* Retirada/Entrega como botões lado a lado, no padrão dos apps de delivery (o select continua por baixo) */
+;(()=>{const sel=document.getElementById('mode');if(!sel||sel.dataset.seg)return;sel.dataset.seg=1
+const seg=document.createElement('div');seg.className='seg';seg.setAttribute('role','radiogroup');seg.setAttribute('aria-label','Como receber')
+const marcar=()=>seg.querySelectorAll('button').forEach(b=>{const on=b.dataset.v===sel.value;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})
+for(const o of sel.options){const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.dataset.v=o.value;b.textContent=o.text.replace(' sob consulta','').replace(' na loja','')
+ b.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event('change'));marcar()};seg.append(b)}
+sel.hidden=true;(document.getElementById('local')||sel).before(seg);marcar()})()
+/* Na página só do cardápio, o topo vira barra sólida ao rolar, para o menu nunca sumir sobre fundo claro */
+;(()=>{if(document.getElementById('trilha'))return;const h=document.querySelector('header');if(!h)return
+const f=()=>h.classList.toggle('shopping',scrollY>8);addEventListener('scroll',f,{passive:true});f()})()
