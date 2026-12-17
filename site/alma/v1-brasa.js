@@ -1,5 +1,6 @@
 (()=>{
 gsap.registerPlugin(ScrollTrigger)
+ScrollTrigger.config({ignoreMobileResize:true}) // a barra do navegador do celular não deve refazer a cena
 const one=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),set=gsap.set
 const fotos=all('.foto'),textos=all('.story'),pao=one('#pao'),ingredientes=all('#ingredientes div'),roda=all('#roda figure')
 const surface = pao.getContext('2d')
@@ -12,13 +13,19 @@ function loadFrame(index) {
   const image = new Image()
   frames.set(index, image)
   image.onload = () => {
-    if (index === requested || displayed === -1 && index === 0) drawFrame(index)
+    if (index === requested || displayed === -1 && index === 0) drawFrame(requested)
+    else if (displayed !== requested) drawFrame(requested)
   }
   image.onerror = () => frames.delete(index)
   image.src = 'roll' + index + '.webp'
 }
 
-function drawFrame(index) {
+function pronto(i){const m=frames.get(i);return m&&m.naturalWidth>0}
+function drawFrame(want) {
+  let index = want
+  if (!pronto(index)) { // rolagem rápida: mostra o quadro carregado mais perto em vez de ficar parado ou vazio
+    for (let d = 1; d <= 84; d++) { if (pronto(want-d)) { index = want-d; break } if (pronto(want+d)) { index = want+d; break } }
+  }
   const image = frames.get(index)
   if (!image?.naturalWidth || displayed === index) return
   surface.clearRect(0, 0, pao.width, pao.height)
@@ -32,13 +39,18 @@ let stops=[0,1.45,2.65,3.8,4.85,5.55,6.25,7.35,8.58,9.1]
 function seek(t){scrollTo({top:(one('#trilha').offsetHeight-innerHeight)*t/9.2,behavior:reduce?'instant':'smooth'})}
 // Cenas: o scroll sempre pousa no centro de uma cena (nunca numa transição)
 const cenas=stops.slice(0,-1)
-function pousar(v,self){const p=v*9.2;if(p>cenas[cenas.length-1]+.12)return v
+let tocando=false
+addEventListener('touchstart',()=>{tocando=true},{passive:true})
+;['touchend','touchcancel'].forEach(e=>addEventListener(e,()=>{tocando=false;setTimeout(()=>dispatchEvent(new Event('scroll')),160)},{passive:true}))
+function pousar(v,self){if(tocando)return v;const p=v*9.2;if(p>cenas[cenas.length-1]+.12)return v
  const perto=cenas.reduce((a,b)=>Math.abs(b-p)<Math.abs(a-p)?b:a)
  if(Math.abs(perto-p)<.1)return perto/9.2
  const dir=self&&self.direction||1
  const alvo=dir>0?cenas.find(c=>c>p):[...cenas].reverse().find(c=>c<p)
  return (alvo??perto)/9.2}
 for(let [id,p] of [['receita',2.65],['sabores',4.85]])one('a[href="#'+id+'"]')?.addEventListener('click',e=>{e.preventDefault();seek(p)})
+const aquecer=()=>{let i=0;const passo=()=>{for(let k=0;k<3&&i<=84;k++)loadFrame(i++);if(i<=84)setTimeout(passo,60)};passo()}
+addEventListener('load',()=>setTimeout(aquecer,900))
 const peek = one('#espiar')
 let preview = {progress: 0}
 function renderBread(progress) {
@@ -126,7 +138,7 @@ addEventListener('scroll', updateHeader, {passive:true})
 addEventListener('resize', updateHeader)
 updateHeader()
 let state={p:0}
-gsap.to(state,{p:9.2,ease:'none',onUpdate:()=>paint(state.p),scrollTrigger:{trigger:'#trilha',start:'top top',end:'bottom bottom',scrub:true,invalidateOnRefresh:true,snap:reduce?false:{snapTo:pousar,inertia:false,directional:false,duration:{min:.25,max:.6},delay:.08,ease:'power2.inOut'}}})
+gsap.to(state,{p:9.2,ease:'none',onUpdate:()=>paint(state.p),scrollTrigger:{trigger:'#trilha',start:'top top',end:'bottom bottom',scrub:true,invalidateOnRefresh:true,snap:reduce?false:{snapTo:pousar,inertia:false,directional:false,duration:{min:.25,max:.6},delay:.2,ease:'power2.inOut'}}})
 function syncScene() {
   const track = one('#trilha').getBoundingClientRect()
   state.p = 9.2 * cut(-track.top / Math.max(1, track.height - innerHeight))
