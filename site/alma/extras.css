@@ -98,8 +98,10 @@ dialog[open]::backdrop{animation:veu .34s ease}
 .v1-brasa header a:last-child .ic{width:18px;height:18px}
 @media(max-width:700px){.v1-brasa header .onde span{display:none}.v1-brasa header .onde .ic{width:24px;height:24px}.v1-brasa header .onde{justify-content:center;min-width:44px}}
 /* barra de filtros sólida, de ponta a ponta */
-.v1-brasa #filters{top:calc(var(--barra) - 1px);width:100%;max-width:none;margin-inline:0;border-radius:0;padding:12px 0;background:#24100b;backdrop-filter:none;box-shadow:0 0 0 100vmax #24100b,0 12px 14px -8px #000a;clip-path:inset(0 -100vmax -22px -100vmax)}
-@media(max-width:720px){.v1-brasa #filters{mask-image:none}.v1-brasa #filters::after{content:'';position:sticky;right:0;flex:none;align-self:stretch;width:40px;margin-left:-40px;background:linear-gradient(90deg,transparent,#24100b 80%);pointer-events:none}}
+.v1-brasa #filters{top:calc(var(--barra) - 1px);width:100%;max-width:none;margin-inline:0;border-radius:0;padding:12px 0;background:transparent;backdrop-filter:none;box-shadow:none}
+.v1-brasa #filters.preso{background:#24100b;box-shadow:0 0 0 100vmax #24100b,0 12px 14px -8px #000a;clip-path:inset(0 -100vmax -22px -100vmax)}
+@media(prefers-reduced-motion:no-preference){.v1-brasa #filters{transition:background-color .25s}}
+@media(max-width:720px){.v1-brasa #filters{mask-image:none}.v1-brasa #filters.preso::after{content:'';position:sticky;right:0;flex:none;align-self:stretch;width:40px;margin-left:-40px;background:linear-gradient(90deg,transparent,#24100b 80%);pointer-events:none}}
 /* cartões: informações em ícones */
 .v1-brasa #cards .info{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px}
 .info li{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:50px;background:#ffffff0d;border:1px solid #ffce8733;font:600 13px/1.2 D;color:#ffe7bd}

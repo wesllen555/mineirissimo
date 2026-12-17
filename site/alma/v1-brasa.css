@@ -96,8 +96,6 @@
 .v1-brasa .pedir, .v1-brasa header a:last-child, .v1-brasa a.btn {
   position:relative;
 }
-.v1-brasa #proximo .brush-arrow {margin:0 12px 0 0;transform:rotate(135deg)}
-.v1-brasa #linha b {background:linear-gradient(90deg,#b92b2f,#ee7225,#ffda50)}
 .v1-brasa #migalhas b:nth-child(3n) {background:#ffd678}
 .v1-brasa #migalhas b:nth-child(5n) {background:#f7953a}
 @media(prefers-reduced-motion:no-preference) {
@@ -200,9 +198,9 @@ html:has(.v1-brasa) {scroll-padding-top:0}
  background:radial-gradient(ellipse 80% 540px at 66% 130px,#884118,transparent),#24100b;
 }
 .v1-brasa #menu:before{
- content:"";position:absolute;inset:0 0 auto;height:550px;z-index:-1;
+ content:"";position:absolute;inset:0 0 auto;height:620px;z-index:-1;
  background:linear-gradient(#260c0590,#24100b),url(cozinha.webp) right top/200% 200%;
- opacity:.54
+ opacity:.54;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)
 }
 .v1-brasa #menu h2{font:470 clamp(46px,7vw,124px)/.98 F;letter-spacing:-.065em;text-wrap:balance}
 .v1-brasa #filters{justify-content:center;margin-bottom:clamp(42px,7vh,86px)}
