@@ -120,7 +120,9 @@ dialog[open]::backdrop{animation:veu .34s ease}
 #depoimentos cite{display:flex;align-items:center;gap:10px}
 #depoimentos cite::before{content:attr(data-i);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#b92b2f,#ee7225 60%,#ffda50);color:#fff;font:700 15px D}
 /* passos do forno (home) */
-.passos{list-style:none;margin:clamp(16px,3svh,30px) 0 0;padding:0;display:flex;justify-content:center;gap:clamp(18px,3.2vw,46px)}
+.passos{list-style:none;margin:clamp(16px,3svh,30px) 0 0;padding:0;display:flex;justify-content:flex-start;gap:clamp(18px,3.2vw,46px)}
+.passos li:first-child{justify-items:start}
+@media(max-width:920px),(max-aspect-ratio:1/1){.passos{justify-content:center}.passos li:first-child{justify-items:center}}
 .passos li{position:relative;display:grid;justify-items:center;gap:10px;font:700 clamp(13px,1.1vw,16px) D;color:#ffe7bd}
 .passos li+li::before{content:'';position:absolute;top:28px;right:calc(100% + 2px);width:clamp(14px,3vw,44px);border-top:2px dashed #ffce8788}
 .passos span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1.5px solid #ffcf87;background:#ffcf8714;color:#ffcf87}
