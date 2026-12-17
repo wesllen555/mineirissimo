@@ -1,7 +1,8 @@
+import { Stamp, Coffee, Cheese } from '../Sketches';
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
-  Check, Snowflake, CookingPot, Milk, WheatOff,
+  Check, Snowflake, CookingPot, Milk,
   Flame,
   Instagram,
   MessageCircle,
@@ -83,16 +84,19 @@ export function StagePanels({
     0.78 *
     Math.min(1, brushReveal * 4) *
     (1 - Math.min(1, Math.max(0, (brandScroll - 0.86) / 0.45)));
-  const maskX = isCompact ? W * 0.50 : W * 0.39;
-  const maskY = isCompact ? H * 0.19 : H * 0.47;
-  const breadSize = isCompact ? paoCompactSize : Math.min(W * 0.36, 500);
-  const compactShrink = isCompact
-    ? 1 - 0.45 * Math.max(0, Math.min(1, ((showcaseScrollY / (H * 2.65)) * 3 - 1.2) / 1.8))
-    : 1;
-  const softEdge = breadSize * compactShrink;
-  const avoidBread = reduceMotion
+  // The first transition reserves room for the preparation illustration.
+  // Keep the same page anchors while moving later panels by one reading area.
+  const readingHeight = H - compactContentTop;
+  const panelOffset = (index: number) => {
+    const delta = index * H - showcaseScrollY;
+    if (!isCompact || index === 0 || (index === 2 && delta < 0)) return delta;
+    const beforeReveal = Math.max(0, H - showcaseScrollY);
+    return beforeReveal + (delta - beforeReveal) * readingHeight / H;
+  };
+  const breadSize = Math.min(W * 0.36, 500);
+  const avoidBread = reduceMotion || isCompact
     ? undefined
-    : `radial-gradient(ellipse ${softEdge * 0.63}px ${softEdge * 0.56}px at ${maskX}px ${maskY}px, transparent 40%, #000 100%)`;
+    : `radial-gradient(ellipse ${breadSize * 0.63}px ${breadSize * 0.56}px at ${W * 0.39}px ${H * 0.47}px, transparent 40%, #000 100%)`;
 
   return (
     <>
@@ -120,10 +124,10 @@ export function StagePanels({
         >
           <defs>
             <linearGradient id="mine-brand-brush-color" x1="0%" y1="75%" x2="100%" y2="8%">
-              <stop offset="0%" stopColor="#792222" />
-              <stop offset="46%" stopColor="#A52F25" />
-              <stop offset="82%" stopColor="#E15F0A" />
-              <stop offset="100%" stopColor="#E9AF38" />
+              <stop offset="0%" stopColor="#832727" />
+              <stop offset="46%" stopColor="#C52E31" />
+              <stop offset="82%" stopColor="#F78332" />
+              <stop offset="100%" stopColor="#FEDF1B" />
             </linearGradient>
           </defs>
           <path
@@ -144,13 +148,14 @@ export function StagePanels({
           className="fixed inset-0 z-10 pointer-events-none overflow-hidden"
           style={{
             maskImage: avoidBread,
+            clipPath: isCompact ? `inset(${compactContentTop - 8}px 0 0)` : undefined,
           }}
         >
             {/* -------- PANEL 1: HERO -------- */}
             <section
                 key="stage-1"
                 inert={showcaseStage !== 1}
-                style={{ transform: `translate3d(0, ${-showcaseScrollY}px, 0)` }}
+                style={{ transform: `translate3d(0, ${panelOffset(0)}px, 0)` }}
                 id="t1"
                 aria-label="Início — Mineiríssimo Recife"
                 className="absolute inset-0 text-[#2A0F0D]"
@@ -167,24 +172,20 @@ export function StagePanels({
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: [0, 1], y: [12, 0] }}
                       transition={{ duration: 0.34, ease: M3_EASE_DECEL }}
-                      className="space-y-2.5"
+                      className="hero-copy space-y-2.5"
                     >
-                      <p className="font-editorial italic text-[11px] tracking-[0.14em] uppercase text-[#8C292B]">
-                        Aflitos · Recife · Desde 2010
+                      <p className="font-semibold text-[11px] tracking-[0.13em] uppercase text-[#8C292B]">
+                        Pão de queijo artesanal · Recife
                       </p>
-                      <h1 className="font-prata text-[clamp(28px,9vw,42px)] leading-[1.03] tracking-[-0.008em] uppercase text-[#2A0F0D]">
-                        Pão de queijo<br />artesanal
+                      <h1 className="brand-heading hero-title">
+                        Procurando<br /><em>um trem bão?</em>
                       </h1>
-                      <div className="flex gap-2 items-center text-sm font-semibold text-[#792222]">
-                        <WheatOff size={17} aria-hidden /> Sem glúten
-                        <span aria-hidden>·</span><Snowflake size={17} aria-hidden /> Congelado
-                      </div>
-                      <div className="mt-[clamp(12px,3vh,28px)] flex items-center justify-between border-y border-[#792222]/25 py-3">
+                      <div className="hero-offer flex items-center justify-between border-y border-[#792222]/25">
                         <div>
                           <h2 className="font-semibold text-base">{traditional.shortName}</h2>
                           <p className="text-xs">{traditional.unitInfo}</p>
                         </div>
-                        <strong className="font-editorial text-2xl text-[#792222]">{traditional.priceLabel}</strong>
+                        <strong className="font-bold tracking-tight tabular-nums text-2xl text-[#792222]">{traditional.priceLabel}</strong>
                       </div>
                     </motion.div>
 
@@ -197,14 +198,14 @@ export function StagePanels({
                       <button
                         type="button"
                         onClick={() => onNavigateStage(4)}
-                        className="w-full min-h-[46px] px-6 rounded-full border-[1.5px] border-[#792222] bg-[#792222] text-[#F5EBDD] text-xs font-semibold tracking-[0.12em] uppercase shadow-md hover:bg-[#5E1218] hover:border-[#5E1218] active:scale-[0.98] m3-surface-transition cursor-pointer"
+                        className="w-full min-h-[46px] px-6 rounded-full border-[1.5px] border-[#792222] brand-brush bg-[#792222] text-[#F5EBDD] text-[15px] font-semibold shadow-md hover:bg-[#5E1218] hover:border-[#5E1218] active:scale-[0.98] m3-surface-transition cursor-pointer"
                       >
                         Ver sabores e preços →
                       </button>
                       <button
                         type="button"
                         onClick={onNextSection}
-                        className="w-full min-h-[42px] px-5 rounded-full border border-[#2A0F0D]/30 bg-[#2A0F0D]/[0.05] text-[11px] font-semibold tracking-[0.1em] uppercase text-[#2A0F0D] active:scale-[0.98] m3-surface-transition cursor-pointer"
+                        className="w-full min-h-[42px] px-5 rounded-full border border-[#2A0F0D]/30 bg-[#2A0F0D]/[0.05] text-[15px] font-semibold text-[#2A0F0D] active:scale-[0.98] m3-surface-transition cursor-pointer"
                       >
                         Como é feito ↓
                       </button>
@@ -220,11 +221,11 @@ export function StagePanels({
                       className="absolute left-[60vw] right-[68px] pointer-events-auto"
                       style={{ top: 'calc(74*var(--u) + 7vh)' }}
                     >
-                      <p className="font-editorial italic text-sm tracking-[0.16em] uppercase text-[#8C292B] mb-2">
-                        MINEIRÍSSIMO · RECIFE · DESDE 2010
+                      <p className="font-semibold text-xs tracking-[0.13em] uppercase text-[#8C292B] mb-2">
+                        MINEIRÍSSIMO · PÃO DE QUEIJO ARTESANAL
                       </p>
-                      <h1 className="font-prata text-[calc(54*var(--u))] leading-[1.06] tracking-[-0.008em] uppercase text-[#2A0F0D]">
-                        Pão de queijo<br />artesanal
+                      <h1 className="brand-heading hero-title">
+                        Procurando<br /><em>um trem bão?</em>
                       </h1>
                     </motion.div>
 
@@ -236,14 +237,14 @@ export function StagePanels({
                       style={{ bottom: 'calc(64*var(--u))' }}
                     >
                       <p className="text-[calc(16.5*var(--u))] leading-[1.58] max-w-[min(23vw,350px)] text-[#2A0F0D]/90">
-                        Sem glúten · Congelado<br />Tradicional · {traditional.unitInfo}<br /><strong className="font-editorial text-3xl text-[#792222]">{traditional.priceLabel}</strong>
+                        Tradicional · {traditional.unitInfo}<br /><strong className="font-bold tracking-tight text-3xl text-[#792222]">{traditional.priceLabel}</strong>
                       </p>
 
                       <div className="mt-[calc(22*var(--u))] flex flex-wrap items-center gap-4">
                         <button
                           type="button"
                           onClick={() => onNavigateStage(4)}
-                          className="h-[calc(50*var(--u))] px-[calc(34*var(--u))] rounded-full border-[1.5px] border-[#792222] bg-[#792222] text-[calc(14*var(--u))] font-semibold tracking-[0.15em] uppercase text-[#F5EBDD] hover:bg-[#5E1218] hover:text-[#F5EBDD] m3-surface-transition cursor-pointer whitespace-nowrap"
+                          className="h-[calc(50*var(--u))] px-[calc(34*var(--u))] rounded-full border-[1.5px] border-[#792222] brand-brush bg-[#792222] text-[15px] font-semibold text-[#F5EBDD] hover:bg-[#5E1218] hover:text-[#F5EBDD] m3-surface-transition cursor-pointer whitespace-nowrap"
                         >
                           Ver sabores e preços
                         </button>
@@ -259,14 +260,13 @@ export function StagePanels({
             <section
                 key="stage-2"
                 inert={showcaseStage !== 2}
-                style={{ transform: `translate3d(0, ${H - showcaseScrollY}px, 0)` }}
+                style={{ transform: `translate3d(0, ${panelOffset(1)}px, 0)` }}
                 id="t2"
                 aria-label="O Artesanal"
                 className="absolute inset-0 text-[#2A0F0D]"
               >
                 <div
-                  data-v-scroll={isCompact ? 'true' : undefined}
-                  className="absolute inset-x-5 lg:inset-x-auto lg:left-[60vw] lg:right-[68px] overflow-y-auto lg:overflow-visible no-scrollbar flex flex-col justify-between pointer-events-auto"
+                  className="absolute inset-x-5 lg:inset-x-auto lg:left-[60vw] lg:right-[68px] flex flex-col justify-between pointer-events-auto"
                   style={{
                     top: isCompact ? `${compactContentTop}px` : 'calc(74*var(--u) + 6vh)',
                     bottom: isCompact ? '68px' : 'auto',
@@ -281,8 +281,8 @@ export function StagePanels({
                       <p className="font-editorial italic text-[11px] sm:text-sm tracking-[0.14em] sm:tracking-[0.16em] uppercase text-[#8C292B] mb-1">
                         Na cozinha dos Aflitos
                       </p>
-                      <h2 className="font-prata text-[clamp(24px,7vw,42px)] lg:text-[calc(50*var(--u))] leading-[1.04] tracking-[-0.008em] uppercase text-[#2A0F0D]">
-                        Como é feito
+                      <h2 className="brand-heading text-[clamp(24px,7vw,42px)] lg:text-[calc(50*var(--u))] leading-[1.04] text-[#2A0F0D]">
+                        Como é feito <Cheese />
                       </h2>
                     </motion.div>
 
@@ -306,7 +306,7 @@ export function StagePanels({
                                 onClick={() => onSelectArtisanalStep(idx)}
                                 className={`min-h-11 px-2.5 py-1.5 rounded-xl border text-left text-[13px] font-semibold flex items-center justify-between gap-1 cursor-pointer active:scale-[0.98] m3-surface-transition ${
                                   isActive
-                                    ? 'bg-[#8C292B] text-[#F8EDE3] border-[#8C292B] shadow-sm animate-m3-pill-pop'
+                                    ? 'brand-brush brand-compact bg-[#8C292B] text-[#F8EDE3] border-[#8C292B] shadow-sm animate-m3-pill-pop'
                                     : 'bg-[#EFE2CF]/70 text-[#2A0F0D] border-[#2A0F0D]/20'
                                 }`}
                               >
@@ -353,7 +353,7 @@ export function StagePanels({
                       <button
                         type="button"
                         onClick={() => onNavigateStage(4)}
-                        className="w-full min-h-[46px] px-5 rounded-full border-[1.5px] border-[#8C292B] bg-[#8C292B] text-xs font-semibold tracking-[0.12em] uppercase text-[#F8EDE3] hover:bg-[#7A2224] active:scale-[0.98] m3-surface-transition cursor-pointer"
+                        className="w-full min-h-[46px] px-5 rounded-full border-[1.5px] border-[#8C292B] brand-brush bg-[#8C292B] text-[15px] font-semibold text-[#F8EDE3] hover:bg-[#7A2224] active:scale-[0.98] m3-surface-transition cursor-pointer"
                       >
                         Ver o cardápio →
                       </button>
@@ -373,7 +373,7 @@ export function StagePanels({
                   <button
                     type="button"
                     onClick={() => onNavigateStage(4)}
-                    className="mt-[calc(18*var(--u))] h-[calc(48*var(--u))] px-[calc(32*var(--u))] rounded-full border-[1.5px] border-[#2A0F0D] text-[calc(13.5*var(--u))] font-semibold tracking-[0.15em] uppercase text-[#2A0F0D] hover:bg-[#2A0F0D] hover:text-[#F5EBDD] m3-surface-transition cursor-pointer whitespace-nowrap"
+                    className="mt-[calc(18*var(--u))] h-[calc(48*var(--u))] px-[calc(32*var(--u))] rounded-full border-[1.5px] border-[#2A0F0D] text-[15px] font-semibold text-[#2A0F0D] hover:bg-[#2A0F0D] hover:text-[#F5EBDD] m3-surface-transition cursor-pointer whitespace-nowrap"
                   >
                     Ver o cardápio →
                   </button>
@@ -384,14 +384,13 @@ export function StagePanels({
             <section
                 key="stage-3"
                 inert={showcaseStage !== 3}
-                style={{ transform: `translate3d(0, ${2 * H - showcaseScrollY}px, 0)` }}
+                style={{ transform: `translate3d(0, ${panelOffset(2)}px, 0)` }}
                 id="t3"
                 aria-label="Como assar"
                 className="absolute inset-0 text-[#2A0F0D] will-change-transform"
               >
                 <div
-                  data-v-scroll={isCompact ? 'true' : undefined}
-                  className="absolute inset-x-5 lg:inset-x-auto lg:left-[60vw] lg:right-[68px] overflow-y-auto lg:overflow-visible no-scrollbar flex flex-col justify-between"
+                  className="absolute inset-x-5 lg:inset-x-auto lg:left-[60vw] lg:right-[68px] flex flex-col justify-between"
                   style={{
                     top: isCompact ? `${compactContentTop}px` : 'calc(74*var(--u) + 5vh)',
                     bottom: isCompact ? '68px' : 'auto',
@@ -407,7 +406,7 @@ export function StagePanels({
                       <p className="font-editorial italic text-xs sm:text-sm lg:text-base text-[#8C292B] mb-1">
                         Tradicional · 12 unidades
                       </p>
-                      <h2 className="font-prata text-[clamp(24px,6.8vw,40px)] lg:text-[calc(48*var(--u))] leading-[1.04] tracking-[-0.008em] uppercase text-[#2A0F0D]">
+                      <h2 className="brand-heading text-[clamp(24px,6.8vw,40px)] lg:text-[calc(48*var(--u))] leading-[1.04] text-[#2A0F0D]">
                         Como assar
                       </h2>
                     </motion.div>
@@ -430,7 +429,7 @@ export function StagePanels({
                       <button
                         type="button"
                         onClick={() => onNavigateStage(4)}
-                        className="w-full min-h-[46px] px-5 rounded-full bg-[#8C292B] text-[#F8EDE3] text-xs font-semibold tracking-[0.12em] uppercase shadow-md hover:bg-[#7A2224] active:scale-[0.98] m3-surface-transition cursor-pointer"
+                        className="w-full min-h-[46px] px-5 rounded-full brand-brush bg-[#8C292B] text-[#F8EDE3] text-[15px] font-semibold shadow-md hover:bg-[#7A2224] active:scale-[0.98] m3-surface-transition cursor-pointer"
                       >
                         Ver sabores e preços →
                       </button>
@@ -453,7 +452,7 @@ export function StagePanels({
                   <button
                     type="button"
                     onClick={() => onNavigateStage(4)}
-                    className="mt-[calc(22*var(--u))] h-[calc(52*var(--u))] px-[calc(36*var(--u))] rounded-full bg-[#8C292B] text-[#F8EDE3] text-[calc(14*var(--u))] font-semibold tracking-[0.15em] uppercase hover:bg-[#7A2224] m3-surface-transition cursor-pointer whitespace-nowrap"
+                    className="mt-[calc(22*var(--u))] h-[calc(52*var(--u))] px-[calc(36*var(--u))] rounded-full brand-brush bg-[#8C292B] text-[#F8EDE3] text-[15px] font-semibold hover:bg-[#7A2224] m3-surface-transition cursor-pointer whitespace-nowrap"
                   >
                     Ver sabores e preços
                   </button>
@@ -494,24 +493,29 @@ export function StagePanels({
               <p className="font-editorial italic text-xs sm:text-sm tracking-[0.14em] uppercase text-[#8C292B]">
                 Nossa história
               </p>
-              <h2 className="font-prata text-[clamp(26px,7vw,44px)] sm:text-5xl uppercase leading-[1.05] text-[#2A0F0D]">
+              <h2 className="brand-heading text-[clamp(26px,7vw,44px)] sm:text-5xl leading-[1.05] text-[#2A0F0D]">
                 Desde 2010<br />nos Aflitos
               </h2>
               <p className="text-sm sm:text-base leading-relaxed text-[#2A0F0D]/85">
-                Receitas de Minas e Goiás, feitas à mão no Recife.
+                Chega mais, sô! Aqui no Recife, a gente faz à mão as receitas de Minas e Goiás.
               </p>
 
+              <figure className="recipe-print">
+                <img loading="lazy" src={`${import.meta.env.BASE_URL}assets/preparo-modelagem.webp`} alt="Massa na tigela, mãos modelando o pão de queijo e fornada dourada" />
+                <figcaption className="hand-note">Um por um, na palma da mão.</figcaption>
+              </figure>
               <div className="pt-2">
                 <button
                   type="button"
                   onClick={() => onNavigateStage(6)}
-                  className="min-h-[48px] inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-full bg-[#8C292B] text-[#F8EDE3] text-xs sm:text-sm font-semibold tracking-wider uppercase hover:bg-[#7A2224] active:scale-[0.98] cursor-pointer whitespace-nowrap m3-surface-transition"
+                  className="min-h-[48px] inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-full brand-brush bg-[#8C292B] text-[#F8EDE3] text-xs sm:text-[15px] font-semibold hover:bg-[#7A2224] active:scale-[0.98] cursor-pointer whitespace-nowrap m3-surface-transition"
                 >
                   Endereço e horários ↓
                 </button>
               </div>
             </div>
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 story-print">
+              <Stamp />
               <img
                 src={IMAGES.historia}
                 alt="Mineiríssimo Recife"
@@ -542,7 +546,7 @@ export function StagePanels({
                 <p className="font-editorial italic text-xs sm:text-sm tracking-[0.14em] sm:tracking-[0.16em] uppercase text-[#8C292B]">
                   Retirada na loja
                 </p>
-                <h2 className="font-prata text-[clamp(26px,7vw,44px)] sm:text-5xl uppercase leading-[1.05] text-[#2A0F0D] break-words">
+                <h2 className="brand-heading text-[clamp(26px,7vw,44px)] sm:text-5xl leading-[1.05] text-[#2A0F0D] break-words">
                   Aflitos, Recife
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed text-[#2A0F0D]/85">
@@ -562,7 +566,7 @@ export function StagePanels({
                     href={STORE_INFO.directionsHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#2A0F0D] text-[#F5EBDD] hover:bg-[#8C292B] active:scale-[0.98] text-xs sm:text-sm font-semibold tracking-wider uppercase cursor-pointer whitespace-nowrap m3-surface-transition"
+                    className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full brand-brush bg-[#2A0F0D] text-[#F5EBDD] hover:bg-[#8C292B] active:scale-[0.98] text-xs sm:text-[15px] font-semibold cursor-pointer whitespace-nowrap m3-surface-transition"
                   >
                     <Navigation className="w-4 h-4" /> Traçar rota
                   </a>
@@ -570,7 +574,7 @@ export function StagePanels({
                     href={STORE_INFO.whatsappMessageHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#8C292B] text-[#F8EDE3] hover:bg-[#7A2224] active:scale-[0.98] text-xs sm:text-sm font-semibold tracking-wider uppercase cursor-pointer whitespace-nowrap m3-surface-transition"
+                    className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full brand-brush bg-[#8C292B] text-[#F8EDE3] hover:bg-[#7A2224] active:scale-[0.98] text-xs sm:text-[15px] font-semibold cursor-pointer whitespace-nowrap m3-surface-transition"
                   >
                     <MessageCircle size={17} /> Pedir no WhatsApp
                   </a>
@@ -618,7 +622,7 @@ export function StagePanels({
                 <p className="font-editorial italic text-base sm:text-lg text-[#8C292B]">
                   Tradicional · Sem descongelar
                 </p>
-                <h3 className="font-prata text-2xl sm:text-4xl uppercase text-[#2A0F0D] leading-[1.06]">
+                <h3 className="brand-heading text-2xl sm:text-4xl text-[#2A0F0D] leading-[1.06]">
                   Como assar
                 </h3>
 
@@ -648,8 +652,9 @@ export function StagePanels({
             className="bg-[#F5EBDD] border-t border-[#2A0F0D]/15 text-[#2A0F0D] py-12 sm:py-14"
           >
             <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
+              <p className="hand-note farewell"><Coffee /> Volta pro café, viu?</p>
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <strong className="font-prata text-xl">{STORE_INFO.brand}</strong>
+                <strong className="brand-heading text-xl">{STORE_INFO.brand}</strong>
                 <button className="min-h-11 underline cursor-pointer" onClick={() => onNavigateStage(4)}>Ver cardápio ↑</button>
                 <a href={STORE_INFO.whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex gap-2 items-center min-h-11"><MessageCircle size={18}/> WhatsApp</a>
               </div>
@@ -683,7 +688,7 @@ function PrepNumbers({ compact = false }: { compact?: boolean }) {
         {[false, true].map(isOven => (
           <button key={String(isOven)} type="button" aria-pressed={oven === isOven}
             onClick={() => setOven(isOven)}
-            className="min-h-11 rounded-full border border-[#792222]/30 flex gap-2 items-center justify-center font-semibold text-sm cursor-pointer aria-pressed:bg-[#792222] aria-pressed:text-[#F5EBDD]">
+            className="min-h-11 rounded-full border border-[#792222]/30 flex gap-2 items-center justify-center font-semibold text-sm cursor-pointer brand-choice aria-pressed:bg-[#792222] aria-pressed:text-[#F5EBDD]">
             {isOven ? <Flame size={17}/> : <Wind size={17}/>}
             {isOven ? 'Forno' : 'Air fryer'}
           </button>
@@ -693,9 +698,9 @@ function PrepNumbers({ compact = false }: { compact?: boolean }) {
         <motion.dl key={String(oven)} initial={{opacity: 0, y: 6}} animate={{opacity: 1, y: 0}}
           className="grid grid-cols-2 divide-x divide-[#792222]/25 py-5 text-center border-b border-[#792222]/20">
           <div><dt className="text-xs">Temperatura</dt>
-            <dd className="font-editorial text-[clamp(28px,7vw,42px)] text-[#792222]">{oven ? 200 : 180}°C</dd></div>
+            <dd className="font-semibold tracking-tight text-[clamp(28px,7vw,42px)] text-[#792222]">{oven ? 200 : 180}°C</dd></div>
           <div><dt className="text-xs">Tempo</dt>
-            <dd className="font-editorial text-[clamp(28px,7vw,42px)] text-[#792222]">{oven ? '25–30' : '12–15'}<small className="text-base"> min</small></dd></div>
+            <dd className="font-semibold tracking-tight text-[clamp(28px,7vw,42px)] text-[#792222]">{oven ? '25–30' : '12–15'}<small className="text-base"> min</small></dd></div>
         </motion.dl>
       </div>
       {!compact && <ol className="mt-4 space-y-3">

@@ -23,6 +23,7 @@ export interface ProductItem {
   category: 'pao-de-queijo' | 'derivado';
   price: number;
   priceLabel: string;
+  demoPrice?: boolean;
   unitInfo: string;
   description: string;
   ingredients: string;

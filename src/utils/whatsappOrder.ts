@@ -1,5 +1,5 @@
 type OrderEntry = {
-  product: { name: string; price: number; priceLabel: string };
+  product: { name: string; price: number; priceLabel: string; demoPrice?: boolean };
   quantity: number;
 };
 
@@ -29,12 +29,16 @@ export function buildWhatsAppOrderLink(shopUrl: string, items: OrderEntry[], not
     ...items.map(({ product, quantity }) =>
       `• ${quantity} × ${product.name} (${hasFixedPrice(product)
         ? formatBRL(Math.round(product.price * 100) * quantity / 100)
-        : 'valor a confirmar'})`),
+        : 'valor a confirmar'})${product.demoPrice ? ' — preço ilustrativo' : ''}`),
     '',
-    ...subtotalCopy(subtotal, hasPendingPrices),
+    ...(items.some(i => i.product.demoPrice)
+      ? ['Subtotal ilustrativo: ' + formatBRL(subtotal) + ' (sem entrega). Confirmar preços com a loja.']
+      : subtotalCopy(subtotal, hasPendingPrices)),
     ...(notes.trim() ? ['', `Observações: ${notes.trim().slice(0, 250)}`] : []),
     '',
     'Podem confirmar a disponibilidade, o valor final e as opções de retirada ou entrega?',
+    '',
+    '(Pedido montado pelo site)',
   ];
   const url = new URL(shopUrl);
   url.searchParams.set('text', lines.join('\n'));
