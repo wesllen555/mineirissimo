@@ -1,0 +1,76 @@
+const $=id=>document.getElementById(id), money=x=>x?x.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'Sob consulta'
+const el=(tag,text,parent,click)=>{let e=document.createElement(tag);e.textContent=text;parent.append(e);if(click)e.onclick=click;return e}
+const params=new URLSearchParams(location.search),sid=sessionStorage.sid??=crypto.randomUUID().replaceAll('-','')
+function track(event,id){
+if(location.protocol==='file:'||location.hostname.endsWith('github.io'))return
+fetch('/event',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({sid,event,id,source:params.get('utm_source')||(/instagram/.test(document.referrer)?'Instagram':'Direto'),campaign:params.get('utm_campaign')})}).catch(()=>{})}
+async function init(){
+const data=window.preview||await fetch('menu.json',{cache:'no-store'}).then(r=>r.json()),{store}=data,items=data.items.filter(p=>p.active)
+const heroOffer = $('tradicional')
+if (heroOffer) {
+  const product = items.find(item => item.id === 'tradicional')
+  if (product) {
+    heroOffer.textContent = 'Tradicional · ' + product.unitInfo
+    el('strong', money(product.price), heroOffer)
+  }
+}
+$('promo').textContent=data.promo||'';$('address').textContent=store.address;$('hours').textContent=data.hours
+$('map').href=store.directionsHref;$('social').href=store.instagramHref;$('contact').href=store.whatsappHref
+let cart=JSON.parse(localStorage.cart||'{}')
+const chosen=()=>items.filter(p=>cart[p.id]>0)
+function change(p,n,show=true){
+cart[p.id]=Math.max(0,(cart[p.id]||0)+n);localStorage.cart=JSON.stringify(cart)
+if(n>0)track('add',p.id);else if(!chosen().length)track('empty')
+refresh();if(show&&!$('drawer').open)$('drawer').showModal()}
+function refresh(){
+let list=chosen(),sum=list.reduce((s,p)=>s+cart[p.id]*p.price,0),unknown=list.some(p=>!p.price)
+$('qty').textContent=list.reduce((s,p)=>s+cart[p.id],0)
+$('checkout').hidden=!list.length;$('lines').textContent=list.length?'':'Sua sacola está vazia.'
+if(!list.length){el('button','Ver cardápio',$('lines'),()=>{$('drawer').close();location.hash='menu'});return}
+let msg=['Olá, Mineiríssimo! Gostaria de pedir:']
+for(let p of list){
+let row=el('div','',$('lines'));row.className='row'
+let label=cart[p.id]+' × '+p.name+' — '+money(cart[p.id]*p.price)
+msg.push(label);el('span',label,row)
+for(let n of [-1,1])el('button',n>0?'+':'−',row,()=>change(p,n)).setAttribute('aria-label',(n>0?'Adicionar ':'Remover ')+p.name)}
+$('extra').replaceChildren()
+let next=items.find(p=>!cart[p.id]&&p.price&&p.category!==list[0].category)||items.find(p=>!cart[p.id]&&p.price)
+if(next){el('p','Que tal acompanhar com '+next.name+'?',$('extra'));el('button','+ Incluir por '+money(next.price),$('extra'),()=>change(next,1))}
+$('total').textContent=sum?'Subtotal '+money(sum):'Valor sob consulta'
+$('notice').textContent=unknown?'Itens sob consulta ficam fora do subtotal.':''
+function update(){ $('send').href=store.whatsappHref+'?text='+encodeURIComponent([...msg,$('total').textContent,$('notice').textContent,$('mode').value,$('note').value,'Pode confirmar o valor final e a disponibilidade?','','(Pedido montado pelo site)'].filter(Boolean).join('\n'))}
+$('mode').onchange=$('note').oninput=update;update()}
+$('bag').onclick=()=>{$('drawer').showModal()};$('send').onclick=()=>track('whatsapp')
+function render(f){
+$('cards').replaceChildren()
+for(let b of $('filters').children)b.classList.toggle('active',b.textContent===f)
+if(f==='Monte um combo'){
+el('p','Combine dois sabores pelo preço de cada item.',$('cards')).style.gridColumn='1/-1'
+let box=el('article','',$('cards')),options=[1,2].map(n=>{let s=el('select','',box);s.setAttribute('aria-label','Sabor '+n);items.forEach(p=>el('option',p.name+' • '+money(p.price),s));s.selectedIndex=Math.min(n-1,items.length-1);return s})
+if(document.body.matches('.v1-brasa')){
+ const pair=document.createElement('div');pair.className='dupla';box.prepend(pair)
+ options.forEach((s,i)=>{
+ if(i)pair.append('+')
+ const photo=new Image();pair.append(photo)
+ function refresh(){const p=items[s.selectedIndex];photo.src=p.image.startsWith('data:')?p.image:p.image+'.webp';photo.alt=p.name}
+ s.addEventListener('change',refresh);refresh()
+ })
+}
+el('button','Incluir os dois',box,()=>options.forEach(s=>change(items[s.selectedIndex],1)));return}
+for(let p of items){
+if(f!=='Todos'&&((f==='Pães de queijo')!==(p.category==='pao-de-queijo')))continue
+let card=el('article','',$('cards')),image=el('img','',card);image.loading='lazy';image.src=p.image.startsWith('data:')?p.image:p.image+'.webp';image.alt=p.name
+el('h3',p.name,card);el('p',p.unitInfo==='3 sabores'?'Massa de pão de queijo':p.unitInfo,card)
+let details=el('details','',card);el('summary','Ingredientes e preparo',details)
+for(let text of [p.description,p.ingredients,p.prepAirFryer&&'Air fryer • '+p.prepAirFryer,p.prepForno])if(text)el('p',text,details)
+let row=el('div','',card);row.className='row';el('strong',money(p.price),row);el('button','Adicionar +',row,()=>change(p,1))}}
+if(items.length)for(let f of ['Todos','Pães de queijo','Derivados','Monte um combo'])el('button',f,$('filters'),()=>render(f))
+else $('promo').textContent='Cardápio temporariamente indisponível. Consulte a loja pelo WhatsApp.'
+document.querySelectorAll('[data-kit]').forEach(btn=>{
+const parts=btn.dataset.kit.split(',').map(id=>items.find(p=>p.id===id))
+if(parts.some(p=>!p)){btn.hidden=true;return}
+btn.querySelector('span').textContent=parts.every(p=>p.price)?money(parts.reduce((s,p)=>s+p.price,0)):'Sob consulta'
+btn.onclick=()=>{for(let p of parts)change(p,1,false);$('drawer').showModal()}
+})
+render('Todos');refresh();track('visit')}
+init().catch(()=>{$('promo').textContent='Não foi possível carregar o cardápio. Recarregue a página.'})
