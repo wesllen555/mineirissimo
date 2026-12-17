@@ -125,31 +125,119 @@ dialog[open]::backdrop{animation:veu .34s ease}
 .passos li+li::before{content:'';position:absolute;top:28px;right:calc(100% + 2px);width:clamp(14px,3vw,44px);border-top:2px dashed #ffce8788}
 .passos span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1.5px solid #ffcf87;background:#ffcf8714;color:#ffcf87}
 .passos .ic{width:26px;height:26px}
-/* rodapé: linhas com ícone, horário em gráfico, mapa de entrega */
-.v1-brasa #loja .linha{display:flex;align-items:flex-start;gap:12px}
-.v1-brasa #loja .linha .ic{margin-top:.2em;color:#ffcf87}
-.v1-brasa #loja .rotas .ic{width:20px;height:20px;margin-right:8px}
-.v1-brasa #loja .rotas a.btn .ic{margin-right:8px}
-.mapas{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;margin-top:var(--respiro)}
-.semana,.entrega{padding:16px 18px;border-radius:18px;background:#24100bb8;backdrop-filter:blur(8px);border:1px solid #ffce8722;max-width:100%}
-.semana{display:flex;align-items:flex-start;gap:12px;flex:1 1 300px;max-width:380px}
-.semana>.ic{color:#ffcf87;margin-top:3px}
-.semana .dias{display:grid;gap:6px;flex:1;min-width:0}
-.semana .dia{display:grid;grid-template-columns:34px 1fr 76px;align-items:center;gap:10px;font:600 13px D;color:#ffe7bdcc}
-.semana .dia b{font-weight:700;letter-spacing:.04em}
-.semana .dia em{position:static;transform:none;font:600 12px D;text-align:right}
-.semana .trilho{position:relative;height:10px;border-radius:10px;background:#ffffff14}
-.semana .trilho i{position:absolute;top:0;bottom:0;border-radius:10px;background:#ffce8766}
-.semana .trilho u{position:absolute;top:-4px;width:4px;height:18px;margin-left:-2px;border-radius:4px;background:#fff;box-shadow:0 0 0 3px #ffffff33;text-decoration:none}
-.semana .hoje{color:#fff0cf}
-.semana .hoje .trilho i{background:linear-gradient(90deg,#b92b2f,#ee7225,#ffda50)}
-.entrega{margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex:0 1 auto;justify-content:center}
-.entrega svg:not(.ic){width:min(230px,56vw);height:auto;flex:none}
-.entrega .anel{fill:#ffce8714;stroke:#ffce8744;stroke-width:1}
-.entrega .anel.a0{fill:#ffce8733}
-.entrega .anel.a1{fill:#ffce8722}
-.entrega .loja{fill:#ffcf87;stroke:#24100b;stroke-width:3}
-.entrega .rot rect{fill:#24100b;stroke:#ffce8788}
-.entrega .rot text{fill:#ffe7bd;font:700 10px D}
-.entrega figcaption{display:flex;align-items:center;gap:8px;font:700 14px D;color:#ffcf93}
-@media(max-width:920px){.v1-brasa #loja .linha{justify-content:center;text-align:left}.mapas{justify-content:center}.semana{margin-inline:auto}}
+
+/* ===== Home em corte de cinema ===== */
+/* menos rolagem por cena: cada cena pousa no centro (snap no JS) */
+#trilha{height:calc(72svh*9.2 + 100svh)}
+/* texto entrando */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .07em .14em;margin:0 -.07em -.14em}
+.w>span{display:inline-block}
+.anima .rev>small,.anima .rev>p:not(.status-loja),.anima .rev>ol,.anima .rev>.btn{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.8,.2,1) .35s,transform .7s cubic-bezier(.2,.8,.2,1) .35s}
+.anima .rev>small{transition-delay:.05s}
+.anima .rev>.pedir{opacity:0;transition:opacity .7s ease .55s}
+.anima .rev.visto>small,.anima .rev.visto>p,.anima .rev.visto>ol,.anima .rev.visto>.btn,.anima .rev.visto>.pedir{opacity:1;transform:none}
+.anima .rev .w>span{transform:translateY(112%);transition:transform .95s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.1s + var(--k,0)*70ms)}
+.anima .rev.visto .w>span{transform:none}
+.anima .passos li{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.anima .rev.visto .passos li{opacity:1;transform:none}
+.passos li:nth-child(1){transition-delay:.5s!important}.passos li:nth-child(2){transition-delay:.62s!important}.passos li:nth-child(3){transition-delay:.74s!important}.passos li:nth-child(4){transition-delay:.86s!important}
+/* capa: entra sozinha ao carregar, sem esperar JavaScript */
+@keyframes sobe{from{transform:translateY(112%)}}
+@keyframes surge{from{opacity:0;transform:translateY(14px)}}
+.anima .capa .w>span{animation:sobe .95s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.12s + var(--k,0)*70ms)}
+.anima .capa .headline>small{animation:surge .7s cubic-bezier(.2,.8,.2,1) .02s both}
+.anima .capa .offer{animation:surge .8s cubic-bezier(.2,.8,.2,1) .55s both}
+@media(prefers-reduced-motion:reduce){.anima .rev *,.anima .capa *{transition:none!important;animation:none!important;opacity:1!important;transform:none!important}}
+/* anel do pão: relógio do forno. Fecha conforme o pão abre; uma faísca percorre o anel */
+#espiar .orbit{--a:360deg;-webkit-mask-image:conic-gradient(from -90deg,#000 var(--a),transparent 0);mask-image:conic-gradient(from -90deg,#000 var(--a),transparent 0)}
+#espiar .orbit .giro{transform-box:view-box;transform-origin:50% 50%;fill:#ffda50;filter:drop-shadow(0 0 5px #ff9a3c);animation:giro 14s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#espiar .orbit .giro{animation:none}}
+/* rodapé de verdade */
+.v1-brasa #loja{min-height:min(88svh,760px)}
+.v1-brasa .rodape{display:block;padding:clamp(40px,6vw,72px) 8% 22px;background:#1a0b07;color:#ffe7bd;border-top:1px solid #ffce8722;font:15px/1.6 D}
+.rodape-grade{display:grid;grid-template-columns:1.3fr 1.2fr 1fr .8fr;gap:clamp(24px,4vw,56px);max-width:1180px;margin:auto}
+.rodape h3{margin:0 0 14px;font:700 12px D;letter-spacing:.16em;text-transform:uppercase;color:#ffcf87}
+.rodape p{margin:0 0 12px}
+.rodape a{color:#ffe7bd;font-weight:600;text-decoration:none}
+.rodape a:hover{color:#fff}
+.rodape-marca img{width:108px;height:auto;display:block;margin-bottom:14px}
+.rodape .redes{display:flex;gap:10px;margin-top:16px}
+.rodape .redes a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #ffce8755}
+.rodape .redes a:hover{background:#ffcf87;color:#411608;border-color:#ffcf87}
+.rodape .redes .ic{width:20px;height:20px}
+.rodape .linha{display:flex;gap:10px;align-items:flex-start}
+.rodape .linha .ic{margin-top:.25em;color:#ffcf87}
+.rodape #hours{white-space:pre-line}
+.rodape .seta{display:inline-flex;align-items:center;min-height:44px}
+.rodape ul{list-style:none;margin:0;padding:0}
+.rodape li a{display:inline-flex;align-items:center;min-height:36px}
+.rodape .direitos{max-width:1180px;margin:clamp(28px,5vw,48px) auto 0;padding-top:18px;border-top:1px solid #ffce8722;font-size:13px;color:#ffe7bd99}
+@media(max-width:900px){.rodape-grade{grid-template-columns:1fr 1fr}.rodape-marca{grid-column:1/-1}}
+
+/* desempenho: reserva o espaço dos cartões enquanto o cardápio carrega (evita o salto da página) */
+#cards:empty{min-height:1850px}
+@media(min-width:721px){#cards:empty{min-height:1500px}}
+
+/* ===== Hovers: só onde existe mouse; sem sublinhado nem traço ===== */
+@media (hover:hover) and (pointer:fine){
+ .v1-brasa :is(a.pedir,a.btn,#cards .row button,.montar-ir,#send){transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,background-color .22s,color .22s}
+ .v1-brasa :is(a.pedir,#cards .row button,.montar-ir):hover{transform:translateY(-2px);background:#ffdca3;color:#411608;box-shadow:0 14px 28px -12px #ff9a3ccc}
+ .v1-brasa #loja a.btn:hover{transform:translateY(-2px);background:#ffdca3;color:#411608;box-shadow:0 14px 28px -12px #ff9a3ccc}
+ .v1-brasa #send:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px #781e26aa}
+ .v1-brasa header a:last-child{transition:background-color .22s,border-color .22s,transform .22s cubic-bezier(.2,.8,.2,1)}
+ .v1-brasa header a:last-child:hover{opacity:1;transform:translateY(-1px);border-color:currentColor;background:color-mix(in srgb,currentColor 14%,transparent)}
+ .v1-brasa header .brand{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+ .v1-brasa header .brand:hover{transform:scale(1.05) rotate(-2deg)}
+ .v1-brasa header .onde{transition:opacity .2s,transform .2s}
+ .v1-brasa header .onde:hover{opacity:1;transform:translateY(-1px)}
+ .v1-brasa header .onde:hover .ic{animation:pino .5s cubic-bezier(.2,.8,.2,1)}
+ @keyframes pino{40%{transform:translateY(-4px)}}
+ .v1-brasa #filters button{transition:background-color .2s,border-color .2s,transform .2s cubic-bezier(.2,.8,.2,1)}
+ .v1-brasa #filters button:not(.active):hover{transform:translateY(-2px);border-color:#ffcf87;background:#ffcf8722;color:#fff0cf}
+ /* cartões */
+ .v1-brasa #cards article:not(.montar){transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+ .v1-brasa #cards article:not(.montar):hover{transform:translateY(-4px)}
+ .v1-brasa #cards article>img{transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .3s}
+ .v1-brasa #cards article:hover>img{transform:scale(1.07) rotate(-1.5deg);filter:drop-shadow(0 22px 16px #100400aa)}
+ .info li{transition:background-color .2s,border-color .2s}
+ .info li:hover{background:#ffcf8722;border-color:#ffcf87aa}
+ .v1-brasa #cards summary{transition:color .2s,transform .2s}
+ .v1-brasa #cards summary:hover{color:#fff0cf;transform:translateX(3px)}
+ /* combos */
+ .opcoes button{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background-color .3s}
+ .opcoes button:hover{transform:translateY(-4px);background:#8d2530;box-shadow:0 22px 34px -18px #4a0f14}
+ .opcoes button .add{transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s}
+ .opcoes button:hover .add{background:#ffe0ad;transform:translateX(4px)}
+ /* escolha do combo */
+ .v1-brasa #cards .montar-op{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s,background-color .2s}
+ .v1-brasa #cards .montar-op:hover{transform:translateY(-3px);border-color:#ffcf87aa;background:#ffffff14}
+ /* depoimentos */
+ #depoimentos blockquote{transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,background-color .3s}
+ #depoimentos blockquote:hover{transform:translateY(-4px);border-color:#ffce87aa;background:#ffffff08}
+ /* rodapé */
+ .rodape a{transition:color .2s,transform .2s cubic-bezier(.2,.8,.2,1),background-color .2s,border-color .2s}
+ .rodape li a:hover,.rodape .seta:hover{transform:translateX(4px);color:#ffcf87}
+ .rodape .redes a:hover{transform:translateY(-3px)}
+ .rodape-marca img{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+ .rodape-marca a:hover img{transform:scale(1.05) rotate(-2deg)}
+ /* sacola */
+ .v1-brasa #bag{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background-color .25s}
+ .v1-brasa #bag:hover{transform:translateY(-3px);background:#8a2a1e;box-shadow:0 14px 26px -12px #000c}
+ /* anel do pão: acelera e acende */
+ .v1-brasa #espiar:hover .orbit,.v1-brasa #espiar:focus-visible .orbit{opacity:.95;transform:scale(1.03)}
+ .v1-brasa #espiar:hover .orbit .giro{animation-duration:3.5s}
+ .v1-brasa #espiar .facts span{transition:transform .3s cubic-bezier(.2,.8,.2,1),color .2s}
+ .v1-brasa #espiar:hover .facts span{color:#fff0cf}
+ /* seta do botão avança */
+ a:is(:hover,:focus-visible) .brush-arrow{transform:translate(3px,-3px)}
+}
+@media (prefers-reduced-motion:reduce){.v1-brasa *{transition-duration:.01ms!important}}
+.v1-brasa .rodape{text-align:left;padding-bottom:90px}
+.rodape nav{display:block}
+.v1-brasa a.btn>.ic{margin-right:8px;width:20px;height:20px}
+
+/* desempenho: o pão e a sombra só aparecem depois de posicionados (evita salto de layout) */
+#pao,#sombra{visibility:hidden}
+/* trilho do relógio do forno: anel inteiro, bem suave, por baixo do anel que fecha */
+.v1-brasa #espiar::before{content:'';position:absolute;inset:1.5%;border-radius:50%;border:1px solid #ffce8728;pointer-events:none}

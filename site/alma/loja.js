@@ -25,7 +25,7 @@ if (heroOffer) {
   }
 }
 $('promo').textContent=data.promo||'';$('address').textContent=store.address;$('hours').textContent=data.hours
-$('map').href=store.directionsHref;$('social').href=store.instagramHref;$('contact').href=store.whatsappHref
+$('map').href=store.directionsHref;if($('map2'))$('map2').href=store.directionsHref;$('social').href=store.instagramHref;$('contact').href=store.whatsappHref
 let cart=JSON.parse(localStorage.cart||'{}')
 const chosen=()=>items.filter(p=>cart[p.id]>0)
 function change(p,n,show=true){
@@ -81,7 +81,7 @@ marcar();box.querySelectorAll('.montar-op.on').forEach(o=>{const t=o.parentEleme
 for(let p of items){
 if(p.category==='combo')continue
 if(f!=='Todos'&&((f==='Pães de queijo')!==(p.category==='pao-de-queijo')))continue
-let card=el('article','',$('cards')),image=el('img','',card);image.loading='lazy';image.src=p.image.startsWith('data:')?p.image:p.image+'.webp';image.alt=p.name
+let card=el('article','',$('cards')),image=el('img','',card);image.loading='lazy';image.decoding='async';image.width=480;image.height=480;image.src=p.image.startsWith('data:')?p.image:p.image+'.webp';image.alt=p.name
 const h3=el('h3',p.name,card);if(!document.getElementById('trilha')){h3.setAttribute('role','heading');h3.setAttribute('aria-level','2')};chips(p,card)
 let details=el('details','',card);el('summary','Ingredientes e preparo',details)
 for(let text of [p.description,p.ingredients,p.prepAirFryer&&'Air fryer • '+p.prepAirFryer,p.prepForno])if(text)el('p',text,details)
