@@ -241,3 +241,37 @@ dialog[open]::backdrop{animation:veu .34s ease}
 
 /* rolagem rápida: camadas animadas ficam na GPU */
 #pao,.story,.foto,#roda figure,#ingredientes div{will-change:transform,opacity}
+
+/* Ajustes da apresentação (17/12): WhatsApp direto, história, 9 depoimentos, contato e cardápio sem JavaScript */
+.v1-brasa .offer .zap-direto{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;margin:14px 0 0;min-height:44px;color:#ffe7bd;font:600 15px D;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffce8780}
+.v1-brasa .offer .zap-direto .ic{width:20px;height:20px}
+.v1-brasa .offer .zap-direto:hover{color:#fff}
+@media(max-width:700px){.v1-brasa .offer .zap-direto{margin:6px auto 0;font-size:14px}}
+#historia{padding:clamp(70px,12vh,140px) var(--margem,7%);background:#2b110e;color:#ffefd5}
+#historia small{font:bold 11px D;letter-spacing:.19em;color:#ffce87}
+#historia h2{font:470 clamp(40px,6vw,96px)/.98 F;letter-spacing:-.06em;margin:14px 0 0}
+#historia h2 i{color:#ffce87}
+.historia-grade{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(28px,5vw,80px);max-width:1180px;margin:clamp(30px,5vh,56px) 0 0;align-items:start}
+.historia-texto p{margin:0 0 18px;font:17px/1.7 D;max-width:60ch;color:#ffefd5e6}
+.historia-texto p:first-child{font:italic 400 clamp(19px,1.5vw,23px)/1.55 F;color:#ffefd5}
+.historia-selos{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.historia-selos li{padding:16px 20px;border:1px solid #ffce8744;border-radius:16px;font:14px/1.45 D;color:#ffefd5cc}
+.historia-selos b{display:block;font:470 22px F;color:#ffce87;letter-spacing:-.02em;margin-bottom:2px}
+@media(max-width:900px){.historia-grade{grid-template-columns:1fr}}
+#depoimentos cite span{display:block;font-weight:400;color:#ffefd599;margin-top:2px}
+#depoimentos cite span:before{content:'De '}
+@media(max-width:950px){#depoimentos .falas{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(84%,420px);overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:12px;margin-inline:-7vw;padding-inline:7vw;scroll-padding-inline:7vw}#depoimentos blockquote{scroll-snap-align:start}}
+.rodape-grade{grid-template-columns:1.2fr 1.1fr 1fr 1.3fr .8fr}
+.rodape .linha a{overflow-wrap:anywhere}
+.rodape .direitos a{color:#ffe7bdcc;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1100px){.rodape-grade{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:900px){.rodape-grade{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.rodape-grade{grid-template-columns:1fr}}
+#cards .row a.add-sem-js{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:60px;background:#ffce87;color:#441309;font:600 15px D;text-decoration:none}
+.v1-brasa #historia{display:block;text-align:left}.v1-brasa #historia>h2{max-width:none}
+.rodape-grade{grid-template-columns:1.1fr 1fr 1fr 1.5fr .8fr}
+.rodape .linha a{overflow-wrap:normal;font-size:14px}
+.rodape a[href^="mailto"]{word-break:break-all}
+@media(max-width:1100px){.rodape-grade{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:900px){.rodape-grade{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.rodape-grade{grid-template-columns:1fr}}

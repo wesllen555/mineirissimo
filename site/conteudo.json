@@ -1,0 +1,14 @@
+{
+  "_fonte": "Depoimentos copiados do site atual (mineirissimorecife.com.br), sem alterar o sentido.",
+  "depoimentos": [
+    {"nome": "Carlos Henrique", "onde": "Brasília", "texto": "Sou de Brasília e sempre que vou a Recife trago produtos da Mineiríssimo comigo. A qualidade é constante, embalagens práticas, produto sempre fresco e sabor fiel à tradição."},
+    {"nome": "Marta Cavalcanti", "texto": "A qualidade desses produtos é incomparável. Meu filho sempre leva de lanche para o colégio os pães de queijo, a coxinha e a pizza, amo!"},
+    {"nome": "Lorena Maia", "onde": "Rio de Janeiro", "texto": "Sou do Rio, mas sempre que vou a Recife tenho que passar aqui pra repor meu estoque! Levo no avião e consigo aproveitar um bom tempo esse gostinho!!!"},
+    {"nome": "Marcelo", "texto": "O melhor pão de queijo que comi na vida, sem falar na coxinha, excelente. O lanche do fim de semana sempre tem Mineiríssimo."},
+    {"nome": "Ana Luiza", "texto": "O melhor pão de queijo que já comi na vida. Derrete na boca… Sem falar que não tem glúten."},
+    {"nome": "Fernanda", "texto": "O Mineiríssimo é único! O que fazem com a base do pão de queijo é incrível! Difícil de escolher um favorito! Sou fã!!"},
+    {"nome": "Tania Elizabeth", "onde": "Brasília", "texto": "Moro em Brasília, em uma visita a Recife tive o prazer de saborear essas delícias do Mineiríssimo. Parabéns aos proprietários e a equipe da mão na massa."},
+    {"nome": "Emanuelle Pontes", "texto": "Sem dúvida são os melhores pães de queijo da cidade!!! Toda minha família adora!!"},
+    {"nome": "Leonardo Vasconcelos", "texto": "Melhor pão de queijo de Recife... Sabor excepcional e ótimas opções..."}
+  ]
+}
