@@ -30,3 +30,17 @@ body.so-cardapio #menu{padding-top:clamp(120px,18vh,180px)}
 .v1-brasa #bag.cheia:after{content:attr(data-total);margin-left:10px;font-weight:700}
 @media(max-width:720px){.v1-brasa #filters{flex-wrap:nowrap;overflow-x:auto;width:100%;border-radius:0;justify-content:flex-start;scrollbar-width:none}.v1-brasa #filters button{flex:none}.v1-brasa #bag.cheia b{margin-right:auto;margin-left:8px}.v1-brasa #bag.cheia{left:4%;right:4%;justify-content:space-between;display:flex;align-items:center;padding:14px 18px;border-radius:14px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){#aviso,.v1-brasa #bag.pulo{transition:none;animation:none}}
+/* Motion: só transform e opacity, curvas suaves */
+.entra{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 70ms)}
+.entra.visto{opacity:1;transform:none}
+.voando{position:fixed;z-index:40;object-fit:contain;pointer-events:none;filter:drop-shadow(0 10px 18px #0006)}
+.v1-brasa button,.v1-brasa .pedir,.v1-brasa .btn{transition:transform .14s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.v1-brasa button:active,.v1-brasa .pedir:active,.v1-brasa .btn:active{transform:scale(.96)}
+#qty{display:inline-block}
+dialog[open]{animation:gaveta .34s cubic-bezier(.2,.8,.2,1)}
+dialog[open]::backdrop{animation:veu .34s ease}
+@keyframes gaveta{from{transform:translateX(100%)}}
+@keyframes veu{from{opacity:0}}
+#drawer .row{animation:linha .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes linha{from{opacity:0;transform:translateX(12px)}}
+@media(prefers-reduced-motion:reduce){.entra{opacity:1;transform:none;transition:none}dialog[open],dialog[open]::backdrop,#drawer .row{animation:none}}
