@@ -38,7 +38,6 @@ function pousar(v,self){const p=v*9.2;if(p>cenas[cenas.length-1]+.12)return v
  const dir=self&&self.direction||1
  const alvo=dir>0?cenas.find(c=>c>p):[...cenas].reverse().find(c=>c<p)
  return (alvo??perto)/9.2}
-one('#proximo').onclick=()=>{let next=stops.find(n=>n>progresso+.07);if(next)seek(next);else one('#kits').scrollIntoView({behavior:reduce?'instant':'smooth'})}
 for(let [id,p] of [['receita',2.65],['sabores',4.85]])one('a[href="#'+id+'"]')?.addEventListener('click',e=>{e.preventDefault();seek(p)})
 const peek = one('#espiar')
 let preview = {progress: 0}
@@ -78,9 +77,7 @@ peek.inert = p > .4
 peek.style.setProperty('--a',(100+260*center)+'deg')
 set(peek, {opacity: 1-r(p,.12,.4)})
 one('#bag').hidden = p < 9.04
-set('.base', {autoAlpha:r(p,.4,.8)})
 one('header').classList.toggle('claro',contrast)
-set('.base',{color:contrast?'#681e16':'#ffebc2'})
 set('#palco',{backgroundColor:gsap.utils.interpolate('#311108','#ffedce',light)})
 set('#luz',{opacity:1-r(p,1.66,1.9)})
 
@@ -119,9 +116,6 @@ roda.forEach((e,i)=>{let x=i-rot,v=range(p,4.02,4.2,6.57,6.73),focus=1-cut(Math.
 set('#migalhas',{opacity:1-light*.83})
 crumbs.forEach((e,i)=>set(e,{y:Math.sin(i+p*1.4)*52+burst*(i%5-2)*44,x:Math.cos(i+p*2)*38,rotation:i*93+p*69}))
 let chapter=[.4,1.8,3.15,4.1,6.65,7.85,9.1].filter(n=>p>=n).length+1
-one('#etapa').textContent='0'+chapter+' / 08'
-one('#proximo span').textContent=['Role para abrir','Os ingredientes','O preparo','Os sabores',''+(p<6.18?'Outro sabor':'Como assar'),'À mesa','Ver cardápio','Ver cardápio'][chapter-1]
-set('#linha b',{scaleX:.03+.97*cut(p/9.2)})
 }
 const header = one('header')
 const kits = one('#kits')

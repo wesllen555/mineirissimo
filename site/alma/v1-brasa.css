@@ -96,8 +96,6 @@
 .v1-brasa .pedir, .v1-brasa header a:last-child, .v1-brasa a.btn {
   position:relative;
 }
-.v1-brasa #proximo .brush-arrow {margin:0 12px 0 0;transform:rotate(135deg)}
-.v1-brasa #linha b {background:linear-gradient(90deg,#b92b2f,#ee7225,#ffda50)}
 .v1-brasa #migalhas b:nth-child(3n) {background:#ffd678}
 .v1-brasa #migalhas b:nth-child(5n) {background:#f7953a}
 @media(prefers-reduced-motion:no-preference) {
