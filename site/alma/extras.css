@@ -1,0 +1,19 @@
+/* Depoimentos e localização (mesmas cores e fontes da v1-brasa) */
+#depoimentos{padding:clamp(70px,12vh,140px) 7%;background:#24100b;color:#ffefd5;text-align:center}
+#depoimentos small{font:bold 11px D;letter-spacing:.19em;color:#ffce87}
+#depoimentos h2{font:470 clamp(40px,6vw,96px)/.98 F;letter-spacing:-.06em;margin:14px 0 0}
+#depoimentos h2 i{color:#ffce87}
+#depoimentos .numeros{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;margin:28px 0 0;font:600 15px D;color:#ffcf93}
+#depoimentos .numeros b{font:470 28px F;color:#ffefd5;margin-right:6px}
+#depoimentos .falas{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1180px;margin:clamp(36px,6vh,64px) auto 0}
+#depoimentos blockquote{margin:0;padding:26px;border:1px solid #ffce8744;border-radius:18px;text-align:left;line-height:1.6}
+#depoimentos blockquote p{margin:0;font:italic 400 clamp(17px,1.3vw,21px)/1.5 F}
+#depoimentos cite{display:block;margin-top:14px;font:600 13px D;font-style:normal;color:#ffce87}
+@media(max-width:950px){#depoimentos .falas{grid-template-columns:1fr}}
+#local{display:grid;gap:8px;margin:0 0 12px}
+#local .linha{display:flex;gap:8px}
+#local input{flex:1;min-height:44px;padding:0 12px;border:1px solid #64192255;border-radius:10px;font:16px D;background:#fff}
+#local button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid currentColor;background:transparent;font:600 14px D;cursor:pointer;color:inherit}
+#local output{font-size:14px;line-height:1.4}
+/* Página do cardápio */
+body.so-cardapio #menu{padding-top:clamp(120px,18vh,180px)}
