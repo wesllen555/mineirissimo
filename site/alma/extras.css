@@ -57,3 +57,30 @@ dialog[open]::backdrop{animation:veu .34s ease}
 .v1-brasa #cards .montar-ir{justify-self:center;background:#ffcf87;color:#411608;padding:14px 26px;border-radius:50px;font:700 16px D}
 .v1-brasa #cards .montar-op.on::after{content:'✓';position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:#ffcf87;color:#411608;font:700 13px/22px D}
 .v1-brasa #cards .montar-op:focus-visible{outline:2px solid #ffcf87;outline-offset:2px}
+
+/* Usabilidade no padrão (leitura rápida, alvos de toque, convenções) */
+.v1-brasa #menu h1{font:470 clamp(46px,7vw,124px)/.98 F;letter-spacing:-.065em;text-wrap:balance;margin:22px 0}
+.v1-brasa #cards summary{min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.v1-brasa .rotas a.btn{min-height:44px}
+.v1-brasa .rotas a:not(.btn){display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.v1-brasa header a:last-child{min-height:44px;display:inline-flex;align-items:center}
+.v1-brasa .opcoes .add{display:inline-block;margin-top:14px;padding:9px 16px;border-radius:50px;background:#ffcf87;color:#411608;font:700 14px D}
+.v1-brasa .opcoes span:before{content:none}
+.v1-brasa header.shopping~* #filters,.v1-brasa #filters{top:calc(var(--barra) - 1px)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:50px;border:1px solid currentColor;margin:12px 0}
+.seg button{min-height:44px;border-radius:50px;border:0;background:transparent;color:inherit;font:700 15px D;cursor:pointer}
+.seg button.on{background:#ffcf87;color:#411608}
+@media(max-width:720px){
+ .v1-brasa #filters{mask-image:linear-gradient(90deg,#000 85%,transparent)}
+ .v1-brasa .headline small{font-size:11px}
+ /* cardápio em lista: foto à esquerda, nome, info e preço à direita, como nos apps de delivery */
+ .v1-brasa #cards{grid-template-columns:minmax(0,1fr);gap:14px}
+ .v1-brasa #cards article:not(.montar){display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-areas:"img h" "img p" "img r" "d d";column-gap:16px;align-items:center;text-align:left;padding:14px;border-radius:20px;background:#ffffff08;border:1px solid #ffce871f}
+ .v1-brasa #cards article:not(.montar)>img{grid-area:img;width:96px;height:96px;object-fit:contain;align-self:start}
+ .v1-brasa #cards article:not(.montar) h3{grid-area:h;margin:0;font-size:22px}
+ .v1-brasa #cards article:not(.montar)>p{grid-area:p;margin:4px 0 0;font-size:14px;line-height:1.35;opacity:.85}
+ .v1-brasa #cards article:not(.montar) .row{grid-area:r;justify-content:space-between;gap:10px;margin-top:10px;font-size:17px}
+ .v1-brasa #cards article:not(.montar) .row button{padding:10px 16px;white-space:nowrap;font-size:15px;min-height:44px}
+ .v1-brasa #cards article:not(.montar) details{grid-area:d;margin:6px 0 0}
+ .v1-brasa #cards article:not(.montar) summary{justify-content:flex-start;font-size:14px;min-height:44px}
+}

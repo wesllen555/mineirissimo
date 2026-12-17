@@ -85,6 +85,7 @@ document.querySelectorAll('[data-kit]').forEach(btn=>{
 const parts=btn.dataset.kit.split(',').map(id=>items.find(p=>p.id===id))
 if(parts.some(p=>!p)){btn.hidden=true;return}
 btn.querySelector('span').textContent=parts.every(p=>p.price)?money(parts.reduce((s,p)=>s+p.price,0)):'Sob consulta'
+if(!btn.querySelector('.add')){const a=document.createElement('b');a.className='add';a.textContent='Adicionar +';btn.append(a)}
 btn.onclick=()=>{for(let p of parts)change(p,1,false);$('drawer').showModal()}
 })
 render('Todos');refresh();track('visit')}
