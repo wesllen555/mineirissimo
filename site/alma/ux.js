@@ -26,3 +26,8 @@ const f=()=>h.classList.toggle('shopping',scrollY>8);addEventListener('scroll',f
 
 /* Ícone de sacola no botão da sacola (reconhecido em qualquer site de compras) */
 ;(()=>{const b=document.getElementById('bag');if(b&&!b.querySelector('.ic'))b.insertAdjacentHTML('afterbegin','<svg class="ic" aria-hidden="true"><use href="#i-sacola"/></svg>')})()
+
+/* A barra de filtros só ganha fundo sólido quando gruda no topo; antes disso ela some no fundo da página */
+;(()=>{const f=document.getElementById('filters');if(!f)return
+const t=()=>f.classList.toggle('preso',f.getBoundingClientRect().top<=parseFloat(getComputedStyle(f).top)+1)
+addEventListener('scroll',t,{passive:true});addEventListener('resize',t);t()})()
