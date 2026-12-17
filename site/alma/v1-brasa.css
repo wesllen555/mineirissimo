@@ -85,14 +85,6 @@
   .v1-brasa .offer .pedir {padding:11px 20px}
 }
 
-#espiar .orbit {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  fill:url(#brasa-ink);
-  opacity:.52;
-}
 #espiar .facts svg {margin-bottom:3px;color:#ffc578}
 .brush-arrow {
   display:inline-block;
@@ -113,10 +105,7 @@
     transition:transform .32s cubic-bezier(.22,.75,.25,1);
   }
   a:is(:hover,:focus-visible) .brush-arrow {transform:translate(2px,-2px)}
-  #espiar .orbit {transition:opacity .35s,transform .5s}
-  #espiar:is(:hover,:focus-visible) .orbit {opacity:.88;transform:rotate(3deg)}
-}
-
+  
 /* Espaçamento das cenas e navegação sobre o catálogo */
 .v1-brasa {
   --respiro:clamp(20px,3svh,34px);

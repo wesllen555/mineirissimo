@@ -149,10 +149,6 @@ dialog[open]::backdrop{animation:veu .34s ease}
 .anima .capa .offer{animation:surge .8s cubic-bezier(.2,.8,.2,1) .55s both}
 @media(prefers-reduced-motion:reduce){.anima .rev *,.anima .capa *{transition:none!important;animation:none!important;opacity:1!important;transform:none!important}}
 /* anel do pão: relógio do forno. Fecha conforme o pão abre; uma faísca percorre o anel */
-#espiar .orbit{--a:360deg;-webkit-mask-image:conic-gradient(from -90deg,#000 var(--a),transparent 0);mask-image:conic-gradient(from -90deg,#000 var(--a),transparent 0)}
-#espiar .orbit .giro{transform-box:view-box;transform-origin:50% 50%;fill:#ffda50;filter:drop-shadow(0 0 5px #ff9a3c);animation:giro 14s linear infinite}
-@keyframes giro{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#espiar .orbit .giro{animation:none}}
 /* rodapé de verdade */
 .v1-brasa #loja{min-height:min(88svh,760px)}
 .v1-brasa .rodape{display:block;padding:clamp(40px,6vw,72px) 8% 22px;background:#1a0b07;color:#ffe7bd;border-top:1px solid #ffce8722;font:15px/1.6 D}
@@ -225,8 +221,6 @@ dialog[open]::backdrop{animation:veu .34s ease}
  .v1-brasa #bag{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background-color .25s}
  .v1-brasa #bag:hover{transform:translateY(-3px);background:#8a2a1e;box-shadow:0 14px 26px -12px #000c}
  /* anel do pão: acelera e acende */
- .v1-brasa #espiar:hover .orbit,.v1-brasa #espiar:focus-visible .orbit{opacity:.95;transform:scale(1.03)}
- .v1-brasa #espiar:hover .orbit .giro{animation-duration:3.5s}
  .v1-brasa #espiar .facts span{transition:transform .3s cubic-bezier(.2,.8,.2,1),color .2s}
  .v1-brasa #espiar:hover .facts span{color:#fff0cf}
  /* seta do botão avança */
@@ -240,4 +234,3 @@ dialog[open]::backdrop{animation:veu .34s ease}
 /* desempenho: o pão e a sombra só aparecem depois de posicionados (evita salto de layout) */
 #pao,#sombra{visibility:hidden}
 /* trilho do relógio do forno: anel inteiro, bem suave, por baixo do anel que fecha */
-.v1-brasa #espiar::before{content:'';position:absolute;inset:1.5%;border-radius:50%;border:1px solid #ffce8728;pointer-events:none}
