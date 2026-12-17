@@ -7,8 +7,15 @@ fetch('/event',{method:'POST',keepalive:true,headers:{'Content-Type':'applicatio
 function aviso(t){let a=$('aviso');if(!a){a=document.createElement('div');a.id='aviso';a.setAttribute('role','status');document.body.append(a)}
 a.textContent='✓ '+t;a.classList.add('on');clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.classList.remove('on'),1800)
 const b=$('bag');b.classList.remove('pulo');void b.offsetWidth;b.classList.add('pulo')}
+const svg=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>'
+const icone=t=>/congelad/i.test(t)?'gelo':/assar|assad|forno|frit/i.test(t)?'forno':/\d/.test(t)?'caixa':'estrela'
+function chips(p,card){const ul=el('ul','',card);ul.className='info'
+ const info=p.unitInfo==='3 sabores'?'Massa de pão de queijo':p.unitInfo
+ for(const part of info.split(' · ').flatMap(x=>x.split(', '))){const li=el('li','',ul);li.insertAdjacentHTML('beforeend',svg(icone(part)));li.append(part.charAt(0).toUpperCase()+part.slice(1))}
+ const g=el('li','',ul);g.className='sg';g.insertAdjacentHTML('beforeend',svg('semgluten'));g.append('Sem glúten')}
 async function init(){
 const data=window.preview||await fetch('menu.json',{cache:'no-store'}).then(r=>r.json()),{store}=data,items=data.items.filter(p=>p.active)
+dispatchEvent(new CustomEvent('menu',{detail:data}))
 const heroOffer = $('tradicional')
 if (heroOffer) {
   const product = items.find(item => item.id === 'tradicional')
@@ -28,8 +35,8 @@ refresh();if(show&&!$('drawer').open)$('drawer').showModal()}
 function refresh(){
 let list=chosen(),sum=list.reduce((s,p)=>s+cart[p.id]*p.price,0),unknown=list.some(p=>!p.price)
 const qtd=list.reduce((s,p)=>s+cart[p.id],0);$('qty').textContent=qtd;$('bag').classList.toggle('cheia',qtd>0);$('bag').dataset.total=sum?money(sum):''
-$('checkout').hidden=!list.length;$('lines').textContent=list.length?'':'Sua sacola está vazia.'
-if(!list.length){el('button','Ver cardápio',$('lines'),()=>{$('drawer').close();location.hash='menu'});return}
+$('checkout').hidden=!list.length;$('lines').innerHTML=list.length?'':svg('sacola').replace('class="ic"','class="ic vazia-ic"')+'<p>Sua sacola está vazia.</p>'
+if(!list.length){const vb=el('button','Ver cardápio',$('lines'),()=>{$('drawer').close();location.hash='menu'});vb.insertAdjacentHTML('afterbegin',svg('cardapio'));return}
 let msg=['Olá, Mineiríssimo! Gostaria de pedir:']
 for(let p of list){
 let row=el('div','',$('lines'));row.className='row'
@@ -75,7 +82,7 @@ for(let p of items){
 if(p.category==='combo')continue
 if(f!=='Todos'&&((f==='Pães de queijo')!==(p.category==='pao-de-queijo')))continue
 let card=el('article','',$('cards')),image=el('img','',card);image.loading='lazy';image.src=p.image.startsWith('data:')?p.image:p.image+'.webp';image.alt=p.name
-el('h3',p.name,card);el('p',p.unitInfo==='3 sabores'?'Massa de pão de queijo':p.unitInfo,card)
+const h3=el('h3',p.name,card);if(!document.getElementById('trilha')){h3.setAttribute('role','heading');h3.setAttribute('aria-level','2')};chips(p,card)
 let details=el('details','',card);el('summary','Ingredientes e preparo',details)
 for(let text of [p.description,p.ingredients,p.prepAirFryer&&'Air fryer • '+p.prepAirFryer,p.prepForno])if(text)el('p',text,details)
 let row=el('div','',card);row.className='row';el('strong',money(p.price),row);el('button','Adicionar +',row,()=>{change(p,1,false);aviso((p.shortName||p.name)+' na sacola')})}}
@@ -85,6 +92,8 @@ document.querySelectorAll('[data-kit]').forEach(btn=>{
 const parts=btn.dataset.kit.split(',').map(id=>items.find(p=>p.id===id))
 if(parts.some(p=>!p)){btn.hidden=true;return}
 btn.querySelector('span').textContent=parts.every(p=>p.price)?money(parts.reduce((s,p)=>s+p.price,0)):'Sob consulta'
+const comp=parts[0].inclui;if(comp&&parts[0].price&&!btn.querySelector('.eco')){const soma=comp.reduce((s,id)=>s+(items.find(p=>p.id===id)?.price||0),0),eco=soma-parts[0].price
+ if(eco>.5){const m=document.createElement('mark');m.className='eco';m.textContent='−'+money(eco);btn.append(m)}}
 if(!btn.querySelector('.add')){const a=document.createElement('b');a.className='add';a.textContent='Adicionar +';btn.append(a)}
 btn.onclick=()=>{for(let p of parts)change(p,1,false);$('drawer').showModal()}
 })
