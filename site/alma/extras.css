@@ -238,3 +238,6 @@ dialog[open]::backdrop{animation:veu .34s ease}
 /* desempenho: o pão e a sombra só aparecem depois de posicionados (evita salto de layout) */
 #pao,#sombra{visibility:hidden}
 /* trilho do relógio do forno: anel inteiro, bem suave, por baixo do anel que fecha */
+
+/* rolagem rápida: camadas animadas ficam na GPU */
+#pao,.story,.foto,#roda figure,#ingredientes div{will-change:transform,opacity}
