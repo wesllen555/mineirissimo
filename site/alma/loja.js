@@ -34,7 +34,7 @@ let label=cart[p.id]+' × '+p.name+' — '+money(cart[p.id]*p.price)
 msg.push(label);el('span',label,row)
 for(let n of [-1,1])el('button',n>0?'+':'−',row,()=>change(p,n)).setAttribute('aria-label',(n>0?'Adicionar ':'Remover ')+p.name)}
 $('extra').replaceChildren()
-let next=items.find(p=>!cart[p.id]&&p.price&&p.category!==list[0].category)||items.find(p=>!cart[p.id]&&p.price)
+let next=items.find(p=>!cart[p.id]&&p.price&&p.category!=='combo'&&p.category!==list[0].category)||items.find(p=>!cart[p.id]&&p.price&&p.category!=='combo')
 if(next){el('p','Que tal acompanhar com '+next.name+'?',$('extra'));el('button','+ Incluir por '+money(next.price),$('extra'),()=>change(next,1))}
 $('total').textContent=sum?'Subtotal '+money(sum):'Valor sob consulta'
 $('notice').textContent=unknown?'Itens sob consulta ficam fora do subtotal.':''
@@ -46,7 +46,7 @@ $('cards').replaceChildren()
 for(let b of $('filters').children)b.classList.toggle('active',b.textContent===f)
 if(f==='Monte um combo'){
 el('p','Combine dois sabores pelo preço de cada item.',$('cards')).style.gridColumn='1/-1'
-let box=el('article','',$('cards')),options=[1,2].map(n=>{let s=el('select','',box);s.setAttribute('aria-label','Sabor '+n);items.forEach(p=>el('option',p.name+' • '+money(p.price),s));s.selectedIndex=Math.min(n-1,items.length-1);return s})
+let box=el('article','',$('cards')),options=[1,2].map(n=>{let s=el('select','',box);s.setAttribute('aria-label','Sabor '+n);items.filter(p=>p.category!=='combo').forEach(p=>el('option',p.name+' • '+money(p.price),s));s.selectedIndex=Math.min(n-1,items.length-1);return s})
 if(document.body.matches('.v1-brasa')){
  const pair=document.createElement('div');pair.className='dupla';box.prepend(pair)
  options.forEach((s,i)=>{
@@ -58,6 +58,7 @@ if(document.body.matches('.v1-brasa')){
 }
 el('button','Incluir os dois',box,()=>options.forEach(s=>change(items[s.selectedIndex],1)));return}
 for(let p of items){
+if(p.category==='combo')continue
 if(f!=='Todos'&&((f==='Pães de queijo')!==(p.category==='pao-de-queijo')))continue
 let card=el('article','',$('cards')),image=el('img','',card);image.loading='lazy';image.src=p.image.startsWith('data:')?p.image:p.image+'.webp';image.alt=p.name
 el('h3',p.name,card);el('p',p.unitInfo==='3 sabores'?'Massa de pão de queijo':p.unitInfo,card)
