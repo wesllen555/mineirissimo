@@ -1,0 +1,34 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Página não encontrada | Mineiríssimo Recife</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#2a1410">
+<link rel="icon" type="image/png" sizes="32x32" href="/mineirissimo/favicon-32.png">
+<style>
+@font-face{font-family:F;src:url(/mineirissimo/fonts/fraunces-latin-wght-normal.woff2)}@font-face{font-family:F;src:url(/mineirissimo/fonts/fraunces-latin-wght-italic.woff2);font-style:italic}@font-face{font-family:D;src:url(/mineirissimo/fonts/dm-sans-latin-wght-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 38%,#60260e,transparent 62%),#24100b;color:#ffefd5;font:17px/1.5 D,Arial,sans-serif}
+main{display:grid;justify-items:center;gap:6px;max-width:560px}
+img{width:96px;height:96px;border-radius:22px}
+small{font:700 12px D;letter-spacing:.19em;text-transform:uppercase;color:#ffbc69;margin-top:14px}
+h1{margin:6px 0 0;font:470 clamp(46px,9vw,92px)/.98 F;letter-spacing:-.065em;text-wrap:balance}h1 i{color:#ffbc69}
+p{margin:12px 0 22px;color:#ffe7bd}
+.acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:50px;border:1px solid #ffcf87;color:#ffefd5;text-decoration:none;font-weight:700}
+a.p{background:#ffcf87;color:#411608}a:focus-visible{outline:2px solid #ffcf87;outline-offset:3px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<main>
+<img id="m" src="/mineirissimo/icone-192.png" alt="Mineiríssimo" width="96" height="96">
+<small>Erro 404</small>
+<h1>Esse trem <i>não tá aqui.</i></h1>
+<p>A página que você procurou não existe. O pão de queijo, esse sim, está esperando.</p>
+<div class="acoes">
+<a class="p" id="c" href="/mineirissimo/cardapio.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.2 6.5h.01M4.2 12h.01M4.2 17.5h.01" stroke-width="3"/></svg>Ver cardápio</a>
+<a id="h" href="/mineirissimo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 11.2 12 4l8.2 7.2"/><path d="M5.8 9.8V20h4.4v-5.6h3.6V20h4.4V9.8"/></svg>Início</a>
+</div>
+</main>
+<script>
+/* funciona no endereço do GitHub e também em domínio próprio */
+const b=location.pathname.startsWith('/mineirissimo/')?'/mineirissimo/':'/';
+document.getElementById('c').href=b+'cardapio.html';document.getElementById('h').href=b;
+document.getElementById('m').src=b+'icone-192.png';
+</script>
+</html>

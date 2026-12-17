@@ -84,3 +84,72 @@ dialog[open]::backdrop{animation:veu .34s ease}
  .v1-brasa #cards article:not(.montar) details{grid-area:d;margin:6px 0 0}
  .v1-brasa #cards article:not(.montar) summary{justify-content:flex-start;font-size:14px;min-height:44px}
 }
+
+/* ===== Auditoria geral: ícones, gráficos, marca ===== */
+.ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px!important;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.pular{position:fixed;left:12px;top:-60px;z-index:60;padding:12px 18px;border-radius:50px;background:#ffcf87;color:#411608;font:700 14px D;text-decoration:none;transition:top .2s}
+.pular:focus{top:12px}
+.v1-brasa :focus-visible{outline:2px solid #ffcf87;outline-offset:3px}
+.v1-brasa #kits :focus-visible,.v1-brasa dialog :focus-visible{outline-color:#781e26}
+/* topo */
+.v1-brasa header .onde{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:bold 11px D;letter-spacing:.19em;text-transform:uppercase;color:inherit;text-decoration:none}
+.v1-brasa header a:last-child{gap:8px}
+.v1-brasa header a:last-child .ic{width:18px;height:18px}
+@media(max-width:700px){.v1-brasa header .onde span{display:none}.v1-brasa header .onde .ic{width:24px;height:24px}.v1-brasa header .onde{justify-content:center;min-width:44px}}
+/* barra de filtros sólida, de ponta a ponta */
+.v1-brasa #filters{top:calc(var(--barra) - 1px);width:100%;max-width:none;margin-inline:0;border-radius:0;padding:12px 0;background:#24100b;backdrop-filter:none;box-shadow:0 0 0 100vmax #24100b,0 12px 14px -8px #000a;clip-path:inset(0 -100vmax -22px -100vmax)}
+@media(max-width:720px){.v1-brasa #filters{mask-image:none}.v1-brasa #filters::after{content:'';position:sticky;right:0;flex:none;align-self:stretch;width:40px;margin-left:-40px;background:linear-gradient(90deg,transparent,#24100b 80%);pointer-events:none}}
+/* cartões: informações em ícones */
+.v1-brasa #cards .info{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px}
+.info li{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:50px;background:#ffffff0d;border:1px solid #ffce8733;font:600 13px/1.2 D;color:#ffe7bd}
+.info .ic{width:15px;height:15px;color:#ffcf87}
+.info .sg{border-color:#ffcf8777;color:#ffcf87}
+@media(max-width:720px){.v1-brasa #cards article:not(.montar)>.info{grid-area:p;justify-content:flex-start;margin:8px 0 0;gap:4px 5px}.info li{padding:3px 8px;font-size:12px;gap:5px}.info .ic{width:13px;height:13px}}
+/* sacola do topo e sacola vazia */
+.v1-brasa #bag{display:inline-flex;align-items:center;gap:8px}
+.v1-brasa #bag .ic{width:18px;height:18px}
+#lines .vazia-ic{display:block;width:64px;height:64px;margin:28px auto 10px;stroke-width:1.2;color:#b33b0a}
+#lines>p{margin:0 0 18px;text-align:center;font:600 17px D}
+#lines>button{display:flex;align-items:center;gap:8px;margin:0 auto}
+#lines>button .ic{width:18px;height:18px}
+/* combos: selo de economia */
+.opcoes button{position:relative}
+.opcoes .eco{position:absolute;top:18px;right:18px;padding:5px 12px;border-radius:50px;background:#ffcf87;color:#411608;font:700 13px D}
+/* depoimentos: inicial como avatar */
+#depoimentos cite{display:flex;align-items:center;gap:10px}
+#depoimentos cite::before{content:attr(data-i);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#b92b2f,#ee7225 60%,#ffda50);color:#fff;font:700 15px D}
+/* passos do forno (home) */
+.passos{list-style:none;margin:clamp(16px,3svh,30px) 0 0;padding:0;display:flex;justify-content:center;gap:clamp(18px,3.2vw,46px)}
+.passos li{position:relative;display:grid;justify-items:center;gap:10px;font:700 clamp(13px,1.1vw,16px) D;color:#ffe7bd}
+.passos li+li::before{content:'';position:absolute;top:28px;right:calc(100% + 2px);width:clamp(14px,3vw,44px);border-top:2px dashed #ffce8788}
+.passos span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1.5px solid #ffcf87;background:#ffcf8714;color:#ffcf87}
+.passos .ic{width:26px;height:26px}
+/* rodapé: linhas com ícone, horário em gráfico, mapa de entrega */
+.v1-brasa #loja .linha{display:flex;align-items:flex-start;gap:12px}
+.v1-brasa #loja .linha .ic{margin-top:.2em;color:#ffcf87}
+.v1-brasa #loja .rotas .ic{width:20px;height:20px;margin-right:8px}
+.v1-brasa #loja .rotas a.btn .ic{margin-right:8px}
+.mapas{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;margin-top:var(--respiro)}
+.semana,.entrega{padding:16px 18px;border-radius:18px;background:#24100bb8;backdrop-filter:blur(8px);border:1px solid #ffce8722;max-width:100%}
+.semana{display:flex;align-items:flex-start;gap:12px;flex:1 1 300px;max-width:380px}
+.semana>.ic{color:#ffcf87;margin-top:3px}
+.semana .dias{display:grid;gap:6px;flex:1;min-width:0}
+.semana .dia{display:grid;grid-template-columns:34px 1fr 76px;align-items:center;gap:10px;font:600 13px D;color:#ffe7bdcc}
+.semana .dia b{font-weight:700;letter-spacing:.04em}
+.semana .dia em{position:static;transform:none;font:600 12px D;text-align:right}
+.semana .trilho{position:relative;height:10px;border-radius:10px;background:#ffffff14}
+.semana .trilho i{position:absolute;top:0;bottom:0;border-radius:10px;background:#ffce8766}
+.semana .trilho u{position:absolute;top:-4px;width:4px;height:18px;margin-left:-2px;border-radius:4px;background:#fff;box-shadow:0 0 0 3px #ffffff33;text-decoration:none}
+.semana .hoje{color:#fff0cf}
+.semana .hoje .trilho i{background:linear-gradient(90deg,#b92b2f,#ee7225,#ffda50)}
+.entrega{margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex:0 1 auto;justify-content:center}
+.entrega svg:not(.ic){width:min(230px,56vw);height:auto;flex:none}
+.entrega .anel{fill:#ffce8714;stroke:#ffce8744;stroke-width:1}
+.entrega .anel.a0{fill:#ffce8733}
+.entrega .anel.a1{fill:#ffce8722}
+.entrega .loja{fill:#ffcf87;stroke:#24100b;stroke-width:3}
+.entrega .rot rect{fill:#24100b;stroke:#ffce8788}
+.entrega .rot text{fill:#ffe7bd;font:700 10px D}
+.entrega figcaption{display:flex;align-items:center;gap:8px;font:700 14px D;color:#ffcf93}
+@media(max-width:920px){.v1-brasa #loja .linha{justify-content:center;text-align:left}.mapas{justify-content:center}.semana{margin-inline:auto}}

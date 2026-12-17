@@ -112,7 +112,7 @@ one('#proximo span').textContent=['Role para abrir','Os ingredientes','O preparo
 set('#linha b',{scaleX:.03+.97*cut(p/9.2)})
 }
 const header = one('header')
-const kits = one('#menu') || one('#kits')
+const kits = one('#kits')
 function updateHeader() {
   header.classList.toggle('shopping', kits.getBoundingClientRect().top <= header.offsetHeight)
 }

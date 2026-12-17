@@ -1,0 +1,29 @@
+{
+ "name": "Mineiríssimo Recife",
+ "short_name": "Mineiríssimo",
+ "description": "Pão de queijo artesanal nos Aflitos, Recife.",
+ "lang": "pt-BR",
+ "start_url": "./cardapio.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#2a1410",
+ "theme_color": "#2a1410",
+ "icons": [
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icone-512-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
