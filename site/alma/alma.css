@@ -4,14 +4,14 @@ html{scroll-behavior:auto;scroll-padding-top:70px}body{background:#fff2d7}header
 #palco:after{content:'';inset:0;position:absolute;pointer-events:none;background:url(paper.svg);mix-blend-mode:soft-light;opacity:.24;z-index:8}
 #luz,#halo,#migalhas,#vapor{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
 #luz{background:radial-gradient(ellipse at 71% 44%,#aa5423 0,#652609 27%,#321407 56%,#1c0c07 94%)}
-#halo{background:linear-gradient(90deg,#250e09 4%,#351409a8 45%,#4a15006b),url(cozinha.png) right top/200% 200%;opacity:.36;filter:blur(4px)}
+#halo{background:linear-gradient(90deg,#250e09 4%,#351409a8 45%,#4a15006b),url(cozinha.webp) right top/200% 200%;opacity:.36;filter:blur(4px)}
 .story{position:absolute;top:50%;left:7%;transform:translateY(-50%);width:47%;z-index:5;visibility:hidden}.story.capa{visibility:visible}.story small{color:#ffd493;font-size:12px}.story h1,.story h2,#kits h2{letter-spacing:-.07em;line-height:.94;font-weight:470;font-size:min(8vw,14vh);margin:24px 0}.story h1{font-size:min(9vw,16vh)}.story i{color:#ffbc69}.story p{font-size:clamp(17px,1.45vw,25px);max-width:22em;line-height:1.48;margin:16px 0 25px}.pedir{display:inline-block;border-radius:60px;padding:15px 24px;color:#441309;background:#ffce87;text-decoration:none;font-size:16px}.pedir:hover{background:#ffe5b5}
 .miolo,.sabores{top:22%;text-align:center;width:100%;left:0}.miolo h2,.sabores h2{font-size:min(9vw,14vh);margin:12px 0}.receita,.sabores,.receita small,.sabores small{color:#681e16}.receita i,.sabores i{color:#b74315}.receita{text-align:center;left:25%;width:50%}.receita h2{font-size:min(6.9vw,12vh)}.receita p{margin:auto}
 #pao,#sombra,#ingredientes>div,#roda figure,.foto{position:absolute;pointer-events:none;will-change:transform,opacity}
 #pao{width:min(62vw,100vh);left:70%;top:49%;z-index:3}#sombra{top:80%;left:70%;width:36vw;height:8vh;background:radial-gradient(ellipse,#170601af,transparent 67%);transform:translate(-50%,-50%);filter:blur(8px)}
-#ingredientes>div{left:50%;top:50%;width:min(21vw,32vh);aspect-ratio:1;background:url(ingredientes.png) 0 0/200% 200%;z-index:4;filter:drop-shadow(0 20px 15px #43210036);opacity:0}
+#ingredientes>div{left:50%;top:50%;width:min(21vw,32vh);aspect-ratio:1;background:url(ingredientes.webp) 0 0/200% 200%;z-index:4;filter:drop-shadow(0 20px 15px #43210036);opacity:0}
 #ingredientes>div:nth-child(2){background-position:100% 0;width:min(13vw,20vh)}#ingredientes>div:nth-child(3){background-position:0 100%}#ingredientes>div:nth-child(4){background-position:100% 100%}
-.foto{width:56%;height:100%;right:0;top:0;background:url(cozinha.png) left top/200% 200%;opacity:0;mask-image:linear-gradient(90deg,transparent,#000 29%)}.assar{background-position:right top}.cafe{background-position:left bottom}.foto:after{content:'';position:absolute;inset:0;background:linear-gradient(#1d0b0777,transparent 20%,transparent 75%,#170c07a6)}
+.foto{width:56%;height:100%;right:0;top:0;background:url(cozinha.webp) left top/200% 200%;opacity:0;mask-image:linear-gradient(90deg,transparent,#000 29%)}.assar{background-position:right top}.cafe{background-position:left bottom}.foto:after{content:'';position:absolute;inset:0;background:linear-gradient(#1d0b0777,transparent 20%,transparent 75%,#170c07a6)}
 #roda figure{left:50%;top:57%;width:min(33vw,48vh);opacity:0;margin:0;text-align:center;color:#702213;font:500 clamp(23px,2.6vw,43px) F;letter-spacing:-.04em}#roda img{width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 18px 12px #5c22092b)}#roda figcaption{margin-top:-2vh}
 .base{position:absolute;bottom:4%;left:6%;right:6%;display:flex;align-items:center;gap:25px;z-index:9}.base button,.base span{font:bold 11px D;letter-spacing:.16em;text-transform:uppercase;background:none;color:inherit;padding:10px 0}.base button:hover{color:#ed873c}#linha{flex:1;height:1px;background:#b6885c78}#linha b{display:block;background:currentColor;height:2px;transform-origin:left}
 #vapor,#migalhas{z-index:4}#migalhas b{position:absolute;background:#ffbc62;border-radius:65% 30%;box-shadow:0 1px 2px #b54800}
@@ -25,7 +25,7 @@ header{height:62px}nav{display:none}.brand{font-size:23px}#bag{font-size:14px;pa
 @media(max-height:600px) and (orientation:landscape){header{height:48px}.story{top:48%;width:43%;text-align:left}.story h1,.story h2{font-size:11vh}.story p{font-size:14px;margin:8px 0}.miolo,.sabores,.receita{width:92%;text-align:center}.receita p{margin:auto}#pao{width:87vh}.foto{width:52%;height:100%;top:0}.base{bottom:1%}}
 
 .opcoes em{position:static;transform:none;color:#ffedcc}
-.foto{overflow:hidden;background:none}.foto:before{content:'';position:absolute;top:50%;left:50%;width:max(56vw,150svh);aspect-ratio:1.5;transform:translate(-50%,-50%);background:url(cozinha.png) 0 0/200% 200%}
+.foto{overflow:hidden;background:none}.foto:before{content:'';position:absolute;top:50%;left:50%;width:max(56vw,150svh);aspect-ratio:1.5;transform:translate(-50%,-50%);background:url(cozinha.webp) 0 0/200% 200%}
 .assar:before{background-position:100% 0}.cafe:before{background-position:0 100%}
 @media(max-width:920px),(max-aspect-ratio:1/1){.foto:before{width:max(100vw,82.5svh)}#pao{width:min(101vw,70svh)}.mesa p{margin:5px auto}.miolo h2{font-size:min(12vw,7vh)}}
 @media(max-height:600px) and (orientation:landscape){.foto:before{width:max(52vw,150svh)}}
